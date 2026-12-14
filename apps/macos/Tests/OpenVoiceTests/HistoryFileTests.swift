@@ -1,0 +1,195 @@
+import Foundation
+import Testing
+@testable import OpenVoice
+
+/// History against a real history.json, in a temporary folder of its own,
+/// under the conditions it meets on users' Macs. Serialized: the tests set
+/// AppSettings' Keep history and Keep for (in the test runner's defaults,
+/// not the app's) and put them back.
+@MainActor
+@Suite(.serialized)
+struct HistoryFileTests {
+    private let folder: URL
+    private var file: URL { folder.appendingPathComponent("history.json") }
+    private var aside: URL { folder.appendingPathComponent("history.unreadable.json") }
+
+    init() throws {
+        folder = FileManager.default.temporaryDirectory.appendingPathComponent("history-tests-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+    }
+
+    /// Runs `body` with Keep history and Keep for set, then puts them back.
+    private func with(keep: Bool = true, days: Int = 0, _ body: () throws -> Void) rethrows {
+        let settings = AppSettings.shared
+        let (oldKeep, oldDays) = (settings.keepHistory, settings.historyKeepDays)
+        settings.keepHistory = keep
+        settings.historyKeepDays = days
+        defer {
+            settings.keepHistory = oldKeep
+            settings.historyKeepDays = oldDays
+            try? FileManager.default.removeItem(at: folder)
+        }
+        try body()
+    }
+
+    private func write(_ entries: [HistoryEntry]) throws {
+        try JSONEncoder().encode(entries).write(to: file)
+    }
+
+    private func entry(_ text: String, daysAgo: Double = 0) -> HistoryEntry {
+        HistoryEntry(id: UUID(), date: .now.addingTimeInterval(-daysAgo * 86_400), text: text, mode: .transcribe)
+    }
+
+    /// What history.json holds now; nil when it is missing or unreadable.
+    private func load() -> [HistoryEntry]? {
+        (try? Data(contentsOf: file)).flatMap { try? JSONDecoder().decode([HistoryEntry].self, from: $0) }
+    }
+
+    private func text(_ url: URL) -> String? {
+        try? String(contentsOf: url, encoding: .utf8)
+    }
+
+    // MARK: Loading
+
+    /// A first launch: no file, nothing shown, nothing created until an add.
+    @Test func noFileMeansEmpty() {
+        with {
+            let history = History(directory: folder)
+            #expect(history.entries.isEmpty)
+            #expect(history.fileSize == 0)
+            #expect(!FileManager.default.fileExists(atPath: file.path))
+        }
+    }
+
+    /// A history.json written by an earlier release (no app, session, raw or
+    /// pin) loads as it is, and isn't set aside.
+    @Test func aFileFromAnEarlierReleaseLoads() throws {
+        try with {
+            let old = #"""
+            [{"id":"6F9619FF-8B86-D011-B42D-00CF4FC964FF","date":787000000,"text":"From 0.1.183","mode":"transcribe"},
+             {"id":"7F9619FF-8B86-D011-B42D-00CF4FC964FF","date":786000000,"text":"Before modes"}]
+            """#
+            try Data(old.utf8).write(to: file)
+            let history = History(directory: folder)
+            #expect(history.entries.map(\.text) == ["From 0.1.183", "Before modes"])
+            #expect(history.entries[1].mode == nil)
+            #expect(!FileManager.default.fileExists(atPath: aside.path))
+            #expect(history.fileSize > 0)
+        }
+    }
+
+    /// A damaged file is set aside, not overwritten by the next add; a second
+    /// damaged file replaces the first one set aside.
+    @Test func aDamagedFileIsSetAsideNotOverwritten() throws {
+        try with {
+            try Data("{not json".utf8).write(to: file)
+            let history = History(directory: folder)
+            #expect(history.entries.isEmpty)
+            #expect(text(aside) == "{not json")
+            history.add("After the damage", mode: .transcribe)
+            #expect(load()?.map(\.text) == ["After the damage"])
+            #expect(text(aside) == "{not json")
+        }
+    }
+
+    /// History off at launch deletes what an earlier run kept, the set-aside
+    /// file too, and keeps nothing new.
+    @Test func historyOffDeletesEverythingAtLaunch() throws {
+        try with(keep: false) {
+            try write([entry("secret")])
+            try Data("{".utf8).write(to: aside)
+            let history = History(directory: folder)
+            #expect(history.entries.isEmpty)
+            #expect(!FileManager.default.fileExists(atPath: file.path))
+            #expect(!FileManager.default.fileExists(atPath: aside.path))
+            history.add("not kept", mode: .transcribe)
+            #expect(history.entries.isEmpty)
+        }
+    }
+
+    // MARK: Keep for, the limit and maintenance
+
+    /// At launch, entries older than Keep for go, and the file is rewritten.
+    @Test func launchRemovesWhatIsOlderThanKeepFor() throws {
+        try with(days: 7) {
+            try write([entry("today"), entry("last month", daysAgo: 31)])
+            let history = History(directory: folder)
+            #expect(history.entries.map(\.text) == ["today"])
+            #expect(load()?.map(\.text) == ["today"])
+        }
+    }
+
+    /// Forever keeps a year-old entry; changing Keep for and pruning (as the
+    /// picker does) then removes it.
+    @Test func changingKeepForPrunesAtOnce() throws {
+        try with(days: 0) {
+            try write([entry("today"), entry("last year", daysAgo: 365)])
+            let history = History(directory: folder)
+            #expect(history.entries.count == 2)
+            AppSettings.shared.historyKeepDays = 30
+            history.prune()
+            #expect(history.entries.map(\.text) == ["today"])
+            #expect(load()?.count == 1)
+        }
+    }
+
+    /// A file over the limit (an old build, or a long Forever) is cut to the
+    /// newest 2000 at launch.
+    @Test func moreThanTheLimitIsCutToTheNewest() throws {
+        try with {
+            try write((0..<2500).map { entry("\($0)", daysAgo: Double($0) / 100) })
+            let history = History(directory: folder)
+            #expect(history.entries.count == History.maxEntries)
+            #expect(history.entries.first?.text == "0")
+            #expect(history.entries.last?.text == "1999")
+        }
+    }
+
+    /// Clear deletes everything, the set-aside file too.
+    @Test func clearLeavesNothingBehind() throws {
+        try with {
+            try Data("{".utf8).write(to: file)
+            let history = History(directory: folder)
+            history.add("one", mode: .transcribe)
+            history.clear()
+            #expect(history.entries.isEmpty)
+            #expect(load()?.isEmpty == true)
+            #expect(!FileManager.default.fileExists(atPath: aside.path))
+        }
+    }
+
+    /// Delete older than removes only older entries, and the size follows.
+    @Test func deleteOlderThanAndTheSizeLine() throws {
+        try with {
+            try write([entry("today"), entry("last week", daysAgo: 8), entry("last month", daysAgo: 31)])
+            let history = History(directory: folder)
+            let before = history.fileSize
+            history.deleteOlder(than: 7)
+            #expect(history.entries.map(\.text) == ["today"])
+            #expect(history.fileSize > 0 && history.fileSize < before)
+            history.deleteOlder(than: 7)
+            #expect(history.entries.count == 1)
+        }
+    }
+
+    /// The file stays out of Time Machine after every write.
+    @Test func theFileIsLeftOutOfBackups() {
+        with {
+            let history = History(directory: folder)
+            history.add("one", mode: .transcribe)
+            history.add("two", mode: .transcribe)
+            #expect((try? file.resourceValues(forKeys: [.isExcludedFromBackupKey]))?.isExcludedFromBackup == true)
+        }
+    }
+
+    /// Text in any script, emoji included, comes back as it was written.
+    @Test func anyTextRoundTrips() {
+        with {
+            let texts = ["你好，世界。", "Ça va très bien 👍🏽", "مرحبا", "line one\nline two", String(repeating: "a", count: 8000)]
+            let history = History(directory: folder)
+            for text in texts { history.add(text, mode: .transcribe) }
+            #expect(load()?.map(\.text) == texts.reversed())
+            #expect(History(directory: folder).entries.map(\.text) == texts.reversed())
+        }
+    }
+}

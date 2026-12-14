@@ -34,15 +34,22 @@ final class History: ObservableObject {
     nonisolated static let keepDayChoices = [1, 7, 30, 0]
 
     @Published private(set) var entries: [HistoryEntry] = []
+    /// The size of history.json, for the line under the list.
+    @Published private(set) var fileSize = 0
     private let fileURL: URL
+    /// Where an unreadable history.json is set aside.
+    private let asideURL: URL
 
-    private init() {
-        let dir = URL.applicationSupportDirectory.appendingPathComponent("OpenVoice", isDirectory: true)
+    /// `directory`: where history.json is kept; tests use a folder of their own.
+    init(directory: URL = URL.applicationSupportDirectory.appendingPathComponent("OpenVoice", isDirectory: true)) {
+        let dir = directory
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         fileURL = dir.appendingPathComponent("history.json")
+        asideURL = dir.appendingPathComponent("history.unreadable.json")
         // Off: nothing is kept, including what an earlier run kept.
         guard AppSettings.shared.keepHistory else {
             try? FileManager.default.removeItem(at: fileURL)
+            try? FileManager.default.removeItem(at: asideURL)
             return
         }
         guard let data = try? Data(contentsOf: fileURL) else { return }
@@ -52,10 +59,10 @@ final class History: ObservableObject {
         } else {
             // Unreadable (damaged, or from a newer version): set it aside
             // rather than overwrite it with the next entry.
-            let aside = dir.appendingPathComponent("history.unreadable.json")
-            try? FileManager.default.removeItem(at: aside)
-            try? FileManager.default.moveItem(at: fileURL, to: aside)
+            try? FileManager.default.removeItem(at: asideURL)
+            try? FileManager.default.moveItem(at: fileURL, to: asideURL)
         }
+        fileSize = Self.size(of: fileURL)
     }
 
     func add(_ text: String, mode: DictationMode, translation: String? = nil, answer: String? = nil, summary: String? = nil) {
@@ -161,9 +168,41 @@ final class History: ObservableObject {
         return day.formatted(style)
     }
 
+    /// Deletes everything, the set-aside unreadable file too, so nothing
+    /// kept is left behind.
     func clear() {
         entries = []
         save()
+        try? FileManager.default.removeItem(at: asideURL)
+    }
+
+    /// Deletes the entries older than `days` days, whatever Keep for says.
+    func deleteOlder(than days: Int) {
+        let kept = Self.pruned(entries, keepDays: days, max: .max)
+        guard kept.count != entries.count else { return }
+        entries = kept
+        save()
+    }
+
+    /// The line under the list: how many entries, the file's size, and
+    /// since when, e.g. "312 entries · 84 KB · since 2 Dec".
+    static func storageLine(count: Int, bytes: Int, oldest: Date?, now: Date = .now,
+                            calendar: Calendar = .current) -> String {
+        let size = Int64(bytes).formatted(.byteCount(style: .file).locale(locale))
+        var parts = [count == 1 ? tr("1 entry", "1 条记录") : tr("\(count) entries", "\(count) 条记录"), size]
+        if let oldest {
+            // The year too when it isn't this year: "since 9 Nov" would read as this November.
+            var style = Date.FormatStyle(date: .omitted, time: .omitted).day().month(.abbreviated)
+            style.timeZone = calendar.timeZone
+            style = style.locale(locale)
+            if calendar.component(.year, from: oldest) != calendar.component(.year, from: now) { style = style.year() }
+            parts.append(tr("since ", "始于 ") + oldest.formatted(style))
+        }
+        return parts.joined(separator: " · ")
+    }
+
+    private static func size(of url: URL) -> Int {
+        (try? FileManager.default.attributesOfItem(atPath: url.path)[.size] as? Int) ?? 0
     }
 
     private func save() {
@@ -174,5 +213,6 @@ final class History: ObservableObject {
         values.isExcludedFromBackup = true
         var url = fileURL
         try? url.setResourceValues(values)
+        fileSize = Self.size(of: fileURL)
     }
 }

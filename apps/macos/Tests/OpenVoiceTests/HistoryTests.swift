@@ -108,3 +108,30 @@ struct HistoryKeepForTests {
         #expect(History.maxEntries == 2000)
     }
 }
+
+@MainActor
+struct HistoryStorageTests {
+    /// The line under the list says how many entries, how big, and since when.
+    @Test func theStorageLineCountsSizesAndDates() {
+        let oldest = Calendar.current.date(from: DateComponents(year: 2026, month: 12, day: 2, hour: 12))!
+        let line = History.storageLine(count: 312, bytes: 84_000, oldest: oldest)
+        #expect(line.contains("312"))
+        #expect(line.contains("84 kB"))
+        #expect(line.contains("2"))
+        #expect(History.storageLine(count: 1, bytes: 300, oldest: nil).components(separatedBy: " · ").count == 2)
+        // An oldest entry from another year says which year.
+        let now = Calendar.current.date(from: DateComponents(year: 2026, month: 12, day: 14))!
+        let lastYear = Calendar.current.date(from: DateComponents(year: 2025, month: 11, day: 9, hour: 12))!
+        #expect(History.storageLine(count: 2, bytes: 1, oldest: lastYear, now: now).contains("2025"))
+        #expect(!History.storageLine(count: 2, bytes: 1, oldest: oldest, now: now).contains("2026"))
+    }
+
+    /// Delete older than ignores the safety limit and Keep for: it only
+    /// removes entries older than the days chosen.
+    @Test func deleteOlderThanKeepsEverythingNewer() {
+        let now = Date.now
+        let entries = (0..<5).map { HistoryEntry(id: UUID(), date: now.addingTimeInterval(Double(-$0) * 3 * 86_400),
+                                                 text: "\($0)", mode: .transcribe) }
+        #expect(History.pruned(entries, keepDays: 7, max: .max).map(\.text) == ["0", "1", "2"])
+    }
+}

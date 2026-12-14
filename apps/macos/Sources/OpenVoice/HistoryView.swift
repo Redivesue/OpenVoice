@@ -10,6 +10,7 @@ struct HistoryView: View {
     /// The start of today, moved on at midnight, so Today and Yesterday
     /// stay right while the window is open.
     @State private var today = Calendar.current.startOfDay(for: .now)
+    @State private var confirmingClear = false
 
     var body: some View {
         let shown = History.matching(history.entries, query)
@@ -69,7 +70,19 @@ struct HistoryView: View {
                         .foregroundStyle(.secondary)
                     TextField(tr("Search", "搜索"), text: $query)
                         .textFieldStyle(.roundedBorder)
-                    Button(tr("Clear", "清空"), role: .destructive) { history.clear() }
+                    Menu(tr("Delete older than", "删除早于")) {
+                        ForEach(History.keepDayChoices.filter { $0 > 0 }, id: \.self) { days in
+                            Button(History.keepForLabel(days)) { history.deleteOlder(than: days) }
+                        }
+                    }
+                    .fixedSize()
+                    Button(tr("Clear", "清空"), role: .destructive) { confirmingClear = true }
+                        .confirmationDialog(tr("Delete all history?", "删除全部历史记录？"), isPresented: $confirmingClear) {
+                            Button(tr("Delete All", "全部删除"), role: .destructive) { history.clear() }
+                        } message: {
+                            Text(tr("Every entry is deleted from this Mac. This can't be undone.",
+                                    "所有记录都会从本机删除，且无法恢复。"))
+                        }
                 }
                 .padding(.horizontal, 20)
                 .padding(.bottom, 4)
@@ -121,6 +134,12 @@ struct HistoryView: View {
                     }
                 }
                 .listStyle(.inset)
+                Text(History.storageLine(count: history.entries.count, bytes: history.fileSize,
+                                         oldest: history.entries.last?.date))
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .padding(.horizontal, 20)
+                    .padding(.vertical, 8)
             }
         }
         .frame(minWidth: 480, minHeight: 360)
