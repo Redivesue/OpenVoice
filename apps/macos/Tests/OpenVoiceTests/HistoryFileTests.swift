@@ -226,3 +226,41 @@ extension HistoryFileTests {
         }
     }
 }
+
+// MARK: Sessions
+
+extension HistoryFileTests {
+    /// Deleting a card removes the sentences it shows and nothing else:
+    /// not the rest of the session that search hides.
+    @Test func deletingACardLeavesTheRest() {
+        with {
+            let history = History(directory: folder)
+            let a = HistorySource(session: UUID(), app: nil, appID: nil)
+            let b = HistorySource(session: UUID(), app: nil, appID: nil)
+            history.add("a1", mode: .transcribe, source: a)
+            history.add("b1", mode: .transcribe, source: b)
+            history.add("a2", mode: .transcribe, source: a)
+            history.add("lone", mode: .transcribe)
+            let a1 = history.entries.filter { $0.text == "a1" }.map(\.id)
+            history.remove(a1)
+            #expect(History(directory: folder).entries.map(\.text) == ["lone", "a2", "b1"])
+        }
+    }
+
+    /// A session going past midnight shows under both days, as one card in
+    /// each; interleaved sessions (Agent between two dictations) stay apart.
+    @Test func sessionsAcrossMidnightAndInterleaved() {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "UTC")!
+        let midnight = calendar.date(from: DateComponents(year: 2026, month: 12, day: 14))!
+        let s = UUID(), agent = UUID()
+        func at(_ text: String, _ seconds: Double, _ session: UUID) -> HistoryEntry {
+            HistoryEntry(id: UUID(), date: midnight.addingTimeInterval(seconds), text: text, mode: .transcribe, session: session)
+        }
+        let entries = [at("after", 60, s), at("question", 30, agent), at("before", -60, s), at("earlier", -120, s)]
+        let days = History.byDay(entries, calendar: calendar)
+        #expect(days.count == 2)
+        #expect(History.bySession(days[0].entries).map { $0.map(\.text) } == [["after"], ["question"]])
+        #expect(History.bySession(days[1].entries).map { $0.map(\.text) } == [["earlier", "before"]])
+    }
+}

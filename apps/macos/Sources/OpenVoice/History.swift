@@ -180,6 +180,43 @@ final class History: ObservableObject {
         return Locale(components: components)
     }
 
+    /// `entries`, newest first, with each session's sentences together:
+    /// one group per session, in the order the sessions came, and each
+    /// group's sentences in the order they were said. An entry without a
+    /// session (from before sessions were kept, or a retried sentence) is
+    /// a group of its own.
+    nonisolated static func bySession(_ entries: [HistoryEntry]) -> [[HistoryEntry]] {
+        var groups: [[HistoryEntry]] = []
+        var index: [UUID: Int] = [:]
+        for entry in entries {
+            if let session = entry.session, let i = index[session] {
+                groups[i].append(entry)
+            } else {
+                if let session = entry.session { index[session] = groups.count }
+                groups.append([entry])
+            }
+        }
+        return groups.map { $0.reversed() }
+    }
+
+    /// A session's sentences as one text, joined the way dictation joins
+    /// them (a space, but none next to Chinese or Japanese).
+    nonisolated static func joined(_ texts: [String]) -> String {
+        texts.reduce("") { DictationController.joined($0, $1) }
+    }
+
+    /// What copying a session card gives: the sentences joined, or their
+    /// translations or summaries when every sentence has one; for Agent,
+    /// each question with its answer, a blank line between exchanges.
+    nonisolated static func copyText(_ entries: [HistoryEntry]) -> String {
+        if entries.first?.mode == .respond {
+            return entries.map { [$0.text, $0.answer].compactMap { $0 }.joined(separator: "\n") }
+                .joined(separator: "\n\n")
+        }
+        let outputs = entries.compactMap(\.output)
+        return joined(outputs.count == entries.count ? outputs : entries.map(\.text))
+    }
+
     /// A day's header: Today, Yesterday, else the weekday and date, with
     /// the year only when it isn't this year, in the app's language.
     static func dayTitle(_ day: Date, now: Date = .now, calendar: Calendar = .current) -> String {
@@ -208,6 +245,15 @@ final class History: ObservableObject {
         entries = []
         save()
         try? FileManager.default.removeItem(at: asideURL)
+    }
+
+    /// Deletes the given entries: the sentences a session card shows, and
+    /// only those (not the ones search hides, or the part of the session
+    /// shown under the other day).
+    func remove(_ ids: [UUID]) {
+        let ids = Set(ids)
+        entries.removeAll { ids.contains($0.id) }
+        save()
     }
 
     /// Deletes the entries older than `days` days, whatever Keep for says.

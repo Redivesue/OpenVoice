@@ -120,8 +120,13 @@ struct HistoryView: View {
                 List {
                     ForEach(History.byDay(shown), id: \.day) { group in
                         Section {
-                            ForEach(group.entries) { entry in
-                                HistoryRow(entry: entry)
+                            // A session's sentences as one card; a lone entry as itself.
+                            ForEach(History.bySession(group.entries), id: \.first!.id) { session in
+                                if session.count == 1 {
+                                    HistoryRow(entry: session[0])
+                                } else {
+                                    SessionRow(entries: session)
+                                }
                             }
                         } header: {
                             HStack {
@@ -232,6 +237,104 @@ private struct HistoryRow: View {
         let pasteboard = NSPasteboard.general
         pasteboard.clearContents()
         pasteboard.setString(entry.output ?? entry.text, forType: .string)
+        withAnimation(.easeInOut(duration: 0.1)) {
+            justCopied = true
+        }
+        Task {
+            try? await Task.sleep(for: .seconds(1.2))
+            withAnimation(.easeInOut(duration: 0.2)) {
+                justCopied = false
+            }
+        }
+    }
+}
+
+/// A session of several entries as one card: the sentences joined, as they
+/// were pasted. Open it to see each sentence, to copy or delete one.
+private struct SessionRow: View {
+    let entries: [HistoryEntry]
+    @State private var isExpanded = false
+    @State private var justCopied = false
+
+    private var mode: DictationMode { entries[0].mode ?? .transcribe }
+    private var text: String { History.joined(entries.map(\.text)) }
+    /// The translations or summaries joined; none for Agent, whose answers
+    /// only make sense next to their questions.
+    private var output: String? {
+        let outputs = entries.compactMap(\.output)
+        return mode == .respond || outputs.count != entries.count ? nil : History.joined(outputs)
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            HStack(spacing: 6) {
+                Image(systemName: mode.iconName)
+                    .foregroundStyle(.secondary)
+                Text(mode.label)
+                if let app = entries[0].app {
+                    Text("→ \(app)")
+                }
+                Text(entries[0].date, style: .time)
+                Text(mode == .respond
+                     ? tr("· \(entries.count) exchanges", "· \(entries.count) 轮问答")
+                     : tr("· \(entries.count) sentences", "· \(entries.count) 句"))
+                Spacer()
+                Image(systemName: isExpanded ? "chevron.up" : "chevron.down")
+                    .foregroundStyle(.tertiary)
+                Button {
+                    copyToClipboard()
+                } label: {
+                    if justCopied {
+                        Label(tr("Copied", "已复制"), systemImage: "checkmark")
+                            .labelStyle(.titleAndIcon)
+                            .foregroundStyle(.green)
+                    } else {
+                        Image(systemName: "doc.on.doc")
+                    }
+                }
+                .buttonStyle(.plain)
+                .help(tr("Copy these sentences", "复制这些句子"))
+                Button {
+                    History.shared.remove(entries.map(\.id))
+                } label: {
+                    Image(systemName: "trash")
+                }
+                .buttonStyle(.plain)
+                .help(tr("Delete these sentences", "删除这些句子"))
+            }
+            .font(.caption2)
+            .foregroundStyle(.secondary)
+
+            if isExpanded {
+                ForEach(entries) { entry in
+                    HistoryRow(entry: entry)
+                        .padding(.leading, 12)
+                }
+            } else {
+                Text(text)
+                    .font(.body)
+                    .lineLimit(2)
+                if let output {
+                    Text("→ \(output)")
+                        .font(.callout)
+                        .foregroundStyle(.secondary)
+                        .lineLimit(2)
+                }
+            }
+        }
+        .padding(.vertical, 4)
+        .contentShape(Rectangle())
+        .onTapGesture {
+            withAnimation(.easeInOut(duration: 0.15)) {
+                isExpanded.toggle()
+            }
+        }
+    }
+
+    private func copyToClipboard() {
+        let pasteboard = NSPasteboard.general
+        pasteboard.clearContents()
+        pasteboard.setString(History.copyText(entries), forType: .string)
         withAnimation(.easeInOut(duration: 0.1)) {
             justCopied = true
         }

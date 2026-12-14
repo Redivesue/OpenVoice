@@ -171,3 +171,48 @@ struct HistoryEntryDetailsTests {
         #expect(History.matching(entries, "notes").map(\.text) == ["Lunch?"])
     }
 }
+
+struct HistorySessionTests {
+    private func entry(_ text: String, _ session: UUID?) -> HistoryEntry {
+        HistoryEntry(id: UUID(), date: .now, text: text, mode: .transcribe, session: session)
+    }
+
+    /// A session's sentences come together in the order they were said;
+    /// entries without a session stay on their own.
+    @Test func sentencesOfASessionAreGroupedInTheOrderSaid() {
+        let a = UUID(), b = UUID()
+        // Newest first, as History stores them.
+        let entries = [entry("b2", b), entry("b1", b), entry("old", nil), entry("a3", a), entry("a2", a), entry("a1", a),
+                       entry("older", nil)]
+        #expect(History.bySession(entries).map { $0.map(\.text) } == [["b1", "b2"], ["old"], ["a1", "a2", "a3"], ["older"]])
+        #expect(History.bySession([]).isEmpty)
+    }
+
+    /// A session reads as it was pasted: spaced, but not next to Chinese.
+    @Test func aSessionIsJoinedLikeDictation() {
+        #expect(History.joined(["Send the report.", "Thanks."]) == "Send the report. Thanks.")
+        #expect(History.joined(["你好。", "谢谢。"]) == "你好。谢谢。")
+        #expect(History.joined([]) == "")
+    }
+}
+
+@Suite struct HistoryCopyTests {
+    private func entry(_ text: String, _ mode: DictationMode, translation: String? = nil, answer: String? = nil) -> HistoryEntry {
+        HistoryEntry(id: UUID(), date: .now, text: text, mode: mode, translation: translation, answer: answer)
+    }
+
+    /// Agent copies each question with its answer.
+    @Test func agentCopiesQuestionsWithAnswers() {
+        let text = History.copyText([entry("What time is it?", .respond, answer: "Ten."),
+                                     entry("And tomorrow?", .respond, answer: "Sunny.")])
+        #expect(text == "What time is it?\nTen.\n\nAnd tomorrow?\nSunny.")
+    }
+
+    /// Translate copies the translations; without one for each, the text.
+    @Test func translateCopiesTranslationsWhenEachHasOne() {
+        #expect(History.copyText([entry("Hallo.", .translate, translation: "Hello."),
+                                  entry("Danke.", .translate, translation: "Thanks.")]) == "Hello. Thanks.")
+        #expect(History.copyText([entry("Hallo.", .translate, translation: "Hello."),
+                                  entry("Danke.", .translate)]) == "Hallo. Danke.")
+    }
+}

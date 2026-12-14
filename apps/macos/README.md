@@ -123,7 +123,11 @@ The OpenVoice window (menu bar → Settings…) has a tab for each area:
 - **History**: off until **Keep history** is turned on. Then what was
   pasted (with a summary, what was said above it), and Agent's
   exchanges, newest first and grouped by day (Today, Yesterday, then the
-  date). Each entry names the app its text went to ("→ Slack"); click
+  date). A session of several sentences is one card, its sentences
+  joined: open it to see, copy or delete each one; copy or delete the
+  card's sentences together from the card (Agent copies each question
+  with its answer). Each entry names the
+  app its text went to ("→ Slack"); click
   an entry to expand it, with what was heard before clean-up when that
   differs; search it, copy
   an entry to paste it again, or delete it. It stays on this Mac, in
