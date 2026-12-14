@@ -1,4 +1,19 @@
-import Foundation
+import AppKit
+
+/// Where an entry came from: the session, and the app its text went to.
+/// Taken when a session starts (DictationController).
+struct HistorySource {
+    let session: UUID
+    let app: String?
+    let appID: String?
+
+    /// A new session, going to the app in front (not OpenVoice itself).
+    @MainActor static func current() -> HistorySource {
+        let front = NSWorkspace.shared.frontmostApplication
+        let other = front?.bundleIdentifier == Bundle.main.bundleIdentifier ? nil : front
+        return HistorySource(session: UUID(), app: other?.localizedName, appID: other?.bundleIdentifier)
+    }
+}
 
 struct HistoryEntry: Identifiable, Codable {
     let id: UUID
@@ -13,6 +28,13 @@ struct HistoryEntry: Identifiable, Codable {
     var answer: String?
     /// Summary's summary of `text`, which is what was pasted.
     var summary: String?
+    /// What was heard before clean-up, when it differs from `text`.
+    var raw: String?
+    /// The session the entry came from: a dictation's sentences share it.
+    var session: UUID?
+    /// The app the text went to, by name and bundle id.
+    var app: String?
+    var appID: String?
 
     /// What came of `text`, shown under it and copied: the translation,
     /// the answer or the summary.
@@ -65,10 +87,14 @@ final class History: ObservableObject {
         fileSize = Self.size(of: fileURL)
     }
 
-    func add(_ text: String, mode: DictationMode, translation: String? = nil, answer: String? = nil, summary: String? = nil) {
+    /// `raw`: what was heard before clean-up, kept only when it differs.
+    /// `source`: the session and app, when the entry comes from a session.
+    func add(_ text: String, mode: DictationMode, translation: String? = nil, answer: String? = nil, summary: String? = nil,
+             raw: String? = nil, source: HistorySource? = nil) {
         guard AppSettings.shared.keepHistory else { return }
         entries.insert(HistoryEntry(id: UUID(), date: .now, text: text, mode: mode, translation: translation, answer: answer,
-                                    summary: summary), at: 0)
+                                    summary: summary, raw: Self.original(raw, of: text), session: source?.session,
+                                    app: source?.app, appID: source?.appID), at: 0)
         entries = Self.pruned(entries, keepDays: AppSettings.shared.historyKeepDays)
         save()
     }
@@ -109,13 +135,14 @@ final class History: ObservableObject {
         save()
     }
 
-    /// The entries whose text or output contains `query`, in any case and
-    /// with or without accents; all of them for an empty query.
+    /// The entries whose text, output, words before clean-up or app contains
+    /// `query`, in any case and with or without accents; all of them for an
+    /// empty query.
     nonisolated static func matching(_ entries: [HistoryEntry], _ query: String) -> [HistoryEntry] {
         let query = query.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !query.isEmpty else { return entries }
         let has = { (text: String) in text.range(of: query, options: [.caseInsensitive, .diacriticInsensitive]) != nil }
-        return entries.filter { has($0.text) || has($0.output ?? "") }
+        return entries.filter { has($0.text) || has($0.output ?? "") || has($0.raw ?? "") || has($0.app ?? "") }
     }
 
     /// `entries`, newest first, in one group per calendar day: the newest
@@ -166,6 +193,13 @@ final class History: ObservableObject {
         style = style.locale(locale)
         if calendar.component(.year, from: day) != calendar.component(.year, from: now) { style = style.year() }
         return day.formatted(style)
+    }
+
+    /// `raw` when clean-up changed it: nil when it is blank or the same as
+    /// `text`, so an entry stores the words twice only when they differ.
+    nonisolated static func original(_ raw: String?, of text: String) -> String? {
+        let raw = raw?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        return raw.isEmpty || raw == text.trimmingCharacters(in: .whitespacesAndNewlines) ? nil : raw
     }
 
     /// Deletes everything, the set-aside unreadable file too, so nothing

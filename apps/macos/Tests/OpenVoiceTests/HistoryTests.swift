@@ -135,3 +135,39 @@ struct HistoryStorageTests {
         #expect(History.pruned(entries, keepDays: 7, max: .max).map(\.text) == ["0", "1", "2"])
     }
 }
+
+struct HistoryEntryDetailsTests {
+    /// What was heard is kept only when clean-up changed it.
+    @Test func theOriginalIsKeptOnlyWhenItDiffers() {
+        #expect(History.original("um so I think we should go", of: "I think we should go") == "um so I think we should go")
+        #expect(History.original(" I think we should go ", of: "I think we should go") == nil)
+        #expect(History.original("  ", of: "Hello") == nil)
+        #expect(History.original(nil, of: "Hello") == nil)
+    }
+
+    /// A history.json from before these fields still loads, and a new entry
+    /// keeps its session, app and original through a save.
+    @Test func oldFilesStillLoadAndNewFieldsRoundTrip() throws {
+        let old = #"[{"id":"6F9619FF-8B86-D011-B42D-00CF4FC964FF","date":786000000,"text":"Hello","mode":"transcribe"}]"#
+        let loaded = try JSONDecoder().decode([HistoryEntry].self, from: Data(old.utf8))
+        #expect(loaded.first?.text == "Hello")
+        #expect(loaded.first?.session == nil && loaded.first?.app == nil && loaded.first?.raw == nil)
+
+        let session = UUID()
+        let entry = HistoryEntry(id: UUID(), date: .now, text: "Hello there", mode: .transcribe, raw: "uh hello there",
+                                 session: session, app: "Slack", appID: "com.tinyspeck.slackmacgap")
+        let back = try JSONDecoder().decode(HistoryEntry.self, from: JSONEncoder().encode(entry))
+        #expect(back.session == session && back.app == "Slack" && back.appID == "com.tinyspeck.slackmacgap")
+        #expect(back.raw == "uh hello there")
+    }
+
+    /// Search also finds an entry by its app, and by words clean-up removed.
+    @Test func searchLooksAtTheAppAndTheWordsBeforeCleanUp() {
+        let entries = [HistoryEntry(id: UUID(), date: .now, text: "Send it to Kanwal.", mode: .transcribe,
+                                    raw: "send it to Cavell", app: "Slack"),
+                       HistoryEntry(id: UUID(), date: .now, text: "Lunch?", mode: .transcribe, app: "Notes")]
+        #expect(History.matching(entries, "cavell").map(\.text) == ["Send it to Kanwal."])
+        #expect(History.matching(entries, "slack").map(\.text) == ["Send it to Kanwal."])
+        #expect(History.matching(entries, "notes").map(\.text) == ["Lunch?"])
+    }
+}

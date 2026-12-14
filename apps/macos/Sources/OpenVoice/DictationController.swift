@@ -75,6 +75,8 @@ final class DictationController: ObservableObject {
     /// Changes whenever a session starts or ends, so that events an ended
     /// session had already queued can't act on the next one.
     private var sessionID = 0
+    /// This session and the app it writes to, for History.
+    private var historySource: HistorySource?
     private var streamer: PCMStreamer?
     /// Agent with text selected: the selection. Its answer can replace it
     /// (Replace in the Agent window), and the session ends.
@@ -208,6 +210,7 @@ final class DictationController: ObservableObject {
             return
         }
         var context = AppContext.current()
+        historySource = HistorySource.current()
         editTarget = nil
         replaceTarget = nil
         if mode == .respond, settings.editSelection, let target = SelectionTarget.current() {
@@ -345,7 +348,7 @@ final class DictationController: ObservableObject {
             let shown = answer.isEmpty ? tr("(No answer.)", "（没有回答。）") : answer
             chat.add(question: question, answer: shown, failed: answer.isEmpty, notes: notes,
                      replaceable: editTarget != nil)
-            History.shared.add(question, mode: .respond, answer: shown)
+            History.shared.add(question, mode: .respond, answer: shown, source: historySource)
             // An edit is one request, then the session ends. The answer may
             // not be a rewrite ("explain this"), so it replaces the selection
             // only when the user clicks Replace.
@@ -365,7 +368,7 @@ final class DictationController: ObservableObject {
             guard !heard.isEmpty else { clearLiveText(); break }
             NSPasteboard.general.clearContents()
             NSPasteboard.general.setString(heard, forType: .string)
-            History.shared.add(heard, mode: .summarize)
+            History.shared.add(heard, mode: .summarize, source: historySource)
             overlay.flash(.error(tr("Couldn't summarize, so what you said was copied: ", "摘要失败，已复制你说的内容：") + heard),
                           for: 4) { [weak self] in self?.sessionCard }
         case .transcript(let text, let raw, _):
@@ -374,7 +377,8 @@ final class DictationController: ObservableObject {
             if confirming {
                 draft = Self.joined(draft, text)
                 let heard = mode == .translate ? raw.trimmingCharacters(in: .whitespacesAndNewlines) : text
-                History.shared.add(heard, mode: mode, translation: mode == .translate ? text : nil)
+                History.shared.add(heard, mode: mode, translation: mode == .translate ? text : nil,
+                                   raw: raw, source: historySource)
                 if mode == .translate { translations.add(source: heard, translation: text, language: targetLanguage) }
                 if !overlay.isFlashing, let card = sessionCard { overlay.show(card) }
                 break
@@ -385,7 +389,7 @@ final class DictationController: ObservableObject {
             let heard = rewritten ? raw.trimmingCharacters(in: .whitespacesAndNewlines) : text
             let translation = rewritten ? text : nil
             History.shared.add(heard, mode: mode, translation: mode == .translate ? text : nil,
-                               summary: mode == .summarize ? text : nil)
+                               summary: mode == .summarize ? text : nil, raw: raw, source: historySource)
             if mode == .translate { translations.add(source: heard, translation: text, language: targetLanguage) }
             guard pasted else {
                 overlay.flash(.error(tr("No text field to paste into, so it was copied: ", "没有可粘贴的输入框，已复制：") + text),

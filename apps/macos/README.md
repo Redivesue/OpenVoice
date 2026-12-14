@@ -123,7 +123,9 @@ The OpenVoice window (menu bar → Settings…) has a tab for each area:
 - **History**: off until **Keep history** is turned on. Then what was
   pasted (with a summary, what was said above it), and Agent's
   exchanges, newest first and grouped by day (Today, Yesterday, then the
-  date); click an entry to expand it; search it, copy
+  date). Each entry names the app its text went to ("→ Slack"); click
+  an entry to expand it, with what was heard before clean-up when that
+  differs; search it, copy
   an entry to paste it again, or delete it. It stays on this Mac, in
   `~/Library/Application Support/OpenVoice/history.json`, left out of
   Time Machine backups. **Keep for** chooses how long: 1 day, 7 days, 30

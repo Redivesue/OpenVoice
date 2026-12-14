@@ -193,3 +193,36 @@ struct HistoryFileTests {
         }
     }
 }
+
+// MARK: Entry details (app, session, before clean-up)
+
+extension HistoryFileTests {
+    /// Each entry keeps its session, app and original through a save and a
+    /// relaunch; a translation's original isn't stored twice.
+    @Test func sessionAppAndOriginalSurviveARelaunch() {
+        with {
+            let history = History(directory: folder)
+            let source = HistorySource(session: UUID(), app: "Slack", appID: "com.tinyspeck.slackmacgap")
+            history.add("I think we should go.", mode: .transcribe, raw: "um so I think we should go", source: source)
+            history.add("Bonjour.", mode: .translate, translation: "Hello.", raw: "Bonjour.", source: source)
+            let back = History(directory: folder).entries
+            #expect(back.map(\.session) == [source.session, source.session])
+            #expect(back.allSatisfy { $0.app == "Slack" && $0.appID == "com.tinyspeck.slackmacgap" })
+            #expect(back[1].raw == "um so I think we should go")
+            #expect(back[0].raw == nil)
+        }
+    }
+
+    /// An entry added without a session (a retried sentence, the Translate
+    /// window) has none, and loads next to entries that do.
+    @Test func entriesWithoutASessionMixWithNewOnes() {
+        with {
+            let history = History(directory: folder)
+            history.add("retried", mode: .transcribe)
+            history.add("live", mode: .transcribe, source: HistorySource(session: UUID(), app: nil, appID: nil))
+            let back = History(directory: folder).entries
+            #expect(back.map(\.text) == ["live", "retried"])
+            #expect(back[0].session != nil && back[1].session == nil && back[0].app == nil)
+        }
+    }
+}

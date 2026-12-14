@@ -168,6 +168,9 @@ private struct HistoryRow: View {
                 Image(systemName: (entry.mode ?? .transcribe).iconName)
                     .foregroundStyle(.secondary)
                 Text((entry.mode ?? .transcribe).label)
+                if let app = entry.app {
+                    Text("→ \(app)")
+                }
                 // The day is the section's header.
                 Text(entry.date, style: .time)
                 Spacer()
@@ -201,6 +204,13 @@ private struct HistoryRow: View {
                 .font(.body)
                 .lineLimit(isExpanded ? nil : 2)
                 .textSelection(.enabled)
+            // What was heard before clean-up, when it differs: open the entry to see it.
+            if isExpanded, let raw = entry.raw {
+                (Text(tr("Before clean-up: ", "整理前：")).bold() + Text(raw))
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
+                    .textSelection(.enabled)
+            }
             if let output = entry.output, !output.isEmpty {
                 Text("→ \(output)")
                     .font(.callout)
