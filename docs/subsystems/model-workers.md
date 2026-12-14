@@ -8,10 +8,12 @@ Local model servers with OpenAI-compatible APIs. On a Mac they are vLLM with the
 |---|---|---|---:|
 | 8100 | Qwen/Qwen3-ASR-1.7B | speech, accurate | 4.7 GB |
 | 8103 | the same with a 4-bit decoder (`quantize_asr.py`) | speech, fast | 2.4 GB |
+| 8100 | instead of Qwen3-ASR: Cohere Transcribe 2 or Nano (`cohere_asr.py`, MLX through mlx-audio, not vLLM) | speech; the fast model is then off | 2.9 GB / 0.85 GB |
 | 8101 | mlx-community/Qwen3-4B-Instruct-2507-4bit | clean-up, translation, respond (tool calling: `--enable-auto-tool-choice --tool-call-parser hermes`) | 3.7 GB |
 | 8102 | optional, e.g. mlx-community/Hy-MT2-7B-4bit (`MT_MODEL=...`) | translation | 5.4 GB |
 | 8106 | Qwen/Qwen3-Embedding-0.6B (`--runner pooling`), only when `OPENVOICE_NOTES` is set | [notes](knowledge-base.md#notes-folders) embeddings | weights 1.2 GB |
 
+- **Speech output (Labs):** `start_local.sh` starts no speech server yet. On a GPU server, vLLM-Omni serves Qwen3-TTS: `vllm-omni serve Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice --omni --trust-remote-code --port 8104`, and the host runs with `OPENVOICE_LABS=1 OPENVOICE_TTS_URL=http://127.0.0.1:8104` ([tts-director](tts-director.md)). Its stock deploy config gives each of its two stages 0.3 of the GPU's memory.
 - **Setup:** `git clone https://github.com/vllm-project/vllm-metal && cd vllm-metal && ./install.sh` (macOS 15+, Apple silicon). The script expects it under `$OPENVOICE_WORK` (default `~/openvoice-work`); override with `VLLM=<venv>/bin`.
 - **ASR memory cap:** `mlx_cache_profile/sitecustomize.py` limits MLX's reusable-buffer cache to 128 MiB in the ASR processes only. Peak memory fell from 12 GB to 5.9 GB, with identical transcripts on 320 clips.
 - **Fast ASR:** the community `mlx-community/Qwen3-ASR-1.7B-4bit` build does not load on vllm-metal (its audio-encoder weights are in a different layout). `quantize_asr.py` quantizes only the decoder of the official checkpoint and keeps the layout the server expects; the start script runs it once.

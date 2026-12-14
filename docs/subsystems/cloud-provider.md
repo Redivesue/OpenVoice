@@ -17,8 +17,9 @@ Three settings per stage, read when the host starts:
 | `llm` | `OPENVOICE_LLM_URL` | `OPENVOICE_LLM_MODEL` | `OPENVOICE_LLM_KEY` |
 | `mt` | `OPENVOICE_MT_URL` | `OPENVOICE_MT_MODEL` | `OPENVOICE_MT_KEY` (the `llm` key when `mt` uses the `llm` server) |
 | `embed` | `OPENVOICE_EMBED_URL` | `OPENVOICE_EMBED_MODEL` | `OPENVOICE_EMBED_KEY` |
+| `tts` (Labs) | `OPENVOICE_TTS_URL` | `OPENVOICE_TTS_MODEL` | `OPENVOICE_TTS_KEY` |
 
-- **The server** is the base URL, without `/v1`. The host adds the OpenAI-compatible routes `/v1/audio/transcriptions` (speech), `/v1/chat/completions` (text, translation) or `/v1/embeddings` (notes).
+- **The server** is the base URL, without `/v1`. The host adds the OpenAI-compatible routes `/v1/audio/transcriptions` (speech), `/v1/chat/completions` (text, translation), `/v1/embeddings` (notes) or `/v1/audio/speech` (speech output).
 - **The key** goes as `Authorization: Bearer <key>` to that stage's server and to no other. It is never logged and never returned by any route.
 - **No key without https.** A key for a server off this device needs an `https` URL; otherwise the host refuses to start. A server on this device (`127.0.0.1`, `localhost`, `::1`) may use `http`.
 - **Health.** `GET /v1/health` reports each stage's `local` (on this device or not) and `host` (the server's host name; never its path or key), so a client can show where each stage runs.
@@ -31,6 +32,7 @@ Three settings per stage, read when the host starts:
 | `llm` | The recognized text for clean-up and summaries. In respond mode: the request, the conversation history, any selected text, and the passages from the user's notes that match it. |
 | `mt` | The text to translate, and dictionary terms. |
 | `embed` | Note passages while indexing, and each request it looks up. |
+| `tts` | The text to read aloud: in respond mode, the answer, which can quote the user's notes. |
 
 ## Consent
 
@@ -40,7 +42,12 @@ The host trusts its settings: whoever starts it decides where each stage goes. C
 - asks again when the server changes;
 - keeps the key in the system keychain, never in a settings file.
 
-The macOS app does this in its Model tab: each stage runs on this Mac or on a server the user names, and a server off this Mac is used only after the user ticks what that stage sends and where. A different server asks again.
+The macOS app does this in its Model tab: each stage's dropdown offers the built-in model, the models Ollama or LM Studio serve on this Mac (found at `127.0.0.1:11434` and `:1234`; on this Mac, so no consent), and "Another server…". A server off this Mac is used only after the user ticks what that stage sends and where. A different server asks again.
+
+Translation the user kept on this Mac stays on the local text model when only the text model moves. Without the local text model:
+
+- a text model server also on this Mac takes translation too;
+- one off this Mac never does unasked. Removing the local text model offers "Remove, and Translate on <server>", saying what translation sends. If the model was never downloaded, the Model tab says translation is waiting for it.
 
 ## Not covered
 

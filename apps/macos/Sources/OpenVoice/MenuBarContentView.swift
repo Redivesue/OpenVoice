@@ -81,6 +81,9 @@ struct MenuBarContentView: View {
                 MenuRow(title: tr("Translate Window", "翻译窗口")) {
                     TranslateLog.shared.show()
                 }
+                MenuRow(title: tr("Agent Window", "Agent 窗口")) {
+                    AgentChat.shared.open()
+                }
                 MenuRow(title: tr("Settings…", "设置…")) {
                     openWindow(id: "settings")
                     NSApp.activate(ignoringOtherApps: true)
@@ -107,6 +110,7 @@ struct MenuBarContentView: View {
                 modeRow(.transcribe, key: settings.transcribeHotkey.displayName)
                 modeRow(.translate, key: settings.translateHotkey.displayName)
                 modeRow(.respond, key: settings.respondHotkey.displayName)
+                modeRow(.summarize, key: settings.summaryHotkey.displayName)
             }
         case .listening:
             Text(settings.useHotkeys ? tr("Listening… (tap the hotkey again to stop)", "正在聆听…（再按一次热键可停止）")
