@@ -15,28 +15,46 @@ struct HistoryView: View {
         let shown = History.matching(history.entries, query)
         VStack(alignment: .leading, spacing: 0) {
             // The switch first, as a card: whether anything is kept at all.
-            HStack(spacing: 12) {
-                Image(systemName: settings.keepHistory ? "clock.arrow.circlepath" : "clock.badge.xmark")
-                    .font(.title2)
-                    .foregroundStyle(settings.keepHistory ? Color.accentColor : Color.secondary)
-                    .frame(width: 28)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(tr("Keep history", "保存历史记录"))
-                        .font(.body.weight(.medium))
-                    Text(tr("On this Mac only, not in Time Machine backups. Turning it off deletes what was kept.",
-                            "只保存在本机，不进入 Time Machine 备份。关闭后会删除已保存的记录。"))
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                Spacer()
-                Toggle("", isOn: $settings.keepHistory)
-                    .toggleStyle(.switch)
-                    .labelsHidden()
-                    // Off means nothing kept: what was kept goes too.
-                    .onChange(of: settings.keepHistory) { _, keep in
-                        if !keep { history.clear() }
+            VStack(alignment: .leading, spacing: 10) {
+                HStack(spacing: 12) {
+                    Image(systemName: settings.keepHistory ? "clock.arrow.circlepath" : "clock.badge.xmark")
+                        .font(.title2)
+                        .foregroundStyle(settings.keepHistory ? Color.accentColor : Color.secondary)
+                        .frame(width: 28)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(tr("Keep history", "保存历史记录"))
+                            .font(.body.weight(.medium))
+                        Text(tr("On this Mac only, not in Time Machine backups. Turning it off deletes what was kept.",
+                                "只保存在本机，不进入 Time Machine 备份。关闭后会删除已保存的记录。"))
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
+                    Spacer()
+                    Toggle("", isOn: $settings.keepHistory)
+                        .toggleStyle(.switch)
+                        .labelsHidden()
+                        // Off means nothing kept: what was kept goes too.
+                        .onChange(of: settings.keepHistory) { _, keep in
+                            if !keep { history.clear() }
+                        }
+                }
+                if settings.keepHistory {
+                    Divider()
+                    HStack {
+                        Text(tr("Keep for", "保留时长"))
+                        Spacer()
+                        // Named for VoiceOver; the name is shown once, by the Text.
+                        Picker(tr("Keep for", "保留时长"), selection: $settings.historyKeepDays) {
+                            ForEach(History.keepDayChoices, id: \.self) { days in
+                                Text(History.keepForLabel(days)).tag(days)
+                            }
+                        }
+                        .labelsHidden()
+                        .fixedSize()
+                        .onChange(of: settings.historyKeepDays) { history.prune() }
+                    }
+                }
             }
             .padding(12)
             .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(Color.primary.opacity(0.05)))
@@ -108,9 +126,13 @@ struct HistoryView: View {
         .frame(minWidth: 480, minHeight: 360)
         // Dates and times in the app's language, not the Mac's.
         .environment(\.locale, History.locale)
+        // At midnight: Today and Yesterday move on, and what Keep for no
+        // longer keeps goes, even with the app left running for days.
         .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged).receive(on: RunLoop.main)) { _ in
             today = Calendar.current.startOfDay(for: .now)
+            history.prune()
         }
+        .onAppear { history.prune() }
     }
 }
 

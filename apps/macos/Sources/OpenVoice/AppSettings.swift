@@ -119,6 +119,12 @@ final class AppSettings: ObservableObject {
         didSet { UserDefaults.standard.set(keepHistory, forKey: Keys.keepHistory) }
     }
 
+    /// How many days History keeps an entry; 0 keeps it until it is
+    /// deleted (the default). History also keeps at most its latest 2000.
+    @Published var historyKeepDays: Int {
+        didSet { UserDefaults.standard.set(historyKeepDays, forKey: Keys.historyKeepDays) }
+    }
+
     @Published var hasCompletedOnboarding: Bool {
         didSet { UserDefaults.standard.set(hasCompletedOnboarding, forKey: Keys.hasCompletedOnboarding) }
     }
@@ -184,6 +190,7 @@ final class AppSettings: ObservableObject {
         static let endSilenceMs = "endSilenceMs"
         static let hasCompletedOnboarding = "hasCompletedOnboarding"
         static let keepHistory = "keepHistory"
+        static let historyKeepDays = "historyKeepDays"
         static let speechSpeed = "speechSpeed"
         static let cleanUp = "cleanUp"
         static let useHotkeys = "useHotkeys"
@@ -212,6 +219,7 @@ final class AppSettings: ObservableObject {
         endSilenceMs = min(max(stored, Self.endSilenceRange.lowerBound), Self.endSilenceRange.upperBound)
         hasCompletedOnboarding = defaults.bool(forKey: Keys.hasCompletedOnboarding)
         keepHistory = defaults.bool(forKey: Keys.keepHistory)
+        historyKeepDays = max(0, defaults.integer(forKey: Keys.historyKeepDays))
         cleanUp = defaults.object(forKey: Keys.cleanUp) as? Bool ?? true
         useHotkeys = defaults.object(forKey: Keys.useHotkeys) as? Bool ?? true
         holdToTalk = defaults.bool(forKey: Keys.holdToTalk)

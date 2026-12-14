@@ -83,3 +83,28 @@ struct HistoryDayTests {
         #expect(History.dayTitle(day, now: now, calendar: calendar).contains("Dec"))
     }
 }
+
+struct HistoryKeepForTests {
+    private let now = Date(timeIntervalSince1970: 2_000_000_000)
+
+    private func ago(_ days: Double) -> HistoryEntry {
+        HistoryEntry(id: UUID(), date: now.addingTimeInterval(-days * 86_400), text: "\(days)", mode: .transcribe)
+    }
+
+    /// Keep for N days drops what is older than N days; Forever (0) keeps
+    /// everything; both keep at most the newest `max`.
+    @Test func oldEntriesGoAfterTheChosenDays() {
+        let entries = [ago(0), ago(0.5), ago(6.9), ago(7.1), ago(40)]
+        #expect(History.pruned(entries, keepDays: 1, now: now).map(\.text) == ["0.0", "0.5"])
+        #expect(History.pruned(entries, keepDays: 7, now: now).map(\.text) == ["0.0", "0.5", "6.9"])
+        #expect(History.pruned(entries, keepDays: 30, now: now).count == 4)
+        #expect(History.pruned(entries, keepDays: 0, now: now).count == 5)
+        #expect(History.pruned(entries, keepDays: 0, max: 2, now: now).map(\.text) == ["0.0", "0.5"])
+    }
+
+    /// Forever stays the default, as History kept entries before this setting.
+    @Test func foreverIsTheDefaultChoice() {
+        #expect(History.keepDayChoices.contains(0))
+        #expect(History.maxEntries == 2000)
+    }
+}

@@ -21,12 +21,17 @@ struct HistoryEntry: Identifiable, Codable {
 
 /// Every pasted sentence and Agent exchange, newest first, when
 /// AppSettings.keepHistory is on: kept on this Mac only, in
-/// ~/Library/Application Support/OpenVoice/history.json, the latest 200. The file is left out of Time Machine
+/// ~/Library/Application Support/OpenVoice/history.json: for as many days as
+/// AppSettings.historyKeepDays says (until deleted by default), and at most the latest 2000. The file is left out of Time Machine
 /// backups, so Clear leaves no copy behind.
 @MainActor
 final class History: ObservableObject {
     static let shared = History()
-    private static let maxEntries = 200
+    /// A safety limit, so the file (rewritten on every add) stays small:
+    /// about 1 MB.
+    nonisolated static let maxEntries = 2000
+    /// The choices for how long entries are kept, in days; 0 is until deleted.
+    nonisolated static let keepDayChoices = [1, 7, 30, 0]
 
     @Published private(set) var entries: [HistoryEntry] = []
     private let fileURL: URL
@@ -43,6 +48,7 @@ final class History: ObservableObject {
         guard let data = try? Data(contentsOf: fileURL) else { return }
         if let entries = try? JSONDecoder().decode([HistoryEntry].self, from: data) {
             self.entries = entries
+            prune()
         } else {
             // Unreadable (damaged, or from a newer version): set it aside
             // rather than overwrite it with the next entry.
@@ -56,8 +62,39 @@ final class History: ObservableObject {
         guard AppSettings.shared.keepHistory else { return }
         entries.insert(HistoryEntry(id: UUID(), date: .now, text: text, mode: mode, translation: translation, answer: answer,
                                     summary: summary), at: 0)
-        entries = Array(entries.prefix(Self.maxEntries))
+        entries = Self.pruned(entries, keepDays: AppSettings.shared.historyKeepDays)
         save()
+    }
+
+    /// Removes what is older than History keeps (AppSettings.historyKeepDays):
+    /// at launch, on each add, when the setting changes and when History is
+    /// opened, so an app left running all week still lets old entries go.
+    func prune() {
+        let kept = Self.pruned(entries, keepDays: AppSettings.shared.historyKeepDays)
+        guard kept.count != entries.count else { return }
+        entries = kept
+        save()
+    }
+
+    /// `entries` without those older than `keepDays` days (none for 0), and
+    /// at most the newest `max`.
+    nonisolated static func pruned(_ entries: [HistoryEntry], keepDays: Int, max: Int = maxEntries,
+                                   now: Date = .now) -> [HistoryEntry] {
+        var kept = entries
+        if keepDays > 0 {
+            let oldest = now.addingTimeInterval(-Double(keepDays) * 86_400)
+            kept.removeAll { $0.date < oldest }
+        }
+        return Array(kept.prefix(max))
+    }
+
+    /// A "Keep for" choice's name.
+    static func keepForLabel(_ days: Int) -> String {
+        switch days {
+        case 0: tr("Forever", "永久")
+        case 1: tr("1 day", "1 天")
+        default: tr("\(days) days", "\(days) 天")
+        }
     }
 
     func remove(_ id: UUID) {
