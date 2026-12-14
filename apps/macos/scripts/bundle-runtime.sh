@@ -70,4 +70,9 @@ PYTHONPATH="$DEST/site-packages" "$PYTHON" -s -c \
 # And the Cohere speech worker's model loader (host/workers/cohere_asr.py).
 PYTHONPATH="$DEST/site-packages" "$PYTHON" -s -c "from mlx_audio.stt.utils import load_model" 2>/dev/null \
     || { echo "error: mlx-audio in the bundle doesn't load" >&2; exit 1; }
+# And the model code the servers load, which trim-bundle.sh's keep_dirs must keep:
+# a folder a newer release renames fails the build here, not the user's launch.
+PYTHONPATH="$DEST/site-packages" "$PYTHON" -s -c \
+    "from transformers.models import auto, qwen2, qwen3, qwen3_asr, whisper; import mlx_vlm, mlx_lm.models.qwen3" 2>/dev/null \
+    || { echo "error: a model's code is missing from the bundle (trim-bundle.sh's keep_dirs?)" >&2; exit 1; }
 du -sh "$DEST" | sed 's/^/==> runtime bundled: /'
