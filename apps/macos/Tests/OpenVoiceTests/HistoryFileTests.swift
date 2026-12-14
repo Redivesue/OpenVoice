@@ -284,3 +284,65 @@ extension HistoryFileTests {
         #expect(History.filtered(entries, mode: nil, app: "Notes").isEmpty)
     }
 }
+
+// MARK: Pin and export
+
+extension HistoryFileTests {
+    /// A pin is saved, survives Keep for at launch and Delete older than,
+    /// and unpinning lets the entry go; Clear removes pinned entries too.
+    @Test func pinsAreSavedAndProtectFromAutomaticDeletes() throws {
+        try with(days: 7) {
+            let old = HistoryEntry(id: UUID(), date: .now.addingTimeInterval(-6 * 86_400), text: "address", mode: .transcribe)
+            try write([old])
+            let history = History(directory: folder)
+            history.togglePin([old.id])
+            AppSettings.shared.historyKeepDays = 1
+            let relaunched = History(directory: folder)
+            #expect(relaunched.entries.map(\.text) == ["address"])
+            #expect(relaunched.entries[0].pinned == true)
+            relaunched.deleteOlder(than: 1)
+            #expect(relaunched.entries.count == 1)
+            relaunched.togglePin([old.id])
+            relaunched.prune()
+            #expect(relaunched.entries.isEmpty)
+
+            relaunched.add("new", mode: .transcribe)
+            relaunched.togglePin(relaunched.entries.map(\.id))
+            relaunched.clear()
+            #expect(History(directory: folder).entries.isEmpty)
+        }
+    }
+
+    /// Pinning a session pins every sentence; a session only partly pinned
+    /// becomes fully pinned, and pinning again unpins it all.
+    @Test func pinningASessionPinsAllItsSentences() {
+        with {
+            let history = History(directory: folder)
+            let source = HistorySource(session: UUID(), app: nil, appID: nil)
+            for text in ["one", "two", "three"] { history.add(text, mode: .transcribe, source: source) }
+            let ids = history.entries.map(\.id)
+            history.togglePin([ids[0]])
+            history.togglePin(ids)
+            #expect(history.entries.allSatisfy { $0.pinned == true })
+            history.togglePin(ids)
+            #expect(History(directory: folder).entries.allSatisfy { $0.pinned == nil })
+        }
+    }
+
+    /// Export of nothing is just the title; export of what was added reads
+    /// back in Markdown with the app, in any script.
+    @Test func exportOfRealEntries() {
+        with {
+            #expect(History.markdown([]).trimmingCharacters(in: .whitespacesAndNewlines).hasPrefix("# "))
+            #expect(!History.markdown([]).contains("##"))
+            let history = History(directory: folder)
+            let source = HistorySource(session: UUID(), app: "Notes", appID: "com.apple.Notes")
+            history.add("你好。", mode: .transcribe, source: source)
+            history.add("谢谢。", mode: .transcribe, source: source)
+            let md = History.markdown(history.entries)
+            #expect(md.contains("你好。谢谢。"))
+            #expect(md.contains("→ Notes"))
+            #expect(md.contains("## " + tr("Today", "今天")))
+        }
+    }
+}

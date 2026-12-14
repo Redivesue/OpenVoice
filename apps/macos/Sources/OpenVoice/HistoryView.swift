@@ -1,5 +1,6 @@
 import AppKit
 import SwiftUI
+import UniformTypeIdentifiers
 
 /// The History tab: every pasted sentence, newest first and grouped by day,
 /// kept by History so it survives a restart.
@@ -83,6 +84,8 @@ struct HistoryView: View {
                         }
                     }
                     .fixedSize()
+                    Button(tr("Export…", "导出…")) { export(shown) }
+                        .help(tr("Save what is shown as Markdown", "将当前显示的记录保存为 Markdown"))
                     Button(tr("Clear", "清空"), role: .destructive) { confirmingClear = true }
                         .confirmationDialog(tr("Delete all history?", "删除全部历史记录？"), isPresented: $confirmingClear) {
                             Button(tr("Delete All", "全部删除"), role: .destructive) { history.clear() }
@@ -190,6 +193,24 @@ struct HistoryView: View {
             if let appFilter, !apps.contains(appFilter) { self.appFilter = nil }
         }
     }
+
+    /// Saves `entries` (what search and the filters show) as a Markdown file
+    /// the user picks.
+    private func export(_ entries: [HistoryEntry]) {
+        let panel = NSSavePanel()
+        panel.nameFieldStringValue = tr("OpenVoice history.md", "OpenVoice 历史记录.md")
+        panel.allowedContentTypes = [UTType(filenameExtension: "md") ?? .plainText]
+        guard panel.runModal() == .OK, let url = panel.url else { return }
+        do {
+            try History.markdown(entries).write(to: url, atomically: true, encoding: .utf8)
+        } catch {
+            // Say so, rather than leave the user looking for a file that
+            // was never written (a read-only folder, a full disk).
+            let alert = NSAlert(error: error)
+            alert.messageText = tr("Couldn't export History", "无法导出历史记录")
+            alert.runModal()
+        }
+    }
 }
 
 private struct HistoryRow: View {
@@ -213,6 +234,7 @@ private struct HistoryRow: View {
                 Spacer()
                 Image(systemName: isExpanded ? "chevron.up" : "chevron.down")
                     .foregroundStyle(.tertiary)
+                PinButton(ids: [entry.id], pinned: entry.pinned == true)
                 Button {
                     copyToClipboard()
                 } label: {
@@ -313,6 +335,11 @@ private struct SessionRow: View {
                 Spacer()
                 Image(systemName: isExpanded ? "chevron.up" : "chevron.down")
                     .foregroundStyle(.tertiary)
+                // The whole session, also its sentences search or the other
+                // day hides: a pin keeps all of them.
+                let session = History.wholeSessions(entries, in: History.shared.entries)
+                PinButton(ids: session, pinned: History.shared.entries
+                    .filter { session.contains($0.id) }.allSatisfy { $0.pinned == true })
                 Button {
                     copyToClipboard()
                 } label: {
@@ -376,6 +403,23 @@ private struct SessionRow: View {
                 justCopied = false
             }
         }
+    }
+}
+
+/// Pins entries so Keep for and Delete older than leave them, or unpins them.
+private struct PinButton: View {
+    let ids: [UUID]
+    let pinned: Bool
+
+    var body: some View {
+        Button {
+            History.shared.togglePin(ids)
+        } label: {
+            Image(systemName: pinned ? "pin.fill" : "pin")
+                .foregroundStyle(pinned ? Color.orange : Color.secondary)
+        }
+        .buttonStyle(.plain)
+        .help(pinned ? tr("Unpin", "取消固定") : tr("Pin: Keep for and Delete older than leave it", "固定：不会被自动删除"))
     }
 }
 

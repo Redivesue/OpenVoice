@@ -234,3 +234,54 @@ struct HistoryFilterTests {
         #expect(History.apps(in: entries) == ["Notes", "Slack"])
     }
 }
+
+@MainActor
+struct HistoryExportPinTests {
+    private let now = Date(timeIntervalSince1970: 2_000_000_000)
+
+    private func entry(_ text: String, daysAgo: Double, pinned: Bool? = nil, session: UUID? = nil,
+                       mode: DictationMode = .transcribe, output: String? = nil, app: String? = nil) -> HistoryEntry {
+        HistoryEntry(id: UUID(), date: now.addingTimeInterval(-daysAgo * 86_400), text: text, mode: mode,
+                     translation: mode == .translate ? output : nil, answer: mode == .respond ? output : nil,
+                     session: session, app: app, pinned: pinned)
+    }
+
+    /// Pinned entries survive Keep for, Delete older than and the limit.
+    @Test func pinnedEntriesAreNeverRemovedAutomatically() {
+        let entries = [entry("new", daysAgo: 0), entry("old pinned", daysAgo: 40, pinned: true), entry("old", daysAgo: 40)]
+        #expect(History.pruned(entries, keepDays: 7, now: now).map(\.text) == ["new", "old pinned"])
+        #expect(History.pruned(entries, keepDays: 0, max: 1, now: now).map(\.text) == ["new", "old pinned"])
+    }
+
+    /// Export writes a heading per day, a session as one paragraph with its
+    /// translation, and Agent's questions with their answers.
+    @Test func exportIsMarkdownByDayAndSession() {
+        let s = UUID()
+        let entries = [entry("Thanks.", daysAgo: 0, session: s, mode: .translate, output: "Merci.", app: "Slack"),
+                       entry("Hello.", daysAgo: 0, session: s, mode: .translate, output: "Bonjour.", app: "Slack"),
+                       entry("What time is it?", daysAgo: 1, mode: .respond, output: "Three o'clock.")]
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "UTC")!
+        let md = History.markdown(entries, now: now, calendar: calendar)
+        #expect(md.hasPrefix("# "))
+        #expect(md.contains("## " + tr("Today", "今天")))
+        #expect(md.contains("## " + tr("Yesterday", "昨天")))
+        #expect(md.contains("Hello. Thanks.") && md.contains("→ Bonjour. Merci.") && md.contains("→ Slack"))
+        #expect(md.contains("> What time is it?") && md.contains("Three o'clock."))
+    }
+}
+
+struct HistoryPinTests {
+    /// A card that shows part of a session (search, or the other day)
+    /// pins the whole session, and leaves other sessions alone.
+    @Test func pinningACardCoversItsWholeSession() {
+        let s = UUID(), other = UUID()
+        func entry(_ text: String, _ session: UUID?) -> HistoryEntry {
+            HistoryEntry(id: UUID(), date: .now, text: text, mode: .transcribe, session: session)
+        }
+        let all = [entry("a1", s), entry("b1", other), entry("a2", s), entry("lone", nil)]
+        let ids = History.wholeSessions([all[2]], in: all)
+        #expect(Set(ids) == Set([all[0].id, all[2].id]))
+        #expect(History.wholeSessions([all[3]], in: all) == [all[3].id])
+    }
+}

@@ -35,6 +35,9 @@ struct HistoryEntry: Identifiable, Codable {
     /// The app the text went to, by name and bundle id.
     var app: String?
     var appID: String?
+    /// Pinned: kept by Keep for, Delete older than and the 2000 limit;
+    /// only deleting it, or Clear, removes it.
+    var pinned: Bool?
 
     /// What came of `text`, shown under it and copied: the translation,
     /// the answer or the summary.
@@ -44,13 +47,14 @@ struct HistoryEntry: Identifiable, Codable {
 /// Every pasted sentence and Agent exchange, newest first, when
 /// AppSettings.keepHistory is on: kept on this Mac only, in
 /// ~/Library/Application Support/OpenVoice/history.json: for as many days as
-/// AppSettings.historyKeepDays says (until deleted by default), and at most the latest 2000. The file is left out of Time Machine
+/// AppSettings.historyKeepDays says (until deleted by default), and at most the latest 2000 unpinned. The file is left out of Time Machine
 /// backups, so Clear leaves no copy behind.
 @MainActor
 final class History: ObservableObject {
     static let shared = History()
-    /// A safety limit, so the file (rewritten on every add) stays small:
-    /// about 1 MB.
+    /// A safety limit on unpinned entries, so the file (rewritten on every
+    /// add) stays near 1 MB. Pinned entries aren't counted: the file grows
+    /// past it only by what the user chose to pin.
     nonisolated static let maxEntries = 2000
     /// The choices for how long entries are kept, in days; 0 is until deleted.
     nonisolated static let keepDayChoices = [1, 7, 30, 0]
@@ -110,15 +114,21 @@ final class History: ObservableObject {
     }
 
     /// `entries` without those older than `keepDays` days (none for 0), and
-    /// at most the newest `max`.
+    /// at most the newest `max`; pinned entries are always kept.
     nonisolated static func pruned(_ entries: [HistoryEntry], keepDays: Int, max: Int = maxEntries,
                                    now: Date = .now) -> [HistoryEntry] {
         var kept = entries
         if keepDays > 0 {
             let oldest = now.addingTimeInterval(-Double(keepDays) * 86_400)
-            kept.removeAll { $0.date < oldest }
+            kept.removeAll { $0.date < oldest && $0.pinned != true }
         }
-        return Array(kept.prefix(max))
+        // The limit counts only what isn't pinned.
+        var unpinned = 0
+        return kept.filter { entry in
+            guard entry.pinned != true else { return true }
+            unpinned += 1
+            return unpinned <= max
+        }
     }
 
     /// A "Keep for" choice's name.
@@ -258,6 +268,54 @@ final class History: ObservableObject {
         entries = []
         save()
         try? FileManager.default.removeItem(at: asideURL)
+    }
+
+    /// A card's entries and every other entry of their sessions: a session
+    /// card shows only the sentences of one day that search lets through,
+    /// but pinning it pins the whole session.
+    nonisolated static func wholeSessions(_ shown: [HistoryEntry], in all: [HistoryEntry]) -> [UUID] {
+        let sessions = Set(shown.compactMap(\.session))
+        let ids = Set(shown.map(\.id))
+        return all.filter { ids.contains($0.id) || $0.session.map(sessions.contains) == true }.map(\.id)
+    }
+
+    /// Pins the entries, or unpins them when they all are pinned.
+    func togglePin(_ ids: [UUID]) {
+        let ids = Set(ids)
+        let pin = !entries.filter { ids.contains($0.id) }.allSatisfy { $0.pinned == true }
+        for i in entries.indices where ids.contains(entries[i].id) {
+            entries[i].pinned = pin ? true : nil
+        }
+        save()
+    }
+
+    /// The entries as Markdown, for Export: a heading per day, then each
+    /// session (or entry) with its time, mode and app, what was said, and
+    /// what came of it.
+    static func markdown(_ entries: [HistoryEntry], now: Date = .now, calendar: Calendar = .current) -> String {
+        var lines = ["# " + tr("OpenVoice history", "OpenVoice 历史记录")]
+        for day in byDay(entries, calendar: calendar) {
+            lines += ["", "## " + dayTitle(day.day, now: now, calendar: calendar)]
+            for session in bySession(day.entries) {
+                let first = session[0]
+                var style = Date.FormatStyle(date: .omitted, time: .shortened).locale(locale)
+                style.timeZone = calendar.timeZone
+                var heading = first.date.formatted(style) + " · " + (first.mode ?? .transcribe).label
+                if let app = first.app { heading += " → " + app }
+                lines += ["", "**\(heading)**", ""]
+                if first.mode == .respond {
+                    for entry in session {
+                        lines.append("> " + entry.text)
+                        if let answer = entry.output { lines += ["", answer, ""] }
+                    }
+                } else {
+                    lines.append(joined(session.map(\.text)))
+                    let outputs = session.compactMap(\.output)
+                    if outputs.count == session.count { lines += ["", "→ " + joined(outputs)] }
+                }
+            }
+        }
+        return lines.joined(separator: "\n") + "\n"
     }
 
     /// Deletes the given entries: the sentences a session card shows, and

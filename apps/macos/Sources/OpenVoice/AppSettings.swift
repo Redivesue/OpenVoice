@@ -120,7 +120,8 @@ final class AppSettings: ObservableObject {
     }
 
     /// How many days History keeps an entry; 0 keeps it until it is
-    /// deleted (the default). History also keeps at most its latest 2000.
+    /// deleted (the default). History also keeps at most its latest 2000
+    /// unpinned entries.
     @Published var historyKeepDays: Int {
         didSet { UserDefaults.standard.set(historyKeepDays, forKey: Keys.historyKeepDays) }
     }
