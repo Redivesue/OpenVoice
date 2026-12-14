@@ -122,7 +122,8 @@ The OpenVoice window (menu bar → Settings…) has a tab for each area:
   `options.replacements` in every mode but Agent.
 - **History**: off until **Keep history** is turned on. Then what was
   pasted (with a summary, what was said above it), and Agent's
-  exchanges, newest first; click an entry to expand it; search it, copy
+  exchanges, newest first and grouped by day (Today, Yesterday, then the
+  date); click an entry to expand it; search it, copy
   an entry to paste it again, or delete it. It stays on this Mac, in
   `~/Library/Application Support/OpenVoice/history.json` (the latest 200),
   left out of Time Machine backups; Clear, or turning it off, deletes it.

@@ -1,12 +1,15 @@
 import AppKit
 import SwiftUI
 
-/// The History tab: every pasted sentence, newest first, kept by History so
-/// it survives a restart.
+/// The History tab: every pasted sentence, newest first and grouped by day,
+/// kept by History so it survives a restart.
 struct HistoryView: View {
     @ObservedObject private var history = History.shared
     @ObservedObject private var settings = AppSettings.shared
     @State private var query = ""
+    /// The start of today, moved on at midnight, so Today and Yesterday
+    /// stay right while the window is open.
+    @State private var today = Calendar.current.startOfDay(for: .now)
 
     var body: some View {
         let shown = History.matching(history.entries, query)
@@ -81,13 +84,33 @@ struct HistoryView: View {
                 ContentUnavailableView.search(text: query)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
-                List(shown) { entry in
-                    HistoryRow(entry: entry)
+                // One section per day, newest first, so a long history
+                // reads like a diary rather than one long list.
+                List {
+                    ForEach(History.byDay(shown), id: \.day) { group in
+                        Section {
+                            ForEach(group.entries) { entry in
+                                HistoryRow(entry: entry)
+                            }
+                        } header: {
+                            HStack {
+                                Text(History.dayTitle(group.day, now: today))
+                                Spacer()
+                                Text("\(group.entries.count)")
+                                    .foregroundStyle(.tertiary)
+                            }
+                        }
+                    }
                 }
                 .listStyle(.inset)
             }
         }
         .frame(minWidth: 480, minHeight: 360)
+        // Dates and times in the app's language, not the Mac's.
+        .environment(\.locale, History.locale)
+        .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged).receive(on: RunLoop.main)) { _ in
+            today = Calendar.current.startOfDay(for: .now)
+        }
     }
 }
 
@@ -104,7 +127,8 @@ private struct HistoryRow: View {
                 Image(systemName: (entry.mode ?? .transcribe).iconName)
                     .foregroundStyle(.secondary)
                 Text((entry.mode ?? .transcribe).label)
-                Text(entry.date, style: .date) + Text(" ") + Text(entry.date, style: .time)
+                // The day is the section's header.
+                Text(entry.date, style: .time)
                 Spacer()
                 Image(systemName: isExpanded ? "chevron.up" : "chevron.down")
                     .foregroundStyle(.tertiary)

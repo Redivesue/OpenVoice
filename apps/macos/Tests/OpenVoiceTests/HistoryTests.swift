@@ -17,3 +17,69 @@ struct HistoryTests {
         #expect(History.matching(entries, "nothing").isEmpty)
     }
 }
+
+@MainActor
+struct HistoryDayTests {
+    private var calendar: Calendar {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "America/Toronto")!
+        return calendar
+    }
+
+    private func at(_ text: String, _ year: Int, _ month: Int, _ day: Int, _ hour: Int, _ minute: Int = 0) -> HistoryEntry {
+        let date = calendar.date(from: DateComponents(year: year, month: month, day: day, hour: hour, minute: minute))!
+        return HistoryEntry(id: UUID(), date: date, text: text, mode: .transcribe)
+    }
+
+    /// Entries are grouped by the calendar day they were said on, newest day
+    /// first, and keep their order within a day; midnight starts a new day.
+    @Test func entriesAreGroupedByDay() {
+        let entries = [at("late", 2026, 12, 14, 0, 5), at("before midnight", 2026, 12, 13, 23, 55),
+                       at("morning", 2026, 12, 13, 9), at("last week", 2026, 12, 7, 12)]
+        let days = History.byDay(entries, calendar: calendar)
+        #expect(days.map { $0.entries.map(\.text) } == [["late"], ["before midnight", "morning"], ["last week"]])
+        #expect(days.map(\.day) == [at("", 2026, 12, 14, 0).date, at("", 2026, 12, 13, 0).date, at("", 2026, 12, 7, 0).date])
+        #expect(History.byDay([], calendar: calendar).isEmpty)
+    }
+
+    /// Today and Yesterday by name; other days by date, with the year only
+    /// when it isn't this year.
+    @Test func dayTitlesNameTodayAndYesterday() {
+        let now = at("", 2026, 12, 14, 10).date
+        #expect(History.dayTitle(at("", 2026, 12, 14, 0).date, now: now, calendar: calendar) == tr("Today", "今天"))
+        #expect(History.dayTitle(at("", 2026, 12, 13, 0).date, now: now, calendar: calendar) == tr("Yesterday", "昨天"))
+        let earlier = History.dayTitle(at("", 2026, 12, 8, 0).date, now: now, calendar: calendar)
+        #expect(earlier.contains("8") && !earlier.contains("2026"))
+        #expect(History.dayTitle(at("", 2025, 12, 8, 0).date, now: now, calendar: calendar).contains("2025"))
+    }
+
+    /// The app's language changes only the words: the Mac's region (date
+    /// order) and 12- or 24-hour clock stay.
+    @Test func theLocaleKeepsTheMacsRegionAndClock() {
+        let date = at("", 2026, 12, 8, 15).date
+        var style = Date.FormatStyle(date: .abbreviated, time: .shortened)
+        style.timeZone = calendar.timeZone
+        func shown(_ language: AppLanguage, _ mac: String) -> String {
+            date.formatted(style.locale(History.locale(language, keeping: Locale(identifier: mac))))
+        }
+        #expect(shown(.english, "en_GB").hasPrefix("8 Dec 2026"))
+        #expect(shown(.english, "en_GB").contains("15:00"))
+        #expect(shown(.english, "en_US").contains("3:00"))
+        #expect(shown(.english, "en_US@hours=h23").contains("15:00"))
+        #expect(shown(.chinese, "de_DE").contains("12月8日"))
+        #expect(shown(.chinese, "de_DE").contains("15:00"))
+        #expect(History.locale(.chinese, keeping: Locale(identifier: "en_GB")).region == Locale.Region("GB"))
+    }
+
+    /// Other days are written in the app's language, whatever the Mac's is.
+    @Test func dayTitlesFollowTheAppLanguage() {
+        let settings = AppSettings.shared
+        let old = settings.appLanguage
+        defer { settings.appLanguage = old }
+        let now = at("", 2026, 12, 14, 10).date, day = at("", 2026, 12, 8, 0).date
+        settings.appLanguage = .chinese
+        #expect(History.dayTitle(day, now: now, calendar: calendar).contains("12月"))
+        settings.appLanguage = .english
+        #expect(History.dayTitle(day, now: now, calendar: calendar).contains("Dec"))
+    }
+}

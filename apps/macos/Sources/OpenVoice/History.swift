@@ -74,6 +74,56 @@ final class History: ObservableObject {
         return entries.filter { has($0.text) || has($0.output ?? "") }
     }
 
+    /// `entries`, newest first, in one group per calendar day: the newest
+    /// day first, each day's entries in the order they came.
+    nonisolated static func byDay(_ entries: [HistoryEntry],
+                                  calendar: Calendar = .current) -> [(day: Date, entries: [HistoryEntry])] {
+        var days: [(day: Date, entries: [HistoryEntry])] = []
+        var index: [Date: Int] = [:]
+        for entry in entries {
+            let day = calendar.startOfDay(for: entry.date)
+            if let i = index[day] {
+                days[i].entries.append(entry)
+            } else {
+                index[day] = days.count
+                days.append((day, [entry]))
+            }
+        }
+        return days.sorted { $0.day > $1.day }
+    }
+
+    /// The Mac's locale in the app's language (AppSettings.appLanguage),
+    /// for History's dates and times: words follow the app, while date
+    /// order and the 12- or 24-hour clock stay the Mac's.
+    static var locale: Locale { locale(AppSettings.shared.appLanguage) }
+
+    /// `base` with only its language set to `language`: region and hour
+    /// cycle are kept.
+    nonisolated static func locale(_ language: AppLanguage, keeping base: Locale = .current) -> Locale {
+        var components = Locale.Components(locale: base)
+        var languageComponents = Locale.Language.Components(identifier: language == .chinese ? "zh-Hans" : "en")
+        languageComponents.region = base.region
+        components.languageComponents = languageComponents
+        components.region = base.region
+        components.hourCycle = base.hourCycle
+        return Locale(components: components)
+    }
+
+    /// A day's header: Today, Yesterday, else the weekday and date, with
+    /// the year only when it isn't this year, in the app's language.
+    static func dayTitle(_ day: Date, now: Date = .now, calendar: Calendar = .current) -> String {
+        if calendar.isDate(day, inSameDayAs: now) { return tr("Today", "今天") }
+        if let yesterday = calendar.date(byAdding: .day, value: -1, to: now),
+           calendar.isDate(day, inSameDayAs: yesterday) {
+            return tr("Yesterday", "昨天")
+        }
+        var style = Date.FormatStyle(date: .omitted, time: .omitted).weekday(.abbreviated).day().month(.abbreviated)
+        style.timeZone = calendar.timeZone
+        style = style.locale(locale)
+        if calendar.component(.year, from: day) != calendar.component(.year, from: now) { style = style.year() }
+        return day.formatted(style)
+    }
+
     func clear() {
         entries = []
         save()
