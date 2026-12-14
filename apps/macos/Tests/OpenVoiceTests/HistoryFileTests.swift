@@ -264,3 +264,23 @@ extension HistoryFileTests {
         #expect(History.bySession(days[1].entries).map { $0.map(\.text) } == [["earlier", "before"]])
     }
 }
+
+// MARK: Filters
+
+extension HistoryFileTests {
+    /// Search and the filters narrow together, as the History tab applies
+    /// them; an app with nothing left shows nothing, not everything.
+    @Test func searchAndFiltersCombine() {
+        func entry(_ text: String, _ mode: DictationMode, _ app: String?, output: String? = nil) -> HistoryEntry {
+            HistoryEntry(id: UUID(), date: .now, text: text, mode: mode, translation: output, app: app)
+        }
+        let entries = [entry("Send the report", .transcribe, "Slack"), entry("Report is late", .translate, "Mail", output: "Le rapport"),
+                       entry("Lunch?", .transcribe, "Slack"), entry("report again", .transcribe, nil)]
+        let reports = History.matching(entries, "report")
+        #expect(History.filtered(reports, mode: .transcribe, app: nil).map(\.text) == ["Send the report", "report again"])
+        #expect(History.filtered(reports, mode: nil, app: "Mail").map(\.text) == ["Report is late"])
+        #expect(History.filtered(History.matching(entries, "rapport"), mode: .translate, app: "Mail").count == 1)
+        #expect(History.filtered(entries, mode: .respond, app: nil).isEmpty)
+        #expect(History.filtered(entries, mode: nil, app: "Notes").isEmpty)
+    }
+}

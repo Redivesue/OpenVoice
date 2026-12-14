@@ -11,9 +11,16 @@ struct HistoryView: View {
     /// stay right while the window is open.
     @State private var today = Calendar.current.startOfDay(for: .now)
     @State private var confirmingClear = false
+    /// The mode and app shown; nil shows all.
+    @State private var modeFilter: DictationMode?
+    @State private var appFilter: String?
 
     var body: some View {
-        let shown = History.matching(history.entries, query)
+        let apps = History.apps(in: history.entries)
+        // A filter on an app no entry has any more (its last one deleted)
+        // is off, so it can't hide everything with no picker to clear it.
+        let app = appFilter.flatMap { apps.contains($0) ? $0 : nil }
+        let shown = History.filtered(History.matching(history.entries, query), mode: modeFilter, app: app)
         VStack(alignment: .leading, spacing: 0) {
             // The switch first, as a card: whether anything is kept at all.
             VStack(alignment: .leading, spacing: 10) {
@@ -87,6 +94,28 @@ struct HistoryView: View {
                 .padding(.horizontal, 20)
                 .padding(.bottom, 4)
                 HStack {
+                    Picker(tr("Mode", "模式"), selection: $modeFilter) {
+                        Text(tr("All", "全部")).tag(DictationMode?.none)
+                        ForEach([DictationMode.transcribe, .translate, .respond, .summarize], id: \.self) { mode in
+                            Text(mode.label).tag(Optional(mode))
+                        }
+                    }
+                    .pickerStyle(.segmented)
+                    .labelsHidden()
+                    if !apps.isEmpty {
+                        Picker(tr("App", "应用"), selection: $appFilter) {
+                            Text(tr("All apps", "全部应用")).tag(String?.none)
+                            ForEach(apps, id: \.self) { app in
+                                Text(app).tag(Optional(app))
+                            }
+                        }
+                        .labelsHidden()
+                        .fixedSize()
+                    }
+                }
+                .padding(.horizontal, 20)
+                .padding(.bottom, 4)
+                HStack {
                     Text(tr("Click an entry to expand it; copy it to paste it again, or delete it.",
                             "点击一条记录可展开；复制后可再次粘贴，也可以删除。"))
                         .font(.caption)
@@ -112,7 +141,7 @@ struct HistoryView: View {
                 )
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else if shown.isEmpty {
-                ContentUnavailableView.search(text: query)
+                ContentUnavailableView.search(text: query.isEmpty ? (modeFilter?.label ?? app ?? "") : query)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
                 // One section per day, newest first, so a long history
@@ -157,6 +186,9 @@ struct HistoryView: View {
             history.prune()
         }
         .onAppear { history.prune() }
+        .onChange(of: apps) { _, apps in
+            if let appFilter, !apps.contains(appFilter) { self.appFilter = nil }
+        }
     }
 }
 

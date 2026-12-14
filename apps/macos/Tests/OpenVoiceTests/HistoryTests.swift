@@ -216,3 +216,21 @@ struct HistorySessionTests {
                                   entry("Danke.", .translate)]) == "Hallo. Danke.")
     }
 }
+
+struct HistoryFilterTests {
+    private func entry(_ text: String, _ mode: DictationMode?, _ app: String?) -> HistoryEntry {
+        HistoryEntry(id: UUID(), date: .now, text: text, mode: mode, app: app)
+    }
+
+    /// Mode and app filters combine; nil shows all, and an entry from before
+    /// modes were kept counts as Transcribe.
+    @Test func filtersByModeAndApp() {
+        let entries = [entry("a", .transcribe, "Slack"), entry("b", .translate, "Slack"), entry("c", .transcribe, "Notes"),
+                       entry("d", nil, nil)]
+        #expect(History.filtered(entries, mode: nil, app: nil).count == 4)
+        #expect(History.filtered(entries, mode: .transcribe, app: nil).map(\.text) == ["a", "c", "d"])
+        #expect(History.filtered(entries, mode: nil, app: "Slack").map(\.text) == ["a", "b"])
+        #expect(History.filtered(entries, mode: .transcribe, app: "Slack").map(\.text) == ["a"])
+        #expect(History.apps(in: entries) == ["Notes", "Slack"])
+    }
+}

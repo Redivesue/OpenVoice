@@ -145,6 +145,19 @@ final class History: ObservableObject {
         return entries.filter { has($0.text) || has($0.output ?? "") || has($0.raw ?? "") || has($0.app ?? "") }
     }
 
+    /// The entries of one mode and one app; nil means any. An entry from
+    /// before modes were kept counts as Transcribe.
+    nonisolated static func filtered(_ entries: [HistoryEntry], mode: DictationMode?, app: String?) -> [HistoryEntry] {
+        entries.filter { entry in
+            (mode == nil || (entry.mode ?? .transcribe) == mode) && (app == nil || entry.app == app)
+        }
+    }
+
+    /// The apps entries went to, by name, for the app filter.
+    nonisolated static func apps(in entries: [HistoryEntry]) -> [String] {
+        Set(entries.compactMap(\.app)).sorted { $0.localizedStandardCompare($1) == .orderedAscending }
+    }
+
     /// `entries`, newest first, in one group per calendar day: the newest
     /// day first, each day's entries in the order they came.
     nonisolated static func byDay(_ entries: [HistoryEntry],

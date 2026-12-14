@@ -129,7 +129,7 @@ The OpenVoice window (menu bar → Settings…) has a tab for each area:
   with its answer). Each entry names the
   app its text went to ("→ Slack"); click
   an entry to expand it, with what was heard before clean-up when that
-  differs; search it, copy
+  differs; search it, show one mode or one app, copy
   an entry to paste it again, or delete it. It stays on this Mac, in
   `~/Library/Application Support/OpenVoice/history.json`, left out of
   Time Machine backups. **Keep for** chooses how long: 1 day, 7 days, 30
