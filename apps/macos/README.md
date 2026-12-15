@@ -122,10 +122,24 @@ The OpenVoice window (menu bar → Settings…) has a tab for each area:
   `options.replacements` in every mode but Agent.
 - **History**: off until **Keep history** is turned on. Then what was
   pasted (with a summary, what was said above it), and Agent's
-  exchanges, newest first; click an entry to expand it; search it, copy
+  exchanges, newest first and grouped by day (Today, Yesterday, then the
+  date). A session of several sentences is one card, its sentences
+  joined: open it to see, copy or delete each one; copy or delete the
+  card's sentences together from the card (Agent copies each question
+  with its answer). Each entry names the
+  app its text went to ("→ Slack"); click
+  an entry to expand it, with what was heard before clean-up when that
+  differs; search it, show one mode or one app, copy
   an entry to paste it again, or delete it. It stays on this Mac, in
-  `~/Library/Application Support/OpenVoice/history.json` (the latest 200),
-  left out of Time Machine backups; Clear, or turning it off, deletes it.
+  `~/Library/Application Support/OpenVoice/history.json`, left out of
+  Time Machine backups. **Keep for** chooses how long: 1 day, 7 days, 30
+  days or Forever (the default), and at most the latest 2000 unpinned
+  are kept (pinned ones aren't counted).
+  Under the list: how many entries, how much space and since when.
+  **Delete older than** removes entries older than 1, 7 or 30 days;
+  a pinned entry or session is never removed by either, only by deleting
+  it. **Export…** saves what is shown as Markdown. Clear (after asking),
+  or turning it off, deletes it all, pinned entries too.
   The menu shows the latest five under Recent. With Agent's editing on
   (Settings → Agent), every Agent tap made while text is selected sends
   that text to the host, and the answer, which often repeats it, is kept
