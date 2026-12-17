@@ -1,7 +1,7 @@
 # PRD: OpenVoice control panel (macOS)
 
 Task 1 of the [desktop UX revamp](TASKS.md). Input: the
-[journey map](01-journey-map.md). Prototype: [interactive canvas](https://claude.ai/artifact/JEEFhK4mjtK6TM1yDP9gLk) (source: `prototype/control-panel.dc.html`).
+[journey map](01-journey-map.md). Prototype: [interactive prototype](https://redivesue.github.io/OpenVoice/) (source: `prototype/control-panel.dc.html`).
 
 ## 1. Summary
 

@@ -5,7 +5,7 @@ should people feel it?" Built on [journey map](01-journey-map.md),
 [competitive surfaces](02-competitive-surfaces.md),
 [job stories](03-job-stories.md), [opportunity tree](04-opportunity-tree.md)
 and [prioritization](05-prioritization.md).
-Prototype: <https://claude.ai/artifact/JEEFhK4mjtK6TM1yDP9gLk>
+Prototype: <https://redivesue.github.io/OpenVoice/>
 
 ## 1 · Principle: put each capability where attention already is
 

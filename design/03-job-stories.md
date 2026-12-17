@@ -11,7 +11,7 @@ Input to the system UX spec (`04-system-ux.md`). Each story names the
 - **Notification** — macOS notification, only for things that finish
   while you look elsewhere.
 
-Prototype: <https://claude.ai/artifact/JEEFhK4mjtK6TM1yDP9gLk>
+Prototype: <https://redivesue.github.io/OpenVoice/>
 
 ---
 

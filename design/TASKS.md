@@ -14,7 +14,7 @@ red, and nothing says what to do next.
 
 - [x] Map the first-run and daily-use journeys ([01-journey-map.md](01-journey-map.md))
 - [x] PRD: information architecture, modules, success metrics ([PRD-control-panel.md](PRD-control-panel.md))
-- [x] Interactive prototype of the new panel, v0.1 ([canvas](https://claude.ai/artifact/JEEFhK4mjtK6TM1yDP9gLk))
+- [x] Interactive prototype of the new panel, v0.1 ([live prototype](https://redivesue.github.io/OpenVoice/))
 - [x] v0.2: Models & services (hosted services, TTS detail); fresh-install
       state with a this-Mac check (memory, disk) and an adaptive plan
 - [x] System-level pass: [competitive surfaces](02-competitive-surfaces.md),
@@ -24,6 +24,7 @@ red, and nothing says what to do next.
       answer panel; sidebar in three groups
       (sources in [prototype/](../prototype/))
 - [x] Seven novice walkthroughs → v0.8 ([07-novice-walkthroughs.md](07-novice-walkthroughs.md))
+- [x] RFC for maintainers ([RFC-macos-ux.md](RFC-macos-ux.md))
 - [ ] Run the first-run test with 6 real first-timers (see 04 experiments)
 - [ ] Break into implementable SwiftUI pieces (one PR each)
 
