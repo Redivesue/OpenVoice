@@ -76,6 +76,7 @@ export (#229–#235). Approvals follow D-009 unchanged (click or say yes or no).
 - [ ] Round 3 · Floating bar: states, where the words went, Esc
 - [ ] Round 4 · The other sections: History and Dictionary; Knowledge & tools, Privacy, General
 
-Not in V1 (each its own issue): notifications, in-app updates, uninstall and delete-all-data, privacy receipt with
-outbound logging, learn-from-edits, usage counters, per-app rules and Accessibility insert (Task 3), Fn/Globe,
-more interface languages, Cantonese until measured.
+Not in V1, each with its own upstream issue: notifications #271, automatic updates #272, uninstall and
+delete-all-data #273, privacy receipt with host logging #274, usage counters #275, Accessibility insert #276 and
+per-app rules #277 (Task 3), Fn/Globe #278, more interface languages #279, Cantonese #280. Learn-from-corrections
+is tracked in #166. Sub-issue links to #269 need a maintainer (no triage access).

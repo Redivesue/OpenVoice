@@ -76,10 +76,21 @@ wins), TTS behind Labs, audio only over `/v1/listen`.
 
 Each step's acceptance criteria are in the spec. Steps stay under 200 changed lines or become a stack.
 
-**Not in V1, each needs its own issue and decision:** notifications; in-app updates; uninstall and delete-all-data;
-a privacy receipt of outbound connections (needs host logging); suggestions learned from edits; usage counters;
-per-app rules and inserting through Accessibility; Fn/Globe; more interface languages; Cantonese or other spoken
-languages until measured.
+**Not in V1.** Each has its own issue and decision:
+
+- [ ] #271 Notifications: download finished or failed, a model stopped
+- [ ] #272 Automatic updates
+- [ ] #273 Uninstall, and delete all data, from the app
+- [ ] #274 Privacy receipt: host records which stage sent data where (metadata only)
+- [ ] #275 Local usage counters
+- [ ] #276 Insert dictation through Accessibility, paste as the fallback
+- [ ] #277 Per-app rules: style, mode, never-paste
+- [ ] #278 Fn/Globe as a hotkey
+- [ ] #279 Interface languages beyond English and Chinese
+- [ ] #280 Cantonese as a spoken language, after measuring Qwen3-ASR
+- Learn vocabulary from corrections is already tracked in #166 (History and vocabulary).
+
+*Maintainers:* please attach #271–#280 to this issue as sub-issues; my account doesn't have triage access to do it.
 
 ## Open questions
 
