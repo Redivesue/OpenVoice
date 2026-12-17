@@ -85,7 +85,7 @@ A round is one fast-forward of `main`. Each PR stays under 200 changed lines or 
 
 ## 6. Not in V1
 
-Each needs its own issue and decision: notifications; in-app updates; uninstall and delete-all-data; a privacy
-receipt of outbound connections (needs host logging); suggestions learned from edits; usage counters; per-app rules
-and inserting through Accessibility; Fn/Globe as a key; interface languages beyond English and Chinese; spoken
-languages beyond what `/v1/capabilities` reports.
+Each has its own issue and decision: notifications (#271); automatic updates (#272); uninstall and delete-all-data
+(#273); a privacy receipt of outbound connections, which needs host logging (#274); usage counters (#275); inserting
+through Accessibility (#276) and per-app rules (#277); Fn/Globe as a key (#278); interface languages beyond English
+and Chinese (#279); Cantonese as a spoken language (#280); suggestions learned from corrections (#166).
