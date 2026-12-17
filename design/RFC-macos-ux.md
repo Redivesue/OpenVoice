@@ -34,8 +34,8 @@ version in About (#218), the Get started step (#207), and History's filters, ret
 
 **Real gaps:**
 
-1. **"Ready" while a model is down.** The menu bar icon and menu read only `DictationController.status`, not
-   `HostSupervisor`, so a failed or missing model can look ready.
+1. **"Ready" while a model is down.** The menu bar's status and icon follow `DictationController.status`, with a
+   loading hint and a missing-permission row on top, but no state for a model that failed or isn't downloaded.
 2. **Red before anything happened.** The Model tab shows a red ✕ for any backend that isn't OK and isn't loading,
    including models that were never downloaded.
 3. **Setup disappears.** Getting started lives in its own window; once it's closed, the main window doesn't say
