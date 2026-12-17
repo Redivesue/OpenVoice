@@ -35,7 +35,7 @@ Notes & tools (knowledge base, web, Mac actions, MCP), Models & where each
 stage runs, Privacy, General (language, pause detection, permissions,
 host log), Labs.
 
-## Task 2 · Faster triggers  — not started (round 3)
+## Task 2 · Faster triggers  — hold-to-talk and custom keys shipped upstream (#183, #208)
 
 Today every hotkey is a *tap* on a single modifier (`HotkeyMonitor`
 rejects anything held longer than 0.5 s), and Fn/Globe cannot be chosen.
@@ -48,7 +48,7 @@ rejects anything held longer than 0.5 s), and Fn/Globe cannot be chosen.
 - [ ] Double-tap and key-combo options; conflict detection in the UI
 - [ ] Hotkey recorder control instead of a fixed dropdown
 
-## Task 3 · Works wherever text goes  — not started (round 5)
+## Task 3 · Works wherever text goes  — not started (after V1)
 
 Today text lands by clipboard + ⌘V (`TextInjector`), with app-aware
 styles sent to the host.
@@ -62,37 +62,20 @@ styles sent to the host.
 - [ ] Context from the focused field (selection, surrounding text) where
       the user allows it
 
-## Implementation rounds
+## Implementation rounds (V1)
 
-Each round ends with one change users can feel, and is one fast-forward
-of `main` (every commit on `main` is released). Proposed in the
-[RFC](RFC-macos-ux.md) ([upstream issue](https://github.com/ThinkFlowLab/OpenVoice/issues/269)).
+Revised after review on the [RFC](https://github.com/ThinkFlowLab/OpenVoice/issues/269), against upstream
+`dev@5d8b5f0`. The spec with acceptance criteria is in the docs PR
+[#270](https://github.com/ThinkFlowLab/OpenVoice/pull/270) (`docs/macos-ux.md`). Already shipped upstream and
+not redone: hold-to-talk (#183), custom hotkeys (#208), version in About (#218), History filters, retention and
+export (#229–#235). Approvals follow D-009 unchanged (click or say yes or no). Interface: English and Chinese.
 
-### Round 0 · Foundations (no visible change)
-- [ ] PR 1 · Semantic colours, light and dark; String Catalog for all UI text
-- [ ] PR 2 · One status model fed by `HostSupervisor`, `Permissions`, `DictationController`
+- [ ] Round 0 · Foundations: String Catalog (EN, ZH); one status model
+- [ ] Round 1 · Works the first time: sidebar shell; Home; Models & services without red-before-download
+- [ ] Round 2 · OK at a glance: menu bar header in words, fix row
+- [ ] Round 3 · Floating bar: states, where the words went, Esc
+- [ ] Round 4 · The other sections: History and Dictionary; Knowledge & tools, Privacy, General
 
-### Round 1 · Works the first time
-- [ ] PR 3 · Sidebar shell; existing pages moved in unchanged
-- [ ] PR 4 · Home as the setup guide (replaces `OnboardingView` and the Get started step)
-- [ ] PR 5 · Models & services with the this-Mac check
-- [ ] Test with 6 real first-timers before round 3
-
-### Round 2 · OK at a glance
-- [ ] PR 6 · Menu bar icon states and menu; show the app's version
-- [ ] PR 7 · Notifications: ready, download failed, model restarted
-
-### Round 3 · Hold to talk (Task 2)
-- [ ] PR 8 · `HotkeyMonitor` tells hold from tap; hold uses `vad: {"model": "off"}` on `/v1/listen`
-- [ ] PR 9 · Floating bar redesign: states, Esc to cancel, where the words went, ⌘Z hint
-- [ ] PR 10 · Custom hotkeys and a hotkey recorder
-
-### Round 4 · The other pages, and languages for real
-- [ ] PR 11 · History and Dictionary
-- [ ] PR 12 · Knowledge & tools, privacy receipt (needs host outbound logging), General
-- [ ] First interface languages translated and reviewed
-
-### Round 5 · Works wherever text goes (Task 3)
-- [ ] Walkthrough round on the design first
-- [ ] PR 13 · Per-app audit; insert via Accessibility where it works, paste as fallback
-- [ ] PR 14 · Per-app rules in Modes & keys
+Not in V1 (each its own issue): notifications, in-app updates, uninstall and delete-all-data, privacy receipt with
+outbound logging, learn-from-edits, usage counters, per-app rules and Accessibility insert (Task 3), Fn/Globe,
+more interface languages, Cantonese until measured.

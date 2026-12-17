@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OpenVoice macOS UX prototype v0.8</title>
+<title>OpenVoice macOS UX prototype v0.9</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;color:#1c1c1e;background:#ecebe8;display:flex;height:100vh}
@@ -30,7 +30,7 @@ iframe{border:0;display:block}
 <body>
 <aside>
   <h1>OpenVoice for macOS</h1>
-  <p class="sub">Control panel and system UX prototype, v0.8 (after seven novice walkthroughs). UI text is Chinese; the control panel switches to 10 languages in 通用 › 外观与语言.</p>
+  <p class="sub">Control panel and system UX prototype, v0.9 (seven novice walkthroughs, then the RFC review). UI text is Chinese; the control panel switches to English in 通用 › 外观与语言.</p>
   <div class="boards" id="boards"></div>
   <h2>Tweaks</h2>
   <div id="tweaks"><span class="note">This board has no tweaks.</span></div>
@@ -50,17 +50,17 @@ const BOARDS = [
   ['SystemMap', '体验地图 · System map', 'The five surfaces and which job each one serves.'],
   ['FloatingBar', '浮动条 · Floating bar', 'Interactive. Press and hold the 按住 ⌥ button, or tap for hands-free. Scenarios include no text field, switched app, no sound; Esc cancels.'],
   ['MenuBar', '菜单栏 + 通知 · Menu bar', 'Interactive. Icon states, the menu, paused hotkeys, notifications.'],
-  ['AnswerPanel', '回答面板 · Answer panel', 'Interactive. Copy, insert, replace and undo; an action that changes anything waits for a click.'],
+  ['AnswerPanel', '回答面板 · Answer panel', 'Interactive. Copy, insert, replace and undo; an action that changes anything waits for your OK: a click, or saying yes or no (D-009).'],
 ];
 const TIPS = {
-  Main: '• 首次使用: grant the three permissions, download the models, then hold the left ⌥ key in the try box.\n• 就绪: add a word in 词典, search 历史, remove a model, read the privacy receipt, move one stage to the cloud and watch every page change.\n• 通用 › 外观与语言: dark mode and 10 interface languages.\n• Use the tweaks to switch system appearance, system language and Mac memory.',
+  Main: '• 首次使用: grant the three permissions, download the models, then hold the left ⌥ key in the try box.\n• 就绪: add a word in 词典, search 历史, remove a model, read the privacy receipt, move one stage to the cloud and watch every page change.\n• 通用 › 外观与语言: dark mode, Chinese or English.\n• Use the tweaks to switch system appearance, system language and Mac memory.',
   SystemMap: '• Read it left to right: menu bar icon, floating bar, answer panel, control panel, notifications.',
   FloatingBar: '• Hold 按住 ⌥ in the panel on the right, then release. Try each 场景 (scenario). Esc cancels; after pasting, ⌘Z undo is offered.',
   MenuBar: '• Click the icon states, pause the hotkeys, copy a recent item.',
-  AnswerPanel: '• Insert puts the answer into the mail draft; the approval card needs a click (Return or saying “yes” does not count).',
+  AnswerPanel: '• Insert puts the answer into the mail draft; approve by clicking or by saying yes or no; no answer in 60 s counts as no (D-009).',
 };
 const DOCS = [
-  ['RFC-macos-ux.md', 'RFC: the proposal in one page'],
+  ['RFC-macos-ux.md', 'RFC: the proposal in one page (issue #269)'],
   ['07-novice-walkthroughs.md', 'Seven novice walkthroughs (what changed and why)'],
   ['06-system-ux.md', 'System UX: surfaces and tab scope'],
   ['PRD-control-panel.md', 'PRD: control panel'],

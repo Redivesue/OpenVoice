@@ -219,6 +219,18 @@ control panel; *Appearance & language* in General with appearance,
 ten interface languages, spoken language and translate target; Canvas
 tweaks *System appearance* and *System language* to try it.
 
+## After review (v0.9)
+
+The RFC review (#269) checked the design against upstream `dev@5d8b5f0`:
+
+- **Approval:** 5.9 made approval click-only. That contradicts D-009, which lets the user click or say yes or
+  no (60 s timeout is no, any negation wins). The prototype now follows D-009; Allow is not a default button, so a
+  stray Return still doesn't approve.
+- **Languages:** 7.3's ten languages are a direction, not V1. V1 ships English and Chinese from a String Catalog;
+  the prototype now offers only those and falls back to English for other system languages. 7.4's 粵語 option is
+  gone: the spoken-language list comes from `/v1/capabilities` (auto, English, Chinese today).
+- **Already shipped upstream:** hold-to-talk (#183), custom hotkeys (#208), version in About (#218).
+
 ## What the seven rounds taught
 
 1. **The prototype lied more than the design did.** Most S1s were
