@@ -114,24 +114,22 @@ matter for the real app:
    The SwiftUI work should start with semantic colours and a String
    Catalog.
 
-## Rollout
+## Rollout: 5 rounds, about 14 PRs
 
-Small PRs to `dev`, each shippable on its own:
+Each round ends with one change users can feel. A round is one
+fast-forward of `main`: half-done work waits on `dev`, so a release never
+ships half a panel. Each PR is small and works on its own.
 
-1. Sidebar shell with semantic colours (light and dark) and a String
-   Catalog; existing settings moved into the new sections unchanged.
-2. Home: checklist → status + value + cheat sheet (takes over the Get
-   started step).
-3. Menu bar icon states and menu; notifications (ready, download failed,
-   model restarted).
-4. Models & services with the this-Mac check.
-5. Floating bar and hold-to-talk (`HotkeyMonitor` reports hold vs. tap).
-6. History, Dictionary, Knowledge & tools, Privacy and General in the new
-   form.
+| Round | What users notice | PRs | Why here |
+|---|---|---|---|
+| **0 · Foundations** | Almost nothing | 1. Semantic colours (light and dark) and a String Catalog; today the Chinese text is hard-coded. 2. One status model that `HostSupervisor`, `Permissions` and `DictationController` feed. | Adding theme and language afterwards is costly; every later surface reads the same state. |
+| **1 · Works the first time** | A new user knows what to do next | 3. Sidebar shell, existing pages moved in unchanged. 4. Home as the setup guide (takes over `OnboardingView` and the Get started step from #207). 5. Models & services with the this-Mac check. | Highest-scoring items; fixes #201 and #247. Then a test with 6 real first-timers. |
+| **2 · OK at a glance** | The menu bar shows ready / loading / problem | 6. Menu bar icon states and menu, and the app's version (#218). 7. Three notifications: ready, download failed, model restarted. | Small, because it reuses round 0's status model. |
+| **3 · Hold to talk** | Hold ⌥ to talk, release to paste; the bar says where the words went | 8. `HotkeyMonitor` tells a hold from a tap (today a hold over 0.5 s is dropped); a hold uses `vad: {"model": "off"}` on `/v1/listen`. 9. Floating bar redesign (states, Esc to cancel, ⌘Z hint). 10. Custom hotkeys (#204). | The surface used most, and the riskiest change, so it comes once setup and status are stable. |
+| **4 · The other pages, and languages for real** | History, Dictionary, Knowledge, Privacy and General in the new form; dark mode and the first languages ship | 11. History and Dictionary. 12. Knowledge & tools, the privacy receipt and General. | The privacy receipt needs the host to log outbound connections per stage, so it goes last. |
+| **5 · Works wherever text goes** | Inserting text works in web editors, terminals and mail | 13. A per-app audit, then insert through Accessibility where it works, with paste as the fallback. 14. Per-app rules, in Modes & keys. | Needs the audit first; its design gets its own walkthrough round before code. |
 
-**Not in this RFC:** per-app rules and inserting text without the
-clipboard (a later "works wherever text goes" round), Fn/Globe as a key,
-Windows and HarmonyOS.
+**Not in this RFC:** Fn/Globe as a key, and Windows and HarmonyOS.
 
 ## Open questions
 
@@ -146,4 +144,4 @@ Windows and HarmonyOS.
 5. **Notifications:** worth one permission prompt for three messages?
 
 Feedback on the direction, the section split and these questions is most
-useful. If it looks right, I'll start with PR 1.
+useful. If it looks right, I'll start with round 0.
