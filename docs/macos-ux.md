@@ -17,7 +17,8 @@ OpenVoice is used inside other apps, so the window is the place people visit lea
 ## 2. One state, shown the same everywhere
 
 One status model, fed by `HostSupervisor`, `Permissions` and `DictationController`, drives every surface. Today the
-menu bar reads only `DictationController.status`, so a model that failed or isn't downloaded can look ready.
+menu bar's status and icon follow `DictationController.status`, with a loading hint and a missing-permission row on
+top; there is no state for a model that failed or isn't downloaded, so a broken model can look ready.
 
 | State | Menu bar icon | Floating bar | Home |
 | --- | --- | --- | --- |
@@ -34,13 +35,13 @@ A sidebar in three groups replaces the five tabs. Each section answers one quest
 | Group | Section | Answers | Holds what is today in |
 | --- | --- | --- | --- |
 | Everyday | Home | Is it working, and what do I do next? | New; reuses the Get started steps |
-| Everyday | History | What did I say? | History tab, unchanged features |
+| Everyday | History | What did I say? | History tab: list, filters, retention, pins and export |
 | Make it mine | Modes & keys | How do I talk to it? | Hotkeys and mode options from Settings |
 | Make it mine | Dictionary | Does it know my words? | Vocabulary tab |
 | Make it mine | Knowledge & tools | What can Agent use? | Notes & Tools tab |
 | System | Models & services | What runs on this Mac, and can it? | Model tab |
-| System | Privacy | What leaves my Mac? | The keep-history switch; where each stage runs |
-| System | General | Everything else | The rest of Settings, Labs, the app's version |
+| System | Privacy | What leaves my Mac? | The keep-history switch, moved from History; where each stage runs (new) |
+| System | General | Everything else | The rest of Settings; the app's version, today only in About (new here) |
 
 ## 4. Rules this design keeps
 
@@ -56,7 +57,8 @@ A sidebar in three groups replaces the five tabs. Each section answers one quest
 
 ## 5. V1, in rounds
 
-A round is one fast-forward of `main`. Each PR stays under 200 changed lines or is a stack.
+A round batches work for one fast-forward of `main`, when maintainers promote `dev` under
+[D-010](decisions/D-010-native-gate.md). Every PR, including each PR in a stack, stays under 200 changed lines.
 
 ### Round 0 · Foundations
 - [ ] **String Catalog.** Every user-facing string comes from the catalog in English and Chinese; switching the app
