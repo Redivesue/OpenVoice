@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenVoice macOS UX prototype v0.8</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;color:#1c1c1e;background:#ecebe8;display:flex;height:100vh}
+aside{width:300px;flex:none;background:#f8f8f6;border-right:1px solid #dcdbd7;padding:20px 18px;overflow:auto}
+h1{font-size:17px;margin:0 0 4px}
+.sub{color:#6b6b72;font-size:12.5px;margin:0 0 16px}
+.boards button{display:block;width:100%;text-align:left;border:1px solid transparent;background:none;padding:8px 10px;border-radius:8px;cursor:pointer;font:inherit;color:inherit}
+.boards button:hover{background:#efeeea}
+.boards button.on{background:#e8edfd;border-color:#c9d3f8;color:#24366e;font-weight:600}
+.boards small{display:block;font-weight:400;color:#6b6b72;font-size:12px}
+h2{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#8a8a90;margin:20px 0 8px}
+label{display:block;font-size:12.5px;color:#4a4a50;margin:8px 0 3px}
+select{width:100%;padding:5px 6px;border:1px solid #cfcec9;border-radius:6px;background:#fff;font:inherit}
+.note{font-size:12.5px;color:#4a4a50;white-space:pre-line}
+a{color:#2f5bea}
+ul{padding-left:18px;margin:4px 0;font-size:12.5px}
+main{flex:1;overflow:auto;display:flex;flex-direction:column;align-items:center;padding:20px}
+.bar{width:100%;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:12.5px;color:#6b6b72}
+#frameWrap{transform-origin:top left;box-shadow:0 10px 40px rgba(0,0,0,.18);border-radius:12px;overflow:hidden;background:#fff}
+iframe{border:0;display:block}
+@media (max-width:800px){body{flex-direction:column;height:auto}aside{width:auto}}
+</style>
+</head>
+<body>
+<aside>
+  <h1>OpenVoice for macOS</h1>
+  <p class="sub">Control panel and system UX prototype, v0.8 (after seven novice walkthroughs). UI text is Chinese; the control panel switches to 10 languages in 通用 › 外观与语言.</p>
+  <div class="boards" id="boards"></div>
+  <h2>Tweaks</h2>
+  <div id="tweaks"><span class="note">This board has no tweaks.</span></div>
+  <h2>What to try</h2>
+  <div class="note" id="tips"></div>
+  <h2>Design docs</h2>
+  <ul id="docs"></ul>
+  <p class="note" style="margin-top:16px;color:#8a8a90">A clickable prototype, not the app: nothing records audio, and all data is made up.</p>
+</aside>
+<main>
+  <div class="bar"><span id="cap"></span><a id="open" target="_blank" rel="noopener">Open this board alone ↗</a></div>
+  <div id="frameWrap"><iframe id="frame" title="Prototype board"></iframe></div>
+</main>
+<script>
+const BOARDS = [
+  ['Main', '控制面板 · Control panel', 'Interactive. Start with 首次使用 (first run), then 就绪 (ready) and 有问题 (a problem).'],
+  ['SystemMap', '体验地图 · System map', 'The five surfaces and which job each one serves.'],
+  ['FloatingBar', '浮动条 · Floating bar', 'Interactive. Press and hold the 按住 ⌥ button, or tap for hands-free. Scenarios include no text field, switched app, no sound; Esc cancels.'],
+  ['MenuBar', '菜单栏 + 通知 · Menu bar', 'Interactive. Icon states, the menu, paused hotkeys, notifications.'],
+  ['AnswerPanel', '回答面板 · Answer panel', 'Interactive. Copy, insert, replace and undo; an action that changes anything waits for a click.'],
+];
+const TIPS = {
+  Main: '• 首次使用: grant the three permissions, download the models, then hold the left ⌥ key in the try box.\n• 就绪: add a word in 词典, search 历史, remove a model, read the privacy receipt, move one stage to the cloud and watch every page change.\n• 通用 › 外观与语言: dark mode and 10 interface languages.\n• Use the tweaks to switch system appearance, system language and Mac memory.',
+  SystemMap: '• Read it left to right: menu bar icon, floating bar, answer panel, control panel, notifications.',
+  FloatingBar: '• Hold 按住 ⌥ in the panel on the right, then release. Try each 场景 (scenario). Esc cancels; after pasting, ⌘Z undo is offered.',
+  MenuBar: '• Click the icon states, pause the hotkeys, copy a recent item.',
+  AnswerPanel: '• Insert puts the answer into the mail draft; the approval card needs a click (Return or saying “yes” does not count).',
+};
+const DOCS = [
+  ['07-novice-walkthroughs.md', 'Seven novice walkthroughs (what changed and why)'],
+  ['06-system-ux.md', 'System UX: surfaces and tab scope'],
+  ['PRD-control-panel.md', 'PRD: control panel'],
+  ['01-journey-map.md', 'Journey map'],
+  ['02-competitive-surfaces.md', 'Competitive surfaces'],
+  ['03-job-stories.md', 'Job stories'],
+  ['04-opportunity-tree.md', 'Opportunity solution tree'],
+  ['05-prioritization.md', 'Prioritization'],
+  ['TASKS.md', 'Task list'],
+];
+const REPO = 'https://github.com/Redivesue/OpenVoice/blob/gh-pages/design/';
+document.getElementById('docs').innerHTML = DOCS.map(([f, t]) => `<li><a href="${REPO}${f}" target="_blank" rel="noopener">${t}</a></li>`).join('');
+const specs = {};
+let cur = null, vals = {};
+async function spec(name) {
+  if (specs[name]) return specs[name];
+  const html = await (await fetch(`prototype/${name}.dc.html`)).text();
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  const s = doc.querySelector('script[data-dc-script]');
+  return (specs[name] = JSON.parse(s ? s.getAttribute('data-props') || '{}' : '{}'));
+}
+function src() {
+  const q = new URLSearchParams(vals); return `prototype/${cur}.dc.html${q.toString() ? '?' + q : ''}`;
+}
+function fit() {
+  const p = (specs[cur] || {}).$preview || { width: 1280, height: 860 };
+  const f = document.getElementById('frame'), w = document.getElementById('frameWrap');
+  f.width = p.width; f.height = p.height;
+  const avail = document.querySelector('main').clientWidth - 40;
+  const k = Math.min(1, avail / p.width);
+  w.style.width = p.width + 'px'; w.style.height = p.height + 'px';
+  w.style.transform = `scale(${k})`; w.style.marginBottom = `${-(1 - k) * p.height}px`; w.style.marginRight = `${-(1 - k) * p.width}px`;
+  document.getElementById('cap').textContent = `${p.width} × ${p.height}${k < 1 ? ` · shown at ${Math.round(k * 100)}%` : ''}`;
+}
+function load() {
+  document.getElementById('frame').src = src();
+  document.getElementById('open').href = src();
+  history.replaceState(null, '', `#${cur}${Object.keys(vals).length ? '?' + new URLSearchParams(vals) : ''}`);
+  fit();
+}
+async function pick(name, initial) {
+  cur = name; vals = initial || {};
+  document.querySelectorAll('.boards button').forEach((b) => b.classList.toggle('on', b.dataset.n === name));
+  const sp = await spec(name);
+  const box = document.getElementById('tweaks'); box.innerHTML = '';
+  const keys = Object.keys(sp).filter((k) => k[0] !== '$');
+  if (!keys.length) box.innerHTML = '<span class="note">This board has no tweaks.</span>';
+  for (const k of keys) {
+    const d = sp[k], opts = d.editor === 'boolean' ? ['false', 'true'] : d.options || [];
+    const lab = document.createElement('label'); lab.textContent = k; box.appendChild(lab);
+    const sel = document.createElement('select');
+    sel.innerHTML = opts.map((o) => `<option>${o}</option>`).join('');
+    sel.value = vals[k] ?? String(d.default);
+    sel.onchange = () => { vals[k] = sel.value; load(); };
+    box.appendChild(sel);
+  }
+  document.getElementById('tips').textContent = TIPS[name] || '';
+  load();
+}
+document.getElementById('boards').innerHTML = BOARDS.map(([n, t, d]) => `<button data-n="${n}">${t}<small>${d}</small></button>`).join('');
+document.querySelectorAll('.boards button').forEach((b) => (b.onclick = () => pick(b.dataset.n)));
+addEventListener('resize', fit);
+const [h, hq] = location.hash.slice(1).split('?');
+pick(BOARDS.some((b) => b[0] === h) ? h : 'Main', hq ? Object.fromEntries(new URLSearchParams(hq)) : {});
+</script>
+</body>
+</html>

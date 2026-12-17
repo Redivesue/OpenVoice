@@ -1,0 +1,1032 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<title>OpenVoice 控制面板</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{--c-1c1c1e:#1c1c1e;--c-1e40af:#1e40af;--c-1f6b3d:#1f6b3d;--c-1f8a4c:#1f8a4c;--c-24366e:#24366e;--c-244bcc:#244bcc;--c-28c840:#28c840;--c-2c2c30:#2c2c30;--c-2f5bea:#2f5bea;--c-2f6b47:#2f6b47;--c-4a4a50:#4a4a50;--c-5f5f66:#5f5f66;--c-6b6b72:#6b6b72;--c-7a1d14:#7a1d14;--c-8a3f06:#8a3f06;--c-8a4a12:#8a4a12;--c-8a8a90:#8a8a90;--c-8ea6f5:#8ea6f5;--c-9b1c1c:#9b1c1c;--c-b42318:#b42318;--c-b45309:#b45309;--c-c0392b:#c0392b;--c-c8e6d3:#c8e6d3;--c-c9c8c3:#c9c8c3;--c-cfcec9:#cfcec9;--c-d6d5d0:#d6d5d0;--c-d97706:#d97706;--c-d9e0fb:#d9e0fb;--c-d9efe1:#d9efe1;--c-dcdbd7:#dcdbd7;--c-dddcd7:#dddcd7;--c-e2e1dd:#e2e1dd;--c-e3e2de:#e3e2de;--c-e8edfd:#e8edfd;--c-ecebe8:#ecebe8;--c-eef7f1:#eef7f1;--c-efeeea:#efeeea;--c-f0c4be:#f0c4be;--c-f0d4ac:#f0d4ac;--c-f0efec:#f0efec;--c-f3f3f1:#f3f3f1;--c-f4f3f0:#f4f3f0;--c-f4f4f2:#f4f4f2;--c-f4f6fe:#f4f6fe;--c-f6f6f4:#f6f6f4;--c-fafaf9:#fafaf9;--c-fcfcfb:#fcfcfb;--c-fdecea:#fdecea;--c-fdf3e7:#fdf3e7;--c-febc2e:#febc2e;--c-ff5f57:#ff5f57;--c-fff8f7:#fff8f7;--c-fffaf2:#fffaf2;--c-ffffff:#ffffff}
+.ov-root.dark{--c-1c1c1e:#ececef;--c-1e40af:#8aa5f8;--c-1f6b3d:#a0e4bb;--c-1f8a4c:#3cb36a;--c-24366e:#a3b2e1;--c-244bcc:#3d64e2;--c-28c840:#28c840;--c-2c2c30:#e2e2e6;--c-2f5bea:#4f78f2;--c-2f6b47:#a6ddbc;--c-4a4a50:#c4c4ca;--c-5f5f66:#aeaeb6;--c-6b6b72:#9d9da5;--c-7a1d14:#ed9f97;--c-8a3f06:#edbc97;--c-8a4a12:#edbf97;--c-8a8a90:#86868d;--c-8ea6f5:#7d93dc;--c-9b1c1c:#ec9797;--c-b42318:#e8695c;--c-b45309:#e39a45;--c-c0392b:#e8695c;--c-c8e6d3:#35744c;--c-c9c8c3:#606066;--c-cfcec9:#5a5a60;--c-d6d5d0:#4a4a50;--c-d97706:#e39a45;--c-d9e0fb:#18203f;--c-d9efe1:#1a3d27;--c-dcdbd7:#111113;--c-dddcd7:#36363a;--c-e2e1dd:#343438;--c-e3e2de:#3e3e43;--c-e8edfd:#18213f;--c-ecebe8:#232326;--c-eef7f1:#1c3b26;--c-efeeea:#38383c;--c-f0c4be:#763b32;--c-f0d4ac:#765a32;--c-f0efec:#3a3a3f;--c-f3f3f1:#36363a;--c-f4f3f0:#323236;--c-f4f4f2:#222225;--c-f4f6fe:#18203f;--c-f6f6f4:#1c1c1f;--c-fafaf9:#303034;--c-fcfcfb:#2c2c30;--c-fdecea:#3f1c18;--c-fdf3e7:#3f2d18;--c-febc2e:#febc2e;--c-ff5f57:#ff5f57;--c-fff8f7:#3f1d18;--c-fffaf2:#3f3018;--c-ffffff:#2a2a2e;color-scheme:dark}
+:root{--warn-bg:#b45309;--danger-bg:#b42318;--accent-text:#2f5bea;--ok-bg:#1f8a4c}
+.ov-root.dark{--danger-bg:#c2412f;--accent-text:#8aa5f8;--ok-bg:#23814a}
+.ov-root{color:var(--c-1c1c1e)}
+.ov-root .kbd{color:var(--c-1c1c1e)}
+.ov-root .inp{color:var(--c-1c1c1e)}
+.ov-root .inp::placeholder{color:var(--c-8a8a90)}
+.ov-root.dark .muted{color:var(--c-5f5f66)}
+.ov-root.dark .nav{color:var(--c-2c2c30)}
+body{margin:0;background:var(--c-dcdbd7);font-family:Inter,"PingFang SC","Hiragino Sans GB",system-ui,sans-serif;color:var(--c-1c1c1e);font-size:14px}
+a{color:var(--accent-text)}a:hover{color:var(--c-1e40af)}
+button{font:inherit;color:inherit;cursor:pointer}
+.nav{display:flex;align-items:center;gap:10px;width:100%;min-height:36px;padding:0 10px;border:0;border-radius:8px;background:transparent;text-align:left;font-size:14px;color:var(--c-2c2c30)}
+.nav:hover{background:var(--c-e2e1dd)}.nav.on{background:var(--c-ffffff);box-shadow:0 1px 2px rgba(0,0,0,.08);font-weight:600}
+.card{background:var(--c-ffffff);border:1px solid var(--c-e3e2de);border-radius:12px}
+.btn{min-height:32px;padding:0 14px;border-radius:8px;border:1px solid var(--c-d6d5d0);background:var(--c-ffffff);font-size:13px;font-weight:500}
+.btn:hover{background:var(--c-f3f3f1)}.btn.pri{background:var(--c-2f5bea);border-color:var(--c-2f5bea);color:#fff}.btn.pri:hover{background:var(--c-244bcc)}
+.kbd{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;padding:0 7px;border-radius:6px;border:1px solid var(--c-cfcec9);border-bottom-width:2px;background:var(--c-fafaf9);font-size:13px;font-weight:600;box-sizing:border-box}
+.chip{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 8px;border-radius:11px;background:var(--c-f0efec);font-size:12px;color:var(--c-4a4a50)}
+.sw{position:relative;width:38px;height:22px;border-radius:11px;border:0;background:var(--c-cfcec9);padding:0;flex:none}
+.sw span{position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:left .15s}
+.sw.on{background:var(--c-2f5bea)}.sw.on span{left:18px}
+.seg{display:inline-flex;padding:2px;border-radius:8px;background:var(--c-ecebe8);gap:2px}
+.seg button{border:0;background:transparent;min-height:28px;padding:0 10px;border-radius:6px;font-size:13px;color:var(--c-4a4a50);white-space:nowrap}
+.seg button.on{background:var(--c-ffffff);color:var(--c-1c1c1e);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.row{display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid var(--c-efeeea)}
+.muted{color:var(--c-5f5f66);font-size:13px;line-height:1.5}
+.inp{height:32px;border:1px solid var(--c-d6d5d0);border-radius:8px;padding:0 10px;font:inherit;font-size:13px;background:var(--c-ffffff);box-sizing:border-box}
+</style>
+</helmet>
+<div class="ov-root {{themeCls}}" lang="{{t.code}}" style="min-height: 860px; display: flex; flex-direction: column; background: var(--c-f6f6f4); border-radius: 12px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.18)">
+  <div style="height: 38px; flex: none; display: flex; align-items: center; gap: 8px; padding: 0 14px; background: var(--c-ecebe8); border-bottom: 1px solid var(--c-dddcd7)">
+    <span style="width: 12px; height: 12px; border-radius: 50%; background: var(--c-ff5f57)"></span>
+    <span style="width: 12px; height: 12px; border-radius: 50%; background: var(--c-febc2e)"></span>
+    <span style="width: 12px; height: 12px; border-radius: 50%; background: var(--c-28c840)"></span>
+    <span style="flex: 1; text-align: center; font-size: 13px; font-weight: 600; color: var(--c-4a4a50); margin-right: 56px">OpenVoice</span>
+  </div>
+  <div style="flex: 1; display: flex; flex-wrap: wrap; align-items: stretch">
+    <!-- Sidebar -->
+    <nav aria-label="分区" style="flex: 1 1 220px; max-width: 100%; background: var(--c-ecebe8); border-right: 1px solid var(--c-dddcd7); padding: 16px 12px; box-sizing: border-box; display: flex; flex-direction: column; gap: 4px">
+      <div style="display: flex; align-items: center; gap: 10px; padding: 0 8px 4px">
+        <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="#2f5bea"></circle><path d="M9 11v6M12 9v10M15 11v6M18 12.5v3" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"></path><circle cx="22" cy="6" r="3" fill="#e8467c"></circle></svg>
+        <div style="display: flex; flex-direction: column; gap: 3px">
+          <span style="font-size: 15px; font-weight: 700">OpenVoice</span>
+          <span style="display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: {{pill.color}}"><span style="width: 7px; height: 7px; border-radius: 50%; background: {{pill.color}}"></span>{{pill.text}}</span>
+        </div>
+      </div>
+      <sc-for list="{{navGroups}}" as="g" hint-placeholder-count="3">
+        <span style="padding: 12px 10px 4px; font-size: 11px; font-weight: 600; color: var(--c-6b6b72); letter-spacing: .04em">{{g.title}}</span>
+        <sc-for list="{{g.items}}" as="n" hint-placeholder-count="3">
+        <button class="{{n.cls}}" onClick="{{n.pick}}">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{n.d}}"></path></svg>
+          <span style="flex: 1">{{n.label}}</span>
+          <sc-if value="{{n.hasBadge}}" hint-placeholder-val="{{false}}"><span style="min-width: 18px; height: 18px; border-radius: 9px; background: {{n.badgeBg}}; color: #fff; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center">{{n.badge}}</span></sc-if>
+        </button>
+        </sc-for>
+      </sc-for>
+      <div style="flex: 1; min-height: 16px"></div>
+      <div style="padding: 12px; border-radius: 10px; background: var(--c-e2e1dd); display: flex; flex-direction: column; gap: 8px">
+        <span style="font-size: 12px; font-weight: 600; color: var(--c-4a4a50)">{{foot.title}}</span>
+        <sc-for list="{{foot.keys}}" as="k" hint-placeholder-count="2"><span style="font-size: 12px; color: var(--c-4a4a50); display: flex; align-items: center; gap: 6px"><span class="kbd" style="height: 22px; min-width: 22px; font-size: 12px">{{k.key}}</span>{{k.text}}</span></sc-for>
+      </div>
+    </nav>
+
+    <!-- Content -->
+    <main style="flex: 999 1 560px; min-width: 0; padding: 28px 36px 40px; box-sizing: border-box">
+      <div style="max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px">
+
+      <!-- HOME · first run -->
+      <sc-if value="{{show.homeSetup}}" hint-placeholder-val="{{true}}">
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <h1 style="margin: 0; font-size: 26px; font-weight: 700">{{t.welcome}}</h1>
+          <p class="muted" style="margin: 0; font-size: 14px">三步之后，你就能在任何 App 里用说话代替打字。所有处理都在这台 Mac 上完成。</p>
+        </div>
+        <div style="display: flex; align-items: center; gap: 12px">
+          <div style="flex: 1; height: 6px; border-radius: 3px; background: var(--c-e3e2de); overflow: hidden"><div style="height: 100%; width: {{setup.pct}}; background: var(--c-2f5bea); border-radius: 3px"></div></div>
+          <span style="font-size: 13px; font-weight: 600; color: var(--c-4a4a50)">已完成 {{setup.done}} / 3</span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+          <div style="flex: 999 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+            <!-- Step 1 -->
+            <section class="card" style="padding: 18px 20px; display: flex; flex-direction: column; gap: 12px">
+              <div style="display: flex; align-items: center; gap: 12px">
+                <span style="width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; background: {{setup.s1bg}}; color: {{setup.s1fg}}">{{setup.s1mark}}</span>
+                <div style="flex: 1"><div style="font-weight: 600; font-size: 15px">允许 OpenVoice 听见、看到按键、粘贴文字</div><div class="muted">macOS 会问你三次。一项一项来，每项都能以后在“系统设置 › 隐私与安全性”里改。</div></div>
+                              </div>
+              <div style="display: flex; flex-direction: column; gap: 8px; padding-left: 40px">
+                <sc-for list="{{perms}}" as="p" hint-placeholder-count="3">
+                  <div style="padding: 10px 12px; border-radius: 8px; background: {{p.bg}}; border: 1px solid {{p.edge}}; display: flex; flex-direction: column; gap: 8px">
+                    <div style="display: flex; align-items: center; gap: 12px">
+                      <span style="width: 9px; height: 9px; border-radius: 50%; background: {{p.dot}}; flex: none"></span>
+                      <div style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+                        <span style="font-size: 13px; font-weight: 600">{{p.name}} <span style="font-weight: 500; color: {{p.labelColor}}; margin-left: 6px">{{p.label}}</span></span>
+                        <span style="font-size: 12px; color: var(--c-4a4a50); line-height: 1.4">{{p.why}}</span>
+                        <sc-if value="{{p.showDeny}}" hint-placeholder-val="{{true}}"><span style="font-size: 11px; color: var(--c-6b6b72)">{{p.deny}}</span></sc-if>
+                      </div>
+                      <sc-if value="{{p.canAct}}" hint-placeholder-val="{{false}}"><button class="{{p.btnCls}}" onClick="{{p.act}}">{{p.btn}}</button></sc-if>
+                    </div>
+                    <sc-if value="{{p.sysAsk}}" hint-placeholder-val="{{false}}">
+                      <div style="align-self: center; width: 280px; padding: 16px; border-radius: 12px; background: var(--c-f4f4f2); border: 1px solid var(--c-d6d5d0); box-shadow: 0 10px 28px rgba(0,0,0,.18); display: flex; flex-direction: column; gap: 8px; text-align: center">
+                        <span style="font-size: 11px; color: var(--c-6b6b72)">macOS 会弹出这样的窗口</span>
+                        <span style="font-size: 13px; font-weight: 700">“OpenVoice”想访问麦克风</span>
+                        <span style="font-size: 12px; color: var(--c-4a4a50)">OpenVoice 用麦克风把你说的话变成文字，只在这台 Mac 上处理。</span>
+                        <div style="display: flex; gap: 8px"><button class="btn" style="flex: 1" onClick="{{p.deny1}}">不允许</button><button class="btn pri" style="flex: 1" onClick="{{p.allow1}}">好</button></div>
+                      </div>
+                    </sc-if>
+                    <sc-if value="{{p.sysSettings}}" hint-placeholder-val="{{false}}">
+                      <div style="align-self: center; width: 340px; border-radius: 10px; background: var(--c-ffffff); border: 1px solid var(--c-d6d5d0); box-shadow: 0 10px 28px rgba(0,0,0,.18); overflow: hidden">
+                        <div style="padding: 8px 12px; background: var(--c-ecebe8); font-size: 12px; color: var(--c-4a4a50)">系统设置 › 隐私与安全性 › {{p.name}}</div>
+                        <div style="padding: 10px 12px; display: flex; align-items: center; gap: 10px"><span style="width: 22px; height: 22px; border-radius: 6px; background: var(--c-2f5bea)"></span><span style="flex: 1; font-size: 13px">OpenVoice</span><button class="sw" onClick="{{p.allow1}}" aria-label="打开"><span></span></button></div>
+                        <div style="padding: 0 12px 10px; font-size: 11px; color: var(--c-6b6b72)">把 OpenVoice 的开关打开，然后回到这里。</div>
+                      </div>
+                    </sc-if>
+                  </div>
+                </sc-for>
+              </div>
+            </section>
+            <!-- Step 2 -->
+            <section class="card" style="padding: 18px 20px; display: flex; flex-direction: column; gap: 12px">
+              <div style="display: flex; align-items: center; gap: 12px">
+                <span style="width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; background: {{setup.s2bg}}; color: {{setup.s2fg}}">{{setup.s2mark}}</span>
+                <div style="flex: 1"><div style="font-weight: 600; font-size: 15px">{{plan.stepTitle}}</div><div class="muted">{{plan.stepSub}}</div></div>
+                <sc-if value="{{setup.dlIdle}}" hint-placeholder-val="{{true}}"><button class="btn pri" onClick="{{startDownload}}" disabled="{{plan.blocked}}" style="opacity: {{plan.btnOpacity}}">{{plan.btn}}</button></sc-if>
+              </div>
+              <div style="padding-left: 40px; display: flex; flex-direction: column; gap: 6px">
+                <sc-for list="{{dlItems}}" as="d" hint-placeholder-count="2">
+                  <div style="display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 8px; background: var(--c-f6f6f4); flex-wrap: wrap">
+                    <span style="font-size: 13px; font-weight: 600; width: 64px">{{d.name}}</span>
+                    <span style="flex: 1 1 200px; font-size: 12px; color: var(--c-4a4a50)">{{d.what}}</span>
+                    <span style="font-size: 12px; color: var(--c-5f5f66)">{{d.size}}</span>
+                    <span class="chip" style="background: {{d.tagBg}}; color: {{d.tagFg}}">{{d.tag}}</span>
+                  </div>
+                </sc-for>
+                <span style="font-size: 12px; color: var(--c-5f5f66); line-height: 1.5">{{plan.eta}}</span>
+              </div>
+              <div style="padding-left: 40px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center">
+                <span style="font-size: 12px; color: var(--c-5f5f66); margin-right: 2px">这台 Mac</span>
+                <sc-for list="{{macChecks}}" as="c" hint-placeholder-count="4"><span class="chip" style="background: {{c.bg}}; color: {{c.fg}}"><span style="width: 6px; height: 6px; border-radius: 50%; background: {{c.dot}}"></span>{{c.label}} {{c.val}}</span></sc-for>
+              </div>
+              <sc-if value="{{plan.hasWarn}}" hint-placeholder-val="{{false}}">
+                <div style="margin-left: 40px; padding: 10px 12px; border-radius: 8px; background: var(--c-fdf3e7); display: flex; gap: 10px; align-items: center; flex-wrap: wrap">
+                  <span style="flex: 1 1 260px; font-size: 12px; line-height: 1.5; color: var(--c-8a3f06)">{{plan.warn}}</span>
+                  <sc-if value="{{plan.blocked}}" hint-placeholder-val="{{false}}"><button class="btn">打开存储空间管理</button><button class="btn" onClick="{{recheck}}">重新检查</button></sc-if>
+                </div>
+              </sc-if>
+              <sc-if value="{{setup.dlActive}}" hint-placeholder-val="{{false}}">
+                <div style="padding-left: 40px; display: flex; flex-direction: column; gap: 6px">
+                  <div style="height: 8px; border-radius: 4px; background: var(--c-e3e2de); overflow: hidden"><div style="height: 100%; width: {{setup.dlPct}}; background: var(--c-2f5bea)"></div></div>
+                  <span class="muted" style="font-size: 12px">{{setup.dlText}} · 可以关掉窗口，进度会显示在菜单栏图标上。下载时先看看第 3 步。</span>
+                </div>
+              </sc-if>
+            </section>
+            <!-- Step 3 -->
+            <section class="card" style="padding: 18px 20px; display: flex; flex-direction: column; gap: 12px">
+              <div style="display: flex; align-items: center; gap: 12px">
+                <span style="width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; background: {{setup.s3bg}}; color: {{setup.s3fg}}">{{setup.s3mark}}</span>
+                <div style="flex: 1"><div style="font-weight: 600; font-size: 15px">试一试：按住键盘<b>左下角</b>的 <span class="kbd">⌥ Option</span>，说一句话，松开</div><div class="muted">像对讲机一样：按住说，松开就把字放到光标处。</div></div>
+              </div>
+              <div style="margin-left: 40px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
+                <div style="display: flex; gap: 4px; padding: 6px; border-radius: 8px; background: var(--c-ecebe8)" aria-label="键盘左下角">
+                  <span class="kbd" style="font-size: 11px; color: var(--c-8a8a90)">fn</span><span class="kbd" style="font-size: 11px; color: var(--c-8a8a90)">⌃</span><span class="kbd" style="font-size: 12px; background: {{tryit.keyBg}}; color: {{tryit.keyFg}}; border-color: var(--c-2f5bea)">⌥</span><span class="kbd" style="font-size: 11px; color: var(--c-8a8a90)">⌘</span><span class="kbd" style="width: 120px; font-size: 11px; color: var(--c-8a8a90)">空格</span>
+                </div>
+                <span style="font-size: 12px; color: var(--c-5f5f66)">空格键左边第二个。右边那个 ⌥ 是“摘要”，别按错。</span>
+              </div>
+              <div style="margin-left: 40px; display: flex; gap: 12px; align-items: stretch; flex-wrap: wrap">
+                <div style="flex: 1 1 260px; min-height: 64px; border: 1px solid {{tryit.border}}; border-radius: 10px; padding: 12px 14px; box-sizing: border-box; background: var(--c-fcfcfb); font-size: 14px; color: {{tryit.color}}; line-height: 1.5; display: flex; flex-direction: column; gap: 6px"><span>{{tryit.text}}</span><sc-if value="{{tryit.showLevel}}" hint-placeholder-val="{{false}}"><span style="display: flex; align-items: flex-end; gap: 2px; height: 16px"><sc-for list="{{tryit.levels}}" as="h" hint-placeholder-count="8"><span style="width: 3px; border-radius: 2px; background: var(--c-2f5bea); height: {{h}}"></span></sc-for><span style="font-size: 11px; color: var(--accent-text); margin-left: 6px">{{tryit.hint}}</span></span></sc-if></div>
+                <button class="btn" onPointerDown="{{holdStart}}" onPointerUp="{{holdEnd}}" disabled="{{tryit.disabled}}" style="min-height: 64px; padding: 0 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: {{tryit.btnBg}}; color: {{tryit.btnFg}}; opacity: {{tryit.opacity}}">
+                  <span style="font-size: 12px; font-weight: 600">{{tryit.btnLabel}}</span><span style="font-size: 11px; opacity: .75">{{tryit.btnSub}}</span>
+                </button>
+              </div>
+              <sc-if value="{{tryit.needModels}}" hint-placeholder-val="{{false}}"><p class="muted" style="margin: 0 0 0 40px; font-size: 12px; color: var(--c-b45309)">语音模型还没准备好——下载完成后这里会亮起来，而不是按了没反应。</p></sc-if>
+            </section>
+            <sc-if value="{{setup.allDone}}" hint-placeholder-val="{{false}}">
+              <div class="card" style="padding: 18px 20px; display: flex; flex-direction: column; gap: 14px; background: var(--c-eef7f1); border-color: var(--c-c8e6d3)">
+                <span style="font-weight: 700; font-size: 15px; color: var(--c-1f6b3d)">都好了！以后几乎不用打开这个窗口。</span>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px">
+                  <div style="display: flex; gap: 10px; align-items: center"><span style="display: inline-flex; align-items: center; gap: 8px; height: 24px; padding: 0 8px; border-radius: 5px; background: var(--c-ecebe8); font-size: 11px; color: var(--c-4a4a50); flex: none">Wi-Fi<svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="#1c1c1e"></circle><path d="M6.5 8.5v3M9 7v6M11.5 8.5v3M14 9.3v1.4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"></path></svg>10:42</span><span style="font-size: 12px; color: var(--c-2f6b47); line-height: 1.45">屏幕右上角菜单栏里的这个图标就是 OpenVoice：看状态、找回刚说的话。</span></div>
+                  <div style="display: flex; gap: 10px; align-items: center"><span style="display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 12px; background: #1c1c1e; color: #fff; font-size: 11px; flex: none"><span style="width: 6px; height: 6px; border-radius: 50%; background: var(--c-8ea6f5)"></span>在听… 松开粘贴</span><span style="font-size: 12px; color: var(--c-2f6b47); line-height: 1.45">说话时，屏幕下方中间会出现这条黑色小条。</span></div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap"><span style="flex: 1 1 240px; font-size: 12px; color: var(--c-2f6b47); line-height: 1.5">关掉这个窗口没关系，OpenVoice 一直在菜单栏里。找不到图标（刘海屏可能把它挡住）？在启动台或 Spotlight 里再打开一次 OpenVoice，这个窗口就会回来。</span><button class="btn pri" onClick="{{finishSetup}}">进入首页</button></div>
+              </div>
+            </sc-if>
+          </div>
+          <aside class="card" style="flex: 1 1 240px; padding: 18px; display: flex; flex-direction: column; gap: 14px">
+            <span style="font-weight: 600">先学会一个键就够了</span>
+            <div style="display: flex; gap: 10px; align-items: flex-start; padding: 12px; border-radius: 10px; background: var(--c-f4f6fe)">
+              <span class="kbd" style="min-width: 44px; border-color: var(--c-2f5bea); color: var(--accent-text)">左 ⌥</span>
+              <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; font-weight: 600">听写</span><span style="font-size: 12px; color: var(--c-4a4a50); line-height: 1.4">按住说话，松开，字就出现在光标处。“嗯”“那个”会自动去掉。</span></div>
+            </div>
+            <span style="font-size: 12px; color: var(--c-6b6b72); padding-top: 4px">用熟了再学（随时在首页能看到）</span>
+            <sc-for list="{{modesLater}}" as="m" hint-placeholder-count="3">
+              <div style="display: flex; gap: 10px; align-items: center; opacity: .75">
+                <span class="kbd" style="min-width: 44px; font-size: 12px">{{m.key}}</span>
+                <span style="font-size: 12px; color: var(--c-4a4a50)"><b>{{m.name}}</b> · {{m.short}}</span>
+              </div>
+            </sc-for>
+            <a href="#" onClick="{{goModes}}" style="font-size: 13px">在“模式与按键”里修改</a>
+          </aside>
+        </div>
+      </sc-if>
+
+      <!-- HOME · ready / problem -->
+      <sc-if value="{{show.homeReady}}" hint-placeholder-val="{{false}}">
+        <div style="display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap">
+          <div style="flex: 1; display: flex; flex-direction: column; gap: 4px">
+            <h1 style="margin: 0; font-size: 26px; font-weight: 700">{{t.home}}</h1>
+            <p class="muted" style="margin: 0">{{homeSub}}</p>
+          </div>
+        </div>
+        <sc-if value="{{health.ok}}" hint-placeholder-val="{{true}}">
+          <div class="card" style="padding: 14px 18px; display: flex; align-items: center; gap: 12px; background: var(--c-eef7f1); border-color: var(--c-c8e6d3)">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1f8a4c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M8 12.5l2.5 2.5L16 9.5"></path></svg>
+            <div style="flex: 1"><div style="font-weight: 600; color: var(--c-1f6b3d)">{{health.title}}</div><div style="font-size: 12px; color: var(--c-2f6b47); line-height: 1.5">{{health.sub}}</div></div><sc-if value="{{health.hasBtn}}" hint-placeholder-val="{{false}}"><button class="btn" onClick="{{health.act}}">{{health.btn}}</button></sc-if>
+            <span class="chip" style="background: var(--c-d9efe1); color: var(--c-1f6b3d)">本机</span>
+          </div>
+        </sc-if>
+        <sc-if value="{{health.bad}}" hint-placeholder-val="{{false}}">
+          <div class="card" style="padding: 14px 18px; display: flex; align-items: center; gap: 12px; background: var(--c-fdf3e7); border-color: var(--c-f0d4ac)">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"></path><path d="M12 10v5M12 18h.01"></path></svg>
+            <div style="flex: 1"><div style="font-weight: 600; color: var(--c-8a3f06)">{{prob.title}}</div><div style="font-size: 12px; color: var(--c-8a4a12); line-height: 1.5">{{prob.sub}}</div></div>
+            <button class="btn" onClick="{{copyReport}}">{{prob.report}}</button>
+            <button class="btn pri" onClick="{{fixProblem}}" disabled="{{prob.busy}}" style="opacity: {{prob.op}}">{{prob.btn}}</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{upd.homeRow}}" hint-placeholder-val="{{false}}"><div class="card" style="padding: 10px 16px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap"><span style="width: 8px; height: 8px; border-radius: 50%; background: var(--c-2f5bea)"></span><span style="flex: 1 1 240px; font-size: 13px">{{upd.homeText}}</span><a href="#" onClick="{{upd.goGeneral}}" style="font-size: 13px">看看更新了什么</a></div></sc-if>
+        <sc-if value="{{day1.on}}" hint-placeholder-val="{{false}}">
+          <section class="card" style="padding: 16px 18px; display: flex; flex-direction: column; gap: 10px">
+            <span style="font-weight: 600">接下来，去你常用的 App 里试试</span>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px">
+              <sc-for list="{{day1.next}}" as="n" hint-placeholder-count="3">
+                <div style="padding: 12px; border-radius: 10px; background: var(--c-f6f6f4); display: flex; flex-direction: column; gap: 6px">
+                  <span style="display: flex; align-items: center; gap: 8px"><span class="kbd" style="font-size: 12px">{{n.key}}</span><span style="font-size: 13px; font-weight: 600">{{n.title}}</span></span>
+                  <span style="font-size: 12px; color: var(--c-4a4a50); line-height: 1.45">{{n.how}}</span>
+                  <span style="font-size: 11px; color: {{n.doneColor}}">{{n.state}}</span>
+                </div>
+              </sc-for>
+            </div>
+          </section>
+        </sc-if>
+        <div class="card" style="padding: 12px 16px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
+          <span style="font-size: 13px; font-weight: 600; margin-right: 4px">在这台 Mac 上运行</span>
+          <sc-for list="{{homeSvcs}}" as="v" hint-placeholder-count="6">
+            <button onClick="{{v.pick}}" style="display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: 14px; border: 1px solid var(--c-e3e2de); background: var(--c-fafaf9); font-size: 12px"><span style="width: 7px; height: 7px; border-radius: 50%; background: {{v.dot}}"></span>{{v.name}}</button>
+          </sc-for>
+          <a href="#" onClick="{{goModels}}" style="margin-left: auto; font-size: 13px">管理模型</a>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px">
+          <sc-for list="{{stats}}" as="s" hint-placeholder-count="3">
+            <div class="card" style="padding: 16px 18px; display: flex; flex-direction: column; gap: 4px">
+              <span class="muted" style="font-size: 12px">{{s.label}}</span>
+              <span style="font-size: 26px; font-weight: 700; letter-spacing: -0.5px">{{s.value}}</span>
+              <span style="font-size: 12px; color: var(--c-5f5f66)">{{s.sub}}</span>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: space-between"><h2 style="margin: 0; font-size: 16px">模式</h2><a href="#" onClick="{{goModes}}" style="font-size: 13px">修改按键</a></div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px">
+          <sc-for list="{{modesBrief}}" as="m" hint-placeholder-count="4">
+            <div class="card" style="padding: 16px; display: flex; flex-direction: column; gap: 10px; opacity: {{m.opacity}}">
+              <div style="display: flex; align-items: center; justify-content: space-between">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2f5bea" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{m.d}}"></path></svg>
+                <span class="kbd">{{m.key}}</span>
+              </div>
+              <span style="font-weight: 600">{{m.name}}</span>
+              <span style="font-size: 12px; color: var(--c-5f5f66); line-height: 1.45">{{m.desc}}</span>
+              <span style="font-size: 12px; font-weight: 600; color: {{m.stateColor}}">{{m.state}}</span>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: space-between"><h2 style="margin: 0; font-size: 16px">最近</h2><a href="#" onClick="{{goHistory}}" style="font-size: 13px">全部历史</a></div>
+        <div class="card" style="overflow: hidden">
+          <sc-for list="{{recent}}" as="h" hint-placeholder-count="3">
+            <div class="row" style="align-items: flex-start">
+              <span class="chip" style="flex: none">{{h.mode}}</span>
+              <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+                <span style="font-size: 14px; line-height: 1.5">{{h.text}}</span>
+                <sc-if value="{{h.hasOut}}" hint-placeholder-val="{{false}}"><span style="font-size: 13px; color: var(--accent-text); line-height: 1.5">→ {{h.out}}</span></sc-if>
+              </div>
+              <span style="font-size: 12px; color: var(--c-5f5f66); white-space: nowrap">{{h.app}} · {{h.time}}</span>
+              <button class="btn" style="min-height: 28px; padding: 0 10px; white-space: nowrap" onClick="{{h.copy}}">{{h.copyLabel}}</button>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <!-- MODES & KEYS -->
+      <sc-if value="{{show.modes}}" hint-placeholder-val="{{false}}">
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <h1 style="margin: 0; font-size: 26px; font-weight: 700">{{t.modes}}</h1>
+          <p class="muted" style="margin: 0">每个模式一个键。<b>按住</b>像对讲机：说完松开就粘贴。<b>点一下</b>是免手持：一直听，说完再点一下或按 Esc 停止。</p>
+        </div>
+        <div class="card" style="padding: 12px 16px; display: flex; align-items: center; gap: 12px">
+          <span style="flex: 1; font-size: 13px">使用热键 <span class="muted">· 关闭后只能从菜单栏开始各模式</span></span>
+          <button class="{{tg.hotkeys.cls}}" aria-pressed="{{tg.hotkeys.on}}" aria-label="使用热键" onClick="{{tg.hotkeys.flip}}"><span></span></button>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 14px">
+          <sc-for list="{{modeCards}}" as="m" hint-placeholder-count="4">
+            <section class="card" style="padding: 18px; display: flex; flex-direction: column; gap: 14px">
+              <div style="display: flex; align-items: center; gap: 10px">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2f5bea" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{m.d}}"></path></svg>
+                <div style="flex: 1"><div style="font-weight: 600; font-size: 15px">{{m.name}}</div><div class="muted" style="font-size: 12px">{{m.desc}}</div></div>
+              </div>
+              <div style="display: flex; align-items: center; gap: 10px">
+                <span style="width: 64px; font-size: 13px; color: var(--c-5f5f66)">按键</span>
+                <sc-if value="{{m.recording}}" hint-placeholder-val="{{false}}"><span style="flex: 1; height: 32px; border: 1.5px dashed var(--c-2f5bea); border-radius: 8px; display: flex; align-items: center; padding: 0 10px; font-size: 13px; color: var(--accent-text)">请按下一个修饰键或 Fn…</span></sc-if>
+                <sc-if value="{{m.notRecording}}" hint-placeholder-val="{{true}}"><span style="flex: 1; display: flex; align-items: center; gap: 8px"><span class="kbd">{{m.key}}</span><span style="font-size: 13px">{{m.keyName}}</span></span></sc-if>
+                <button class="btn" onClick="{{m.record}}">{{m.recordLabel}}</button>
+              </div>
+              <span style="font-size: 11px; color: var(--c-6b6b72); margin: -8px 0 0 74px; line-height: 1.4">{{m.keyNote}}</span>
+              <div style="display: flex; align-items: center; gap: 10px">
+                <span style="width: 64px; font-size: 13px; color: var(--c-5f5f66)">触发</span>
+                <div class="seg" role="group" aria-label="触发方式">
+                  <sc-for list="{{m.trig}}" as="t" hint-placeholder-count="3"><button class="{{t.cls}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
+                </div>
+              </div>
+              <span style="font-size: 11px; color: var(--c-6b6b72); margin: -8px 0 0 74px; line-height: 1.4">{{m.trigHelp}}</span>
+              <div style="display: flex; align-items: center; gap: 10px; padding-top: 12px; border-top: 1px solid var(--c-efeeea)">
+                <div style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; font-weight: 500">{{m.optName}}</span><span class="muted" style="font-size: 12px">{{m.optHelp}}</span></div>
+                <sc-if value="{{m.optIsToggle}}" hint-placeholder-val="{{true}}"><button class="{{m.opt.cls}}" aria-pressed="{{m.opt.on}}" aria-label="{{m.optName}}" onClick="{{m.opt.flip}}"><span></span></button></sc-if>
+                <sc-if value="{{m.optIsSeg}}" hint-placeholder-val="{{false}}"><div class="seg" role="group" aria-label="{{m.optName}}"><sc-for list="{{m.optSeg}}" as="o" hint-placeholder-count="2"><button class="{{o.cls}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for></div></sc-if>
+                <sc-if value="{{m.optIsValue}}" hint-placeholder-val="{{false}}"><button class="btn" onClick="{{m.openMenu}}" aria-expanded="{{m.menuOpen}}" style="display: inline-flex; align-items: center; gap: 6px">{{m.optValue}}<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 4l3 3 3-3" stroke="currentColor" stroke-width="1.5" fill="none"></path></svg></button></sc-if>
+              </div>
+              <sc-if value="{{m.menuOpen}}" hint-placeholder-val="{{false}}"><div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: -4px"><sc-for list="{{m.menu}}" as="o" hint-placeholder-count="5"><button class="{{o.cls}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for><span class="muted" style="font-size: 12px; align-self: center">共 35 种，更多语言在列表底部</span></div></sc-if>
+            </section>
+          </sc-for>
+        </div>
+        <div class="card" style="padding: 14px 18px; display: flex; gap: 12px; align-items: flex-start; background: var(--c-f4f6fe); border-color: var(--c-d9e0fb)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2f5bea" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 11v6M12 7.5h.01"></path></svg>
+          <span style="font-size: 13px; line-height: 1.55; color: var(--c-24366e)">想用 <b>Fn / 地球仪键</b>？先在 系统设置 › 键盘 里把“按下地球仪键”设为“无操作”，否则 macOS 会先弹出表情或系统听写。<a href="#">打开键盘设置</a></span>
+        </div>
+      </sc-if>
+
+      <!-- HISTORY -->
+      <sc-if value="{{show.history}}" hint-placeholder-val="{{false}}">
+        <div style="display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap">
+          <div style="flex: 1; display: flex; flex-direction: column; gap: 4px"><h1 style="margin: 0; font-size: 26px; font-weight: 700">{{t.history}}</h1><p class="muted" style="margin: 0">只存在这台 Mac 上，不进入 Time Machine 备份，最多保留 200 条。</p></div>
+          <span style="display: flex; align-items: center; gap: 8px; font-size: 13px">保存历史<button class="{{hx.tg.cls}}" aria-pressed="{{hx.tg.on}}" aria-label="保存历史" onClick="{{hx.tg.flip}}"><span></span></button></span>
+        </div>
+        <sc-if value="{{hx.ask}}" hint-placeholder-val="{{false}}"><div class="card" style="padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; border-color: var(--c-f0c4be); background: var(--c-fff8f7)"><span style="font-size: 13px; line-height: 1.6; color: var(--c-7a1d14)">{{hx.askText}}</span><div style="display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap"><button class="btn" onClick="{{hx.keep}}">保留历史</button><button class="btn" style="background: var(--danger-bg); border-color: var(--danger-bg); color: #fff" onClick="{{hx.confirm}}">关闭并删除</button></div></div></sc-if>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center">
+          <label style="flex: 1 1 240px; display: flex"><span style="position: absolute; left: -9999px">搜索历史</span><input class="inp" placeholder="搜索说过的话、翻译、App…" style="width: 100%" value="{{hx.q}}" onInput="{{hx.onQ}}"></label><sc-if value="{{hx.hasQ}}" hint-placeholder-val="{{false}}"><button class="btn" onClick="{{hx.clearQ}}">清除</button></sc-if>
+          <div class="seg" role="group" aria-label="按模式筛选"><sc-for list="{{histFilter}}" as="f" hint-placeholder-count="5"><button class="{{f.cls}}" onClick="{{f.pick}}">{{f.label}}</button></sc-for></div>
+        </div>
+        <sc-if value="{{hx.toast}}" hint-placeholder-val="{{false}}"><div style="display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 10px; background: #2c2c30; color: #fff; font-size: 13px"><span style="flex: 1">已删除 1 条。</span><button class="btn" style="min-height: 26px; background: transparent; color: #fff; border-color: var(--c-6b6b72)" onClick="{{hx.undo}}">撤销</button><button class="btn" aria-label="关闭提示" style="min-height: 26px; padding: 0 8px; background: transparent; color: #fff; border-color: transparent" onClick="{{hx.closeToast}}">✕</button></div></sc-if>
+        <div class="card" style="overflow: hidden">
+          <sc-for list="{{histRows}}" as="h" hint-placeholder-count="6">
+            <div class="row" style="align-items: flex-start; background: {{h.bg}}">
+              <span class="chip" style="flex: none">{{h.mode}}</span>
+              <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+                <span style="font-size: 14px; line-height: 1.5">{{h.text}}</span>
+                <sc-if value="{{h.hasOut}}" hint-placeholder-val="{{false}}"><span style="font-size: 13px; color: var(--accent-text); line-height: 1.5">→ {{h.out}}</span></sc-if>
+                <span style="font-size: 12px; color: var(--c-5f5f66)">{{h.app}} · {{h.time}}</span>
+              </div>
+              <sc-if value="{{h.failed}}" hint-placeholder-val="{{false}}"><button class="btn pri" style="min-height: 28px; padding: 0 10px" title="录音只保存到退出 OpenVoice 为止">重试识别</button></sc-if>
+              <button class="btn" style="min-height: 28px; padding: 0 10px; white-space: nowrap" onClick="{{h.copy}}">{{h.copyLabel}}</button>
+              <button class="btn" aria-label="删除这条" style="min-height: 28px; padding: 0 8px" onClick="{{h.del}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"></path></svg></button>
+            </div>
+          </sc-for>
+          <sc-if value="{{histEmpty}}" hint-placeholder-val="{{false}}"><div style="padding: 40px; text-align: center" class="muted">{{histEmptyText}}</div></sc-if>
+        </div>
+      </sc-if>
+
+      <!-- DICTIONARY -->
+      <sc-if value="{{show.dict}}" hint-placeholder-val="{{false}}">
+        <div style="display: flex; flex-direction: column; gap: 4px"><h1 style="margin: 0; font-size: 26px; font-weight: 700">{{t.dict}}</h1><p class="muted" style="margin: 0">它总写错的人名、术语，加进来就会写对。还可以设快捷短语：说一个短词，写出一整段。</p></div>
+        <sc-if value="{{dict.sugg}}" hint-placeholder-val="{{true}}">
+          <div class="card" style="padding: 14px 18px; display: flex; flex-direction: column; gap: 8px; background: var(--c-f4f6fe); border-color: var(--c-d9e0fb)">
+            <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2f5bea" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4z"></path></svg>
+              <span style="flex: 1 1 260px; font-size: 13px; color: var(--c-24366e); line-height: 1.5">这周你 3 次把“王晓萌”改成了 <b>王小蒙</b>。加进词典，以后就直接写对。</span>
+              <button class="btn" onClick="{{dict.ignoreSugg}}">不用</button><button class="btn pri" onClick="{{dict.addSugg}}">加进词典</button>
+            </div>
+            <button style="align-self: flex-start; border: 0; background: none; padding: 0; font-size: 12px; color: var(--accent-text)" onClick="{{dict.whyFlip}}">你怎么知道我改过？</button>
+            <sc-if value="{{dict.why}}" hint-placeholder-val="{{false}}"><span style="font-size: 12px; color: var(--c-4a4a50); line-height: 1.6">每次粘贴后的 10 秒内，OpenVoice 会读一次那个输入框，看你改掉了它写的哪些字。只读这一次、只在本机，密码框从不读。不想要可以在 <a href="#" onClick="{{dict.goPrivacy}}">隐私</a> 里关掉“从我的修改里学新词”。</span></sc-if>
+          </div>
+        </sc-if>
+        <sc-if value="{{dict.firstDay}}" hint-placeholder-val="{{false}}"><div class="card" style="padding: 14px 18px; font-size: 13px; color: var(--c-4a4a50); line-height: 1.6">词典现在是空的，这很正常。用几天后，你在别的 App 里改掉它写错的名字，它会在这里提议加进来。也可以现在就把同事的名字加上。</div></sc-if>
+        <sc-if value="{{dict.hasToast}}" hint-placeholder-val="{{false}}"><div role="status" style="padding: 10px 14px; border-radius: 10px; background: var(--c-eef7f1); color: var(--c-1f6b3d); font-size: 13px">{{dict.toast}}</div></sc-if>
+        <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+          <section class="card" style="flex: 1 1 380px; min-width: 0; overflow: hidden">
+            <div style="padding: 16px 16px 12px; display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 600; font-size: 15px">词汇</span><span class="muted" style="font-size: 12px">写成你加的样子。灰色标签是它以前听错的写法，你在别处改过一次就会记下来。</span></div>
+            <div style="display: flex; gap: 8px; padding: 0 16px 14px"><label style="flex: 1; display: flex"><span style="position: absolute; left: -9999px">新词</span><input class="inp" placeholder="输入人名、术语，按回车" style="width: 100%" value="{{dict.input}}" onInput="{{dict.onIn}}" onKeyDown="{{dict.onKey}}"></label><button class="btn" onClick="{{dict.add}}">添加</button></div>
+            <sc-for list="{{words}}" as="w" hint-placeholder-count="4">
+              <div class="row" style="flex-wrap: wrap">
+                <span style="font-weight: 600; min-width: 110px">{{w.word}}<sc-if value="{{w.isNew}}" hint-placeholder-val="{{false}}"><span class="chip" style="margin-left: 6px; background: var(--c-e8edfd); color: var(--c-24366e)">新</span></sc-if></span>
+                <span style="flex: 1; display: flex; gap: 6px; flex-wrap: wrap"><sc-for list="{{w.alias}}" as="a" hint-placeholder-count="2"><span class="chip">听成 “{{a}}”</span></sc-for><sc-if value="{{w.noAlias}}" hint-placeholder-val="{{false}}"><span class="muted" style="font-size: 12px">还没听错过</span></sc-if></span>
+                <button class="btn" aria-label="从词典删除" style="min-height: 26px; padding: 0 8px" onClick="{{w.del}}">删除</button>
+              </div>
+            </sc-for>
+            <sc-if value="{{dict.empty}}" hint-placeholder-val="{{false}}"><div class="row muted" style="font-size: 13px">词典是空的。上面输入一个它总写错的名字试试。</div></sc-if>
+          </section>
+          <section class="card" style="flex: 1 1 320px; min-width: 0; overflow: hidden">
+            <div style="padding: 16px 16px 12px; display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 600; font-size: 15px">快捷短语</span><span class="muted" style="font-size: 12px">说“签名”，写出你的整段落款。只在你单独说出这个词时替换；“提问”时不替换。</span></div>
+            <div style="display: flex; gap: 8px; padding: 0 16px 14px"><input class="inp" aria-label="当我说" placeholder="当我说…" style="width: 100px" value="{{dict.say}}" onInput="{{dict.onSay}}"><input class="inp" aria-label="写成" placeholder="写成…" style="flex: 1; min-width: 0" value="{{dict.write}}" onInput="{{dict.onWrite}}"><button class="btn" onClick="{{dict.addPhrase}}">添加</button></div>
+            <sc-for list="{{phrases}}" as="p" hint-placeholder-count="3">
+              <div class="row"><span class="chip" style="font-weight: 600; color: var(--c-1c1c1e)">{{p.say}}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5f5f66" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg><span style="flex: 1; min-width: 0; font-size: 13px; overflow-wrap: anywhere">{{p.write}}</span><button class="btn" aria-label="删除短语" style="min-height: 26px; padding: 0 8px" onClick="{{p.del}}">删除</button></div>
+            </sc-for>
+          </section>
+        </div>
+      </sc-if>
+
+      <!-- KNOWLEDGE & TOOLS -->
+      <sc-if value="{{show.knowledge}}" hint-placeholder-val="{{false}}">
+        <div style="display: flex; flex-direction: column; gap: 4px"><h1 style="margin: 0; font-size: 26px; font-weight: 700">{{t.knowledge}}</h1><p class="muted" style="margin: 0">让“提问”从你的笔记里回答，或替你查东西、做事。默认全部关闭。</p></div>
+        <section class="card" style="overflow: hidden">
+          <div style="padding: 16px; display: flex; align-items: center; gap: 12px">
+            <div style="flex: 1; display: flex; flex-direction: column; gap: 3px"><span style="font-weight: 600; font-size: 15px">用我的笔记回答</span><span class="muted" style="font-size: 12px">Markdown、文本、PDF、Word。只在本机读取和建索引，从不修改。听写也会因此把笔记里的名字写对。</span></div>
+            <span class="chip" style="background: var(--c-d9efe1); color: var(--c-1f6b3d)">本机</span>
+            <button class="{{tg.notes.cls}}" aria-pressed="{{tg.notes.on}}" aria-label="用我的笔记回答" onClick="{{tg.notes.flip}}"><span></span></button>
+          </div>
+          <sc-if value="{{kn.notesOff}}" hint-placeholder-val="{{false}}"><div class="row muted" style="font-size: 12px">{{kn.notesOffText}}</div></sc-if>
+          <sc-if value="{{tg.notes.on}}" hint-placeholder-val="{{true}}">
+            <sc-for list="{{folders}}" as="f" hint-placeholder-count="2">
+              <div class="row"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5f5f66" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"></path></svg><span style="flex: 1; font-size: 13px; font-family: ui-monospace, Menlo, monospace">{{f.path}}</span><span style="font-size: 12px; color: {{f.color}}">{{f.status}}</span></div>
+            </sc-for>
+            <div class="row"><button class="btn">添加文件夹…</button><span class="muted" style="font-size: 12px">最多 20 个。{{kn.indexNote}}</span></div>
+            <div class="row" style="background: var(--c-f6f6f4)"><span class="kbd">{{kn.tryKey}}</span><span style="flex: 1; font-size: 13px; line-height: 1.5">{{kn.tryText}}</span></div>
+          </sc-if>
+        </section>
+        <section class="card" style="overflow: hidden">
+          <div style="padding: 16px 16px 4px"><span style="font-weight: 600; font-size: 15px">工具</span></div>
+          <sc-for list="{{tools}}" as="t" hint-placeholder-count="2">
+            <div class="row">
+              <div style="flex: 1; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 14px; font-weight: 500">{{t.name}}</span><span class="muted" style="font-size: 12px">{{t.help}}</span></div>
+              <span class="chip" style="background: {{t.badgeBg}}; color: {{t.badgeFg}}">{{t.badge}}</span>
+              <button class="{{t.tg.cls}}" aria-pressed="{{t.tg.on}}" aria-label="{{t.name}}" onClick="{{t.tg.flip}}"><span></span></button>
+            </div>
+          </sc-for>
+          <div class="row">
+            <div style="flex: 1; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 14px; font-weight: 500">连接更多 App（高级）</span><span class="muted" style="font-size: 12px">给会配置的人：用 MCP 接入日历、Notion、GitHub 等（通用 mcpServers 格式）。会改动东西的工具，每次都先问你。看不懂可以跳过。</span></div>
+            <button class="btn">编辑配置文件…</button><button class="btn">重新加载</button>
+          </div>
+        </section>
+      </sc-if>
+
+      <!-- MODELS -->
+      <sc-if value="{{show.models}}" hint-placeholder-val="{{false}}">
+        <div style="display: flex; align-items: flex-end; gap: 16px; flex-wrap: wrap"><div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 4px"><h1 style="margin: 0; font-size: 26px; font-weight: 700">{{t.models}}</h1><p class="muted" style="margin: 0">{{tech.sub}}</p></div><label style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--c-4a4a50)">技术细节<button class="{{tech.cls}}" aria-pressed="{{tech.on}}" aria-label="显示技术细节" onClick="{{tech.flip}}"><span></span></button></label></div>
+        <sc-if value="{{fresh.show}}" hint-placeholder-val="{{false}}">
+          <section class="card" style="padding: 18px; display: flex; flex-direction: column; gap: 14px">
+            <div style="display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap"><span style="font-weight: 600; font-size: 15px; flex: 1">{{freshTitle}}</span><span class="muted" style="font-size: 12px">本地服务和运行环境随安装包自带，已在运行；模型要下载。</span></div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px">
+              <sc-for list="{{macChecks}}" as="c" hint-placeholder-count="4">
+                <div style="padding: 10px 12px; border-radius: 8px; background: var(--c-f6f6f4); display: flex; flex-direction: column; gap: 3px">
+                  <span style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--c-5f5f66)"><span style="width: 7px; height: 7px; border-radius: 50%; background: {{c.dot}}"></span>{{c.label}}</span>
+                  <span style="font-size: 15px; font-weight: 600">{{c.val}}</span>
+                  <span style="font-size: 11px; color: {{c.noteColor}}; line-height: 1.4">{{c.note}}</span>
+                </div>
+              </sc-for>
+            </div>
+            <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding-top: 14px; border-top: 1px solid var(--c-efeeea)">
+              <div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 600">{{plan.title}}</span><span class="muted" style="font-size: 12px">{{plan.sub}}</span></div>
+              <sc-if value="{{setup.dlIdle}}" hint-placeholder-val="{{true}}"><button class="btn pri" onClick="{{startDownload}}" disabled="{{plan.blocked}}" style="opacity: {{plan.btnOpacity}}">{{plan.btn}}</button></sc-if>
+            </div>
+            <sc-if value="{{plan.blocked}}" hint-placeholder-val="{{false}}">
+              <div style="padding: 10px 12px; border-radius: 8px; background: var(--c-fdf3e7); display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><span style="flex: 1 1 260px; font-size: 12px; line-height: 1.5; color: var(--c-8a3f06)">{{plan.warn}}</span><button class="btn">打开存储空间管理</button><button class="btn" onClick="{{recheck}}">重新检查</button></div>
+            </sc-if>
+            <sc-if value="{{setup.dlActive}}" hint-placeholder-val="{{false}}">
+              <div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 8px; border-radius: 4px; background: var(--c-e3e2de); overflow: hidden"><div style="height: 100%; width: {{setup.dlPct}}; background: var(--c-2f5bea)"></div></div><span class="muted" style="font-size: 12px">{{setup.dlText}}</span></div>
+            </sc-if>
+          </section>
+        </sc-if>
+        <sc-if value="{{tech.off}}" hint-placeholder-val="{{true}}">
+          <section class="card" style="overflow: hidden">
+            <div style="padding: 14px 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap"><span style="flex: 1; font-weight: 600; font-size: 15px">{{simple.title}}</span><span class="muted" style="font-size: 12px">{{simple.mem}}</span></div>
+            <sc-for list="{{abilities}}" as="a" hint-placeholder-count="5">
+              <div class="row">
+                <span style="width: 10px; height: 10px; border-radius: 50%; background: {{a.dot}}; flex: none"></span>
+                <div style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 600">{{a.title}}<span style="font-weight: 500; font-size: 12px; color: {{a.dot}}; margin-left: 8px">{{a.status}}</span></span><span class="muted" style="font-size: 12px">{{a.desc}}</span></div>
+                <span style="font-size: 12px; color: var(--c-5f5f66); white-space: nowrap; display: flex; flex-direction: column; align-items: flex-end; gap: 2px"><span>{{a.mem}}</span><span>{{a.disk}}</span></span>
+                <sc-if value="{{a.hasAct}}" hint-placeholder-val="{{false}}"><button class="{{a.cls}}" onClick="{{a.act}}">{{a.label}}</button></sc-if>
+                <sc-if value="{{a.canDel}}" hint-placeholder-val="{{false}}"><button class="btn" onClick="{{a.askDel}}">删除…</button></sc-if>
+              </div>
+              <sc-if value="{{a.ask}}" hint-placeholder-val="{{false}}"><div style="padding: 0 16px 12px"><div class="card" style="padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; border-color: var(--c-f0c4be); background: var(--c-fff8f7)"><span style="font-size: 13px; line-height: 1.6; color: var(--c-7a1d14)">{{a.askText}}</span><div style="display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap"><button class="btn" onClick="{{a.cancelDel}}">取消</button><button class="btn" style="background: var(--danger-bg); border-color: var(--danger-bg); color: #fff" onClick="{{a.doDel}}">删除</button></div></div></div></sc-if>
+            </sc-for>
+          </section>
+        </sc-if>
+        <sc-if value="{{tech.on}}" hint-placeholder-val="{{false}}">
+        <sc-if value="{{fresh.hide}}" hint-placeholder-val="{{true}}">
+        <div class="card" style="padding: 16px 18px; display: flex; flex-direction: column; gap: 10px">
+          <div style="display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap"><span style="font-weight: 600; font-size: 15px; flex: 1">{{svcSum.title}}</span><span class="muted" style="font-size: 12px">模型占用内存约 {{svcSum.mem}}（M1 Max 实测）</span></div>
+          <div style="display: flex; gap: 2px; height: 10px; border-radius: 5px; overflow: hidden; background: var(--c-efeeea)">
+            <sc-for list="{{memBar}}" as="b" hint-placeholder-count="4"><div style="width: {{b.w}}; background: {{b.c}}"></div></sc-for>
+          </div>
+          <div style="display: flex; gap: 16px; flex-wrap: wrap">
+            <sc-for list="{{memBar}}" as="b" hint-placeholder-count="4"><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--c-4a4a50)"><span style="width: 8px; height: 8px; border-radius: 2px; background: {{b.c}}"></span>{{b.label}} · {{b.gb}}</span></sc-for>
+          </div>
+        </div>
+        </sc-if>
+        <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+          <div class="card" style="flex: 999 1 420px; min-width: 0; overflow: hidden">
+            <sc-for list="{{svcGroups}}" as="g" hint-placeholder-count="3">
+              <div style="padding: 10px 16px 6px; font-size: 12px; font-weight: 600; color: var(--c-5f5f66); background: var(--c-fafaf9); border-top: {{g.border}}">{{g.title}}</div>
+              <sc-for list="{{g.items}}" as="v" hint-placeholder-count="3">
+                <button onClick="{{v.pick}}" aria-pressed="{{v.sel}}" style="width: 100%; display: flex; align-items: center; gap: 12px; padding: 12px 16px; border: 0; border-top: 1px solid var(--c-efeeea); border-left: 3px solid {{v.edge}}; background: {{v.bg}}; text-align: left">
+                  <span style="width: 9px; height: 9px; border-radius: 50%; background: {{v.dot}}; flex: none"></span>
+                  <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 600">{{v.name}}</span><span style="font-size: 12px; color: var(--c-5f5f66); font-family: ui-monospace, Menlo, monospace; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{v.model}}</span></span>
+                  <span class="chip" style="font-family: ui-monospace, Menlo, monospace; flex: none">:{{v.port}}</span>
+                  <span style="width: 64px; flex: none; text-align: right; font-size: 12px; font-weight: 600; color: {{v.dot}}">{{v.status}}</span>
+                </button>
+              </sc-for>
+            </sc-for>
+          </div>
+          <aside class="card" aria-label="服务详情" style="flex: 1 1 340px; min-width: 0; padding: 18px; display: flex; flex-direction: column; gap: 14px">
+            <div style="display: flex; align-items: center; gap: 10px">
+              <span style="flex: 1; font-size: 17px; font-weight: 700">{{detail.name}}</span>
+              <span class="chip" style="background: {{detail.chipBg}}; color: {{detail.chipFg}}; font-weight: 600">{{detail.status}}</span>
+            </div>
+            <p class="muted" style="margin: 0">{{detail.role}}</p>
+            <div style="display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 8px 12px; font-size: 13px">
+              <sc-for list="{{detail.fields}}" as="f" hint-placeholder-count="5">
+                <span style="color: var(--c-5f5f66)">{{f.k}}</span><span style="font-family: {{f.font}}; overflow-wrap: anywhere; line-height: 1.45">{{f.v}}</span>
+              </sc-for>
+            </div>
+            <div style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center"><span style="font-size: 12px; color: var(--c-5f5f66); margin-right: 4px">用于</span><sc-for list="{{detail.used}}" as="u" hint-placeholder-count="3"><span class="chip">{{u}}</span></sc-for></div>
+            <sc-if value="{{detail.hasCaps}}" hint-placeholder-val="{{false}}">
+              <div style="display: flex; flex-direction: column; gap: 6px; padding-top: 12px; border-top: 1px solid var(--c-efeeea)"><span style="font-size: 12px; font-weight: 600; color: var(--c-5f5f66)">Host 内置能力（GET /v1/capabilities）</span><div style="display: flex; gap: 6px; flex-wrap: wrap"><sc-for list="{{detail.caps}}" as="c" hint-placeholder-count="4"><span class="chip">{{c}}</span></sc-for></div></div>
+            </sc-if>
+            <sc-if value="{{detail.ttsOff}}" hint-placeholder-val="{{false}}">
+              <div style="padding: 12px 14px; border-radius: 10px; background: var(--c-f4f6fe); font-size: 13px; line-height: 1.55; color: var(--c-24366e)">语音合成是 Labs 实验功能：把“提问”的回答读出来。它要连一台运行 vLLM-Omni 的语音服务器（目前需要 GPU），OpenVoice 不会在这台 Mac 上自动启动它。</div>
+              <div style="display: flex; gap: 8px"><button class="btn pri" onClick="{{tg.tts.flip}}">开启 Labs · 朗读回答</button><button class="btn">如何部署…</button></div>
+            </sc-if>
+            <sc-if value="{{detail.ttsOn}}" hint-placeholder-val="{{false}}">
+              <div style="display: flex; flex-direction: column; gap: 12px; padding-top: 12px; border-top: 1px solid var(--c-efeeea)">
+                <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap"><span style="width: 44px; font-size: 13px; color: var(--c-5f5f66)">声音</span><div class="seg" role="group" aria-label="声音"><sc-for list="{{voices}}" as="s" hint-placeholder-count="3"><button class="{{s.cls}}" onClick="{{s.pick}}">{{s.label}}</button></sc-for></div></div>
+                <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap"><span style="width: 44px; font-size: 13px; color: var(--c-5f5f66)">语言</span><div class="seg" role="group" aria-label="朗读语言"><sc-for list="{{ttsLang}}" as="s" hint-placeholder-count="3"><button class="{{s.cls}}" onClick="{{s.pick}}">{{s.label}}</button></sc-for></div></div>
+                <div style="display: flex; gap: 8px"><label style="flex: 1; display: flex"><span style="position: absolute; left: -9999px">试听文字</span><input class="inp" value="交付改到周五，预算仍然是五十万。" style="width: 100%"></label><button class="btn pri" onClick="{{playTts}}" style="display: inline-flex; align-items: center; gap: 6px"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2l7 4-7 4z" fill="currentColor"></path></svg>{{tts.btn}}</button></div>
+                <sc-if value="{{tts.active}}" hint-placeholder-val="{{false}}">
+                  <div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 6px; border-radius: 3px; background: var(--c-e3e2de); overflow: hidden"><div style="height: 100%; width: {{tts.pct}}; background: var(--c-2f5bea)"></div></div><span class="muted" style="font-size: 12px">{{tts.text}}</span></div>
+                </sc-if>
+                <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+                  <div style="padding: 10px; border-radius: 8px; background: var(--c-f6f6f4); display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 700">283 ms</span><span style="font-size: 11px; color: var(--c-5f5f66)">5 秒内的回答，中位</span></div>
+                  <div style="padding: 10px; border-radius: 8px; background: var(--c-f6f6f4); display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 700">445 ms</span><span style="font-size: 11px; color: var(--c-5f5f66)">p95</span></div>
+                  <div style="padding: 10px; border-radius: 8px; background: var(--c-f6f6f4); display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 700">0.10×</span><span style="font-size: 11px; color: var(--c-5f5f66)">实时率</span></div>
+                </div>
+                <span class="muted" style="font-size: 12px">以上为一张 H100 上的实测。服务器不在这台 Mac 上时，要朗读的文字会发给它。</span>
+              </div>
+            </sc-if>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap; padding-top: 4px"><sc-for list="{{detail.actions}}" as="a" hint-placeholder-count="2"><button class="{{a.cls}}" onClick="{{a.act}}" disabled="{{a.dis}}" style="opacity: {{a.op}}">{{a.label}}</button></sc-for></div>
+            <sc-if value="{{detail.hasHint}}" hint-placeholder-val="{{false}}"><span class="muted" style="font-size: 12px">{{detail.hint}}</span></sc-if>
+          </aside>
+        </div>
+        <section class="card" style="overflow: hidden">
+          <div style="padding: 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap">
+            <div style="flex: 1; display: flex; flex-direction: column; gap: 3px"><span style="font-weight: 600; font-size: 15px">识别速度</span><span class="muted" style="font-size: 12px">不知道选哪个就用“准确”。快速：字出得早一点（约 0.1 秒），中英混说时偶尔不如准确。</span></div>
+            <div class="seg" role="group" aria-label="识别速度"><sc-for list="{{speed}}" as="s" hint-placeholder-count="2"><button class="{{s.cls}}" onClick="{{s.pick}}">{{s.label}}</button></sc-for></div>
+          </div>
+        </section>
+        <section class="card" style="overflow: hidden">
+          <div style="padding: 16px 16px 4px; display: flex; flex-direction: column; gap: 3px"><span style="font-weight: 600; font-size: 15px">每个环节在哪里运行</span><span class="muted" style="font-size: 12px">默认都在本机。改到你自己的服务器或付费云模型时，只有那个环节的输入会离开这台 Mac。</span></div>
+          <sc-for list="{{stages}}" as="s" hint-placeholder-count="4">
+            <div class="row"><span style="flex: 1; font-size: 14px">{{s.name}}</span><span class="chip" style="background: {{s.bg}}; color: {{s.fg}}">{{s.where}}</span><sc-if value="{{s.canEdit}}" hint-placeholder-val="{{true}}"><button class="btn" onClick="{{s.edit}}">更改…</button></sc-if></div>
+            <sc-if value="{{s.editing}}" hint-placeholder-val="{{false}}"><div style="padding: 0 16px 14px; display: flex; flex-direction: column; gap: 10px">
+              <div class="seg" role="group" aria-label="在哪里运行"><sc-for list="{{s.opts}}" as="o" hint-placeholder-count="3"><button class="{{o.cls}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for></div>
+              <sc-if value="{{s.remoteChosen}}" hint-placeholder-val="{{false}}">
+                <div style="display: flex; gap: 8px; flex-wrap: wrap"><input class="inp" aria-label="服务地址" placeholder="服务地址，例如 https://api.example.com/v1" style="flex: 1 1 260px"><input class="inp" aria-label="API key" placeholder="API key（只存在这台 Mac 的钥匙串里）" style="flex: 1 1 220px"></div>
+                <div class="card" style="padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; border-color: var(--c-f0d4ac); background: var(--c-fffaf2)"><span style="font-size: 13px; line-height: 1.6; color: var(--c-8a3f06)">{{s.warn}}</span><div style="display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap"><button class="btn" onClick="{{s.cancel}}">取消</button><button class="btn pri" onClick="{{s.apply}}">{{s.applyLabel}}</button></div></div>
+              </sc-if>
+              <sc-if value="{{s.localChosen}}" hint-placeholder-val="{{false}}"><div style="display: flex; gap: 8px; justify-content: flex-end"><button class="btn" onClick="{{s.cancel}}">取消</button><button class="btn pri" onClick="{{s.apply}}">用本机</button></div></sc-if>
+            </div></sc-if>
+          </sc-for>
+        </section>
+        </sc-if>
+      </sc-if>
+
+      <!-- PRIVACY -->
+      <sc-if value="{{show.privacy}}" hint-placeholder-val="{{false}}">
+        <div style="display: flex; flex-direction: column; gap: 4px"><h1 style="margin: 0; font-size: 26px; font-weight: 700">{{t.privacy}}</h1><p class="muted" style="margin: 0">一页看清：什么留在本机，什么可能离开。</p></div>
+        <section class="card" style="padding: 18px; display: flex; flex-direction: column; gap: 12px">
+          <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap">
+            <span style="font-size: 34px; font-weight: 700; color: var(--c-1f6b3d); line-height: 1">{{priv.receipt.big}}</span>
+            <div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 3px"><span style="font-weight: 600; font-size: 15px">{{priv.receipt.title}}</span><span class="muted" style="font-size: 12px">由 OpenVoice 记下每一次对外连接，只存在本机。</span></div>
+            <button class="btn" onClick="{{priv.receipt.doCopy}}">{{priv.receipt.copy}}</button>
+          </div>
+          <div style="display: flex; flex-direction: column; border-top: 1px solid var(--c-efeeea)">
+            <sc-for list="{{priv.receipt.lines}}" as="l" hint-placeholder-count="3"><div style="display: flex; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--c-f4f3f0); font-size: 13px"><span style="flex: 1; color: var(--c-4a4a50)">{{l.k}}</span><span style="color: {{l.c}}; font-weight: 500">{{l.v}}</span></div></sc-for>
+          </div>
+        </section>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px">
+          <div class="card" style="padding: 16px 18px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 12px; font-weight: 600; color: var(--c-1f6b3d)">始终留在本机</span><span style="font-size: 13px; line-height: 1.6">你的声音 · 词典 · 历史 · 笔记索引 · 选中的文字 · 剪贴板</span></div>
+          <div class="card" style="padding: 16px 18px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 12px; font-weight: 600; color: var(--c-b45309)">只有你打开时才会离开</span><span style="font-size: 13px; line-height: 1.6">{{priv.leaveText}}</span></div>
+        </div>
+        <section class="card" style="overflow: hidden">
+          <sc-for list="{{privacyRows}}" as="r" hint-placeholder-count="3">
+            <div class="row" style="border-top-color: {{r.border}}">
+              <div style="flex: 1; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 14px; font-weight: 500">{{r.name}}</span><span class="muted" style="font-size: 12px">{{r.help}}</span></div>
+              <button class="{{r.tg.cls}}" aria-pressed="{{r.tg.on}}" aria-label="{{r.name}}" onClick="{{r.tg.flip}}"><span></span></button>
+            </div>
+          </sc-for>
+        </section>
+        <sc-if value="{{priv.histAsk}}" hint-placeholder-val="{{false}}"><div class="card" style="padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; border-color: var(--c-f0c4be); background: var(--c-fff8f7)"><span style="font-size: 13px; line-height: 1.6; color: var(--c-7a1d14)">{{hx.askText}}</span><div style="display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap"><button class="btn" onClick="{{hx.keep}}">保留历史</button><button class="btn" style="background: var(--danger-bg); border-color: var(--danger-bg); color: #fff" onClick="{{hx.confirm}}">关闭并删除</button></div></div></sc-if>
+        <div class="card" style="padding: 16px 18px; display: flex; align-items: center; gap: 12px">
+          <div style="flex: 1; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 14px; font-weight: 500">删除所有本地数据</span><span class="muted" style="font-size: 12px">历史、词典、快捷短语、笔记索引和设置。模型文件保留。</span></div>
+          <sc-if value="{{priv.wiped}}" hint-placeholder-val="{{false}}"><span style="font-size: 13px; color: var(--c-1f6b3d)">已删除</span></sc-if>
+          <button class="btn" style="color: var(--c-b42318); border-color: var(--c-f0c4be)" onClick="{{priv.askWipe}}">删除…</button>
+        </div>
+        <sc-if value="{{priv.wipe}}" hint-placeholder-val="{{false}}"><div class="card" style="padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; border-color: var(--c-f0c4be); background: var(--c-fff8f7)"><span style="font-size: 13px; line-height: 1.6; color: var(--c-7a1d14)">{{priv.wipeText}}</span><div style="display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap"><button class="btn" onClick="{{priv.cancelWipe}}">取消</button><button class="btn" style="background: var(--danger-bg); border-color: var(--danger-bg); color: #fff" onClick="{{priv.doWipe}}">全部删除</button></div></div></sc-if>
+      </sc-if>
+
+      <!-- GENERAL -->
+      <sc-if value="{{show.general}}" hint-placeholder-val="{{false}}">
+        <div style="display: flex; flex-direction: column; gap: 4px"><h1 style="margin: 0; font-size: 26px; font-weight: 700">{{t.general}}</h1></div>
+        <section class="card" style="overflow: hidden">
+          <div style="padding: 16px 16px 4px"><span style="font-weight: 600; font-size: 15px">{{t.langCard}}</span></div>
+          <div class="row" style="border-top: 0; flex-wrap: wrap"><div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 3px"><span>{{t.appear}}</span><span class="muted" style="font-size: 12px">{{t.appearHelp}}</span></div><div class="seg" role="group" aria-label="{{t.appear}}"><sc-for list="{{appearSeg}}" as="a" hint-placeholder-count="3"><button class="{{a.cls}}" onClick="{{a.pick}}">{{a.label}}</button></sc-for></div></div>
+          <div class="row" style="flex-direction: column; align-items: stretch; gap: 10px"><div style="display: flex; flex-direction: column; gap: 3px"><span>{{t.uiLang}}</span><span class="muted" style="font-size: 12px">{{t.uiLangHelp}}</span></div>
+            <div role="group" aria-label="{{t.uiLang}}" style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{langBtns}}" as="l" hint-placeholder-count="11"><button class="{{l.cls}}" lang="{{l.code}}" aria-pressed="{{l.on}}" onClick="{{l.pick}}" style="min-height: 30px; padding: 0 12px">{{l.label}}</button></sc-for></div>
+            <sc-if value="{{t.hasProto}}" hint-placeholder-val="{{false}}"><span style="font-size: 12px; color: var(--c-b45309)">{{t.proto}}</span></sc-if></div>
+          <div class="row" style="flex-wrap: wrap"><div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 3px"><span>{{t.spoken}}</span><span class="muted" style="font-size: 12px">{{t.spokenHelp}}</span></div><div class="seg" role="group" aria-label="{{t.spoken}}"><sc-for list="{{spokenSeg}}" as="a" hint-placeholder-count="4"><button class="{{a.cls}}" onClick="{{a.pick}}">{{a.label}}</button></sc-for></div></div>
+          <div class="row" style="flex-wrap: wrap"><div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 3px"><span>{{t.target}}</span><span class="muted" style="font-size: 12px">{{t.targetHelp}}</span></div><span style="font-weight: 600">{{tgtName}}</span><button class="btn" onClick="{{goModes}}">{{t.change}}</button></div>
+        </section>
+        <section class="card" style="overflow: hidden">
+          
+          <div class="row"><div style="flex: 1; display: flex; flex-direction: column; gap: 3px"><span>停顿多久算说完一句</span><span class="muted" style="font-size: 12px">说话慢、爱想一想再说，就选“长”。</span></div><div class="seg" role="group" aria-label="停顿长度"><sc-for list="{{pause}}" as="s" hint-placeholder-count="3"><button class="{{s.cls}}" onClick="{{s.pick}}">{{s.label}}</button></sc-for></div></div>
+          <div class="row"><span style="flex: 1">登录时打开 OpenVoice</span><button class="{{tg.login.cls}}" aria-pressed="{{tg.login.on}}" aria-label="登录时打开" onClick="{{tg.login.flip}}"><span></span></button></div>
+        </section>
+        <section class="card" style="overflow: hidden">
+          <div style="padding: 16px 16px 4px"><span style="font-weight: 600; font-size: 15px">权限</span></div>
+          <sc-for list="{{perms}}" as="p" hint-placeholder-count="3">
+            <div class="row"><span style="width: 8px; height: 8px; border-radius: 50%; background: {{p.dot}}"></span><span style="flex: 1">{{p.name}} <span class="muted" style="font-size: 12px">· {{p.why}}</span></span><span style="font-size: 12px; color: {{p.labelColor}}; font-weight: 600; max-width: 220px; text-align: right">{{p.label}}</span></div>
+          </sc-for>
+          <div class="row"><button class="btn">重新走一遍设置</button></div>
+        </section>
+        <section class="card" style="overflow: hidden">
+          <div class="row" style="border-top: 0; flex-wrap: wrap"><div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 3px"><span>{{upd.title}}</span><span class="muted" style="font-size: 12px">{{upd.sub}}</span></div><sc-if value="{{upd.hasBtn}}" hint-placeholder-val="{{false}}"><button class="btn pri" onClick="{{upd.act}}">{{upd.btn}}</button></sc-if><sc-if value="{{upd.busy}}" hint-placeholder-val="{{false}}"><span style="font-size: 12px; color: var(--accent-text)">{{upd.busyText}}</span></sc-if><sc-if value="{{upd.idle}}" hint-placeholder-val="{{false}}"><button class="btn" onClick="{{upd.check}}">检查更新</button></sc-if></div>
+        </section>
+        <section class="card" style="overflow: hidden">
+          <div class="row" style="border-top: 0"><span style="width: 8px; height: 8px; border-radius: 50%; background: var(--c-1f8a4c)"></span><span style="flex: 1">本地服务运行中 <span class="muted" style="font-size: 12px">· 127.0.0.1:8765</span></span><button class="btn" onClick="{{gen.copyReport}}">{{gen.report}}</button><button class="btn">重新启动</button></div>
+          <div class="row"><div style="flex: 1; display: flex; flex-direction: column; gap: 3px"><span>Labs · 朗读回答 <span class="chip" style="margin-left: 4px">实验</span></span><span class="muted" style="font-size: 12px">{{labs.sub}}</span></div><sc-if value="{{labs.hasStatus}}" hint-placeholder-val="{{false}}"><span style="font-size: 12px; color: {{labs.statusColor}}; white-space: nowrap">{{labs.status}}</span></sc-if><button class="{{tg.tts.cls}}" aria-pressed="{{tg.tts.on}}" aria-label="朗读回答" onClick="{{tg.tts.flip}}"><span></span></button></div>
+          <sc-if value="{{labs.setup}}" hint-placeholder-val="{{false}}"><div style="padding: 0 16px 14px; display: flex; flex-direction: column; gap: 10px">
+            <div style="padding: 12px 14px; border-radius: 10px; background: var(--c-f4f6fe); font-size: 13px; line-height: 1.6; color: var(--c-24366e)">朗读要另一台带 NVIDIA 显卡的电脑运行语音服务，这台 Mac 跑不了。没有这样的电脑，就先关掉，什么都不会坏。有的话，填它的地址试一下。</div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap"><input class="inp" aria-label="语音服务地址" placeholder="例如 http://192.168.1.20:8091" style="flex: 1 1 240px" value="{{labs.addr}}" onInput="{{labs.onAddr}}"><button class="btn pri" onClick="{{labs.test}}">测试连接</button><button class="btn" onClick="{{labs.cancel}}">先不用了</button></div>
+            <sc-if value="{{labs.hasMsg}}" hint-placeholder-val="{{false}}"><span style="font-size: 12px; color: {{labs.msgColor}}">{{labs.msg}}</span></sc-if>
+          </div></sc-if>
+        </section>
+        <section class="card" style="overflow: hidden">
+          <div class="row" style="border-top: 0"><div style="flex: 1; display: flex; flex-direction: column; gap: 3px"><span>卸载 OpenVoice</span><span class="muted" style="font-size: 12px">{{gen.uninstallSub}}</span></div><sc-if value="{{gen.uninstalled}}" hint-placeholder-val="{{false}}"><span style="font-size: 13px; color: var(--c-1f6b3d)">已卸载（原型到此为止）</span></sc-if><button class="btn" style="color: var(--c-b42318); border-color: var(--c-f0c4be)" onClick="{{gen.askUninstall}}">卸载…</button></div>
+          <sc-if value="{{gen.uninstall}}" hint-placeholder-val="{{false}}"><div style="padding: 0 16px 14px"><div class="card" style="padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; border-color: var(--c-f0c4be); background: var(--c-fff8f7)"><span style="font-size: 13px; line-height: 1.6; color: var(--c-7a1d14)">{{gen.uninstallText}}</span><div style="display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap"><button class="btn" onClick="{{gen.cancelUninstall}}">取消</button><button class="btn" style="background: var(--danger-bg); border-color: var(--danger-bg); color: #fff" onClick="{{gen.doUninstall}}">卸载并退出</button></div></div></div></sc-if>
+        </section>
+      </sc-if>
+
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"scenario":{"editor":"enum","options":["首次使用","就绪","有问题"],"default":"首次使用"},"systemAppearance":{"editor":"enum","options":["浅色","深色"],"default":"浅色"},"systemLanguage":{"editor":"enum","options":["简体中文","English","日本語","Deutsch"],"default":"简体中文"},"mac":{"editor":"enum","options":["M1 · 8 GB 内存 · 剩余 3 GB","M2 Pro · 16 GB 内存 · 剩余 240 GB","M3 Max · 36 GB 内存 · 剩余 600 GB"],"default":"M2 Pro · 16 GB 内存 · 剩余 240 GB"},"$preview":{"width":1280,"height":860}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { section: 'home', pm: { mic: 'no', im: 'no', ax: 'no' }, relaunching: false, llmAdded: 0, retried: false, restarting: false, reported: false, tryN: 0, tick: 0, handsFree: false, dl: 0, tried: false, listening: false, done: false, fixed: false,
+      toggles: {}, trig: { dictate: '两种都行', translate: '两种都行', ask: '两种都行', summary: '点一下开关' }, tech: false,
+      recording: null, svc: 'asr', fast: 0, rechecked: false, voice: 'vivian', ttsLang: '自动', ttsPlay: 0, hist: '全部', speed: '准确', lang: 'sys', appear: '跟随系统', spoken: 'auto', pause: '正常',
+      words: null, dictIn: '', dictToast: '', sugg: 'show', whyLearn: false, phrases: null, phSay: '', phWrite: '', q: '', histGone: [], histToast: null, copied: '', confirmHist: false, histCleared: false, wipeAsk: false, wiped: false, removed: {}, delAsk: '', uninstallAsk: false, uninstalled: false, receiptCopied: false,
+      upd: 'avail', updPct: 0, tgtLang: 'English', langOpen: false, sumForm: '要点列表', ttsAddr: '', ttsConn: '', remote: {}, stageEdit: '', stagePick: '' };
+  }
+  startDl() { if (this.timer || this.blocked) return; this.setState({ dl: 3 }); this.timer = setInterval(() => { const n = Math.min(100, this.state.dl + 6); this.setState({ dl: n }); if (n >= 100) { clearInterval(this.timer); this.timer = null; } }, 140); }
+  startFast() { if (this.fastTimer) return; this.setState({ fast: 5 }); this.fastTimer = setInterval(() => { const n = Math.min(100, this.state.fast + 10); this.setState({ fast: n }); if (n >= 100) { clearInterval(this.fastTimer); this.fastTimer = null; } }, 150); }
+  componentDidMount() {
+    this.onKey = (e) => {
+      if (e.key !== 'Alt' || e.location !== 1 || e.repeat) return;
+      e.preventDefault();
+      if (e.type === 'keydown') this.tryDown(); else this.tryUp();
+    };
+    window.addEventListener('keydown', this.onKey); window.addEventListener('keyup', this.onKey);
+  }
+  tryDown() {
+    if (!this.canTry) return;
+    if (this.state.listening && this.state.handsFree) { this.stopTry(); return; }
+    if (this.state.listening) return;
+    this.downAt = Date.now();
+    this.setState({ listening: true, handsFree: false, tryN: 0, tick: 0 });
+    if (this.tryTimer) clearInterval(this.tryTimer);
+    this.tryTimer = setInterval(() => this.setState({ tryN: Math.min(6, this.state.tryN + 1), tick: this.state.tick + 1 }), 260);
+  }
+  tryUp() {
+    if (!this.state.listening || this.state.handsFree) return;
+    if (Date.now() - (this.downAt || 0) < 350) { this.setState({ handsFree: true }); return; }
+    this.stopTry();
+  }
+  stopTry() { if (this.tryTimer) { clearInterval(this.tryTimer); this.tryTimer = null; } this.setState({ listening: false, handsFree: false, tried: true }); }
+  componentWillUnmount() { if (this.onKey) { window.removeEventListener('keydown', this.onKey); window.removeEventListener('keyup', this.onKey); } if (this.tryTimer) clearInterval(this.tryTimer); if (this.timer) clearInterval(this.timer); if (this.fastTimer) clearInterval(this.fastTimer); if (this.ttsTimer) clearInterval(this.ttsTimer); }
+  componentDidUpdate(prev) { if (prev.scenario !== this.props.scenario) this.setState({ done: false, fixed: false, section: 'home' }); }
+  renderVals() {
+    const s = this.state;
+    const scen = this.props.scenario ?? '首次使用';
+    const setupMode = scen === '首次使用' && !s.done;
+    const day1 = scen === '首次使用';
+    const problem = scen === '有问题' && !s.fixed;
+    const modelsDone = s.dl >= 100;
+    const permsAll = s.pm.mic === 'ok' && s.pm.im === 'ok' && s.pm.ax === 'ok';
+    const doneCount = (permsAll ? 1 : 0) + (modelsDone ? 1 : 0) + (s.tried ? 1 : 0);
+    const macKey = String(this.props.mac ?? 'M2 Pro').slice(0, 2);
+    const MAC = { M1: { chip: 'Apple M1', os: 'macOS 15.3', ram: 8, free: 3 }, M2: { chip: 'Apple M2 Pro', os: 'macOS 15.3', ram: 16, free: 240 }, M3: { chip: 'Apple M3 Max', os: 'macOS 26.2', ram: 36, free: 600 } }[macKey] || { chip: 'Apple M2 Pro', os: 'macOS 15.3', ram: 16, free: 240 };
+    const lean = MAC.ram < 16;
+    const dlGB = lean ? 4.7 : 7.0;
+    const needGB = +(dlGB + 1).toFixed(1);   // download + 1 GB headroom; the optional fast model checks space when it is made
+    const freeGB = s.rechecked ? Math.max(MAC.free, 12) : MAC.free;
+    const blocked = freeGB < needGB && !s.dl;
+    const GOOD = ['var(--c-1f8a4c)', 'var(--c-eef7f1)', 'var(--c-1f6b3d)'], WARN = ['var(--c-b45309)', 'var(--c-fdf3e7)', 'var(--c-8a3f06)'], BAD = ['var(--c-c0392b)', 'var(--c-fdecea)', 'var(--c-9b1c1c)'];
+    const chk = (label, val, tone, note) => ({ label, val, note, dot: tone[0], bg: tone[1], fg: tone[2], noteColor: tone === GOOD ? 'var(--c-5f5f66)' : tone[2] });
+    const macChecks = [
+      chk('芯片', MAC.chip, GOOD, '安装包能打开就满足'),
+      chk('系统', MAC.os, GOOD, '需要 macOS 15 或更新，已满足'),
+      chk('内存', MAC.ram + ' GB', lean ? WARN : GOOD, lean ? '语音 + 文本模型峰值约 11 GB，会变慢' : (MAC.ram >= 32 ? '充裕，还能加装专用翻译模型' : '够用：峰值约 11 GB')),
+      chk('可用空间', freeGB + ' GB', blocked ? BAD : GOOD, blocked ? '还差 ' + (needGB - freeGB).toFixed(1) + ' GB' : '下载 ' + dlGB + ' GB，另留 1 GB 临时空间') ];
+    const plan = lean
+      ? { title: '推荐：精简方案 · 先只装语音模型', sub: '8 GB 内存同时跑语音和文本模型会频繁换页。先装语音模型（4.7 GB）把听写用起来；清理、翻译、提问以后再装文本模型，或在“每个环节在哪里运行”里改用你自己的服务器。', btn: '下载语音模型（4.7 GB）', stepTitle: '下载语音模型 · 4.7 GB，只需一次', stepSub: '这台 Mac 内存 8 GB，先只装听写必需的语音模型。文本模型（清理、翻译、回答）可以以后再装。' }
+      : { title: '推荐：标准方案 · 全部在本机', sub: '语音模型 4.7 GB + 文本模型 2.3 GB，共下载 7.0 GB；之后可在本机生成快速语音模型（约 1 分钟）。' + (MAC.ram >= 32 ? '内存充裕，以后还可以加装专用翻译模型（5.4 GB）。' : ''), btn: '全部下载（7.0 GB）', stepTitle: '下载本地模型 · 共 7.0 GB，只需一次', stepSub: '语音模型 4.7 GB（听写必需）+ 文本模型 2.3 GB（清理、翻译、回答）。' };
+    plan.eta = '家里 Wi-Fi（100 Mbps）大约 ' + Math.round(dlGB * 8 * 1000 / 100 / 60) + ' 分钟。下载时可以关掉窗口。文件放在这台 Mac 上，以后可在“模型与服务”里删除。';
+    plan.stepSub = '让这台 Mac 自己听懂你、整理文字，说的话不用发到网上。';
+    const dlItems = [
+      { name: '语音模型', what: '把你说的话变成文字', size: '4.7 GB', tag: '必需', tagBg: 'var(--c-e8edfd)', tagFg: 'var(--c-24366e)' },
+      { name: '文本模型', what: '去掉“嗯”“那个”、翻译成英文、回答问题', size: '2.3 GB', tag: lean ? '以后再装' : '推荐', tagBg: lean ? 'var(--c-efeeea)' : 'var(--c-d9efe1)', tagFg: lean ? 'var(--c-4a4a50)' : 'var(--c-1f6b3d)' } ];
+    plan.blocked = blocked; plan.btnOpacity = blocked ? '0.45' : '1';
+    plan.warn = blocked ? '空间不够：下载 ' + dlGB + ' GB，还要留 1 GB 临时空间，共需 ' + needGB + ' GB；这台 Mac 只剩 ' + freeGB + ' GB。清理出 ' + (needGB - freeGB).toFixed(1) + ' GB 后点“重新检查”。' : (lean ? '内存 8 GB：先只装语音模型，听写最流畅。文本模型需要时再装。' : '');
+    plan.hasWarn = plan.warn !== '';
+    const defaults = { hotkeys: true, history: true, notes: !day1, web: false, mac: false, cleanup: true, editSel: true, restoreClip: true, selLocal: true, counters: true, login: true, tts: false, learn: true };
+    const tgl = (id) => { const on = s.toggles[id] ?? defaults[id]; return { on, cls: on ? 'sw on' : 'sw', flip: () => this.setState({ toggles: { ...s.toggles, [id]: !on } }) }; };
+    const seg = (key, opts) => opts.map((label) => ({ label, cls: s[key] === label ? 'on' : '', pick: () => this.setState({ [key]: label }) }));
+    const go = (id) => (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ section: id }); };
+    const P = { home: 'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z', modes: 'M4 7h16v10H4zM7 10h.01M10 10h.01M13 10h.01M16 10h.01M8 14h8', history: 'M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2', dict: 'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11', knowledge: 'M4 5h5v14H4zM10 5h5v14h-5zM16 6l4 1-3 13-4-1', models: 'M7 7h10v10H7zM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4', privacy: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z', general: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 12l2-1-1-3-2 .2-1.5-1.5L17 4l-3-1-1 2h-2L10 3 7 4l.5 2.7L6 8.2 4 8l-1 3 2 1v0l-2 1 1 3 2-.2 1.5 1.5L7 20l3 1 1-2h2l1 2 3-1-.5-2.7 1.5-1.5 2 .2 1-3z' };
+    const I18N = {"home": {"zh-Hans": "首页", "zh-Hant": "首頁", "en": "Home", "ja": "ホーム", "ko": "홈", "es": "Inicio", "fr": "Accueil", "de": "Start", "pt": "Início", "ru": "Главная"}, "history": {"zh-Hans": "历史", "zh-Hant": "歷史", "en": "History", "ja": "履歴", "ko": "기록", "es": "Historial", "fr": "Historique", "de": "Verlauf", "pt": "Histórico", "ru": "История"}, "modes": {"zh-Hans": "模式与按键", "zh-Hant": "模式與按鍵", "en": "Modes & keys", "ja": "モードとキー", "ko": "모드와 키", "es": "Modos y teclas", "fr": "Modes et touches", "de": "Modi & Tasten", "pt": "Modos e teclas", "ru": "Режимы и клавиши"}, "dict": {"zh-Hans": "词典", "zh-Hant": "詞典", "en": "Dictionary", "ja": "辞書", "ko": "사전", "es": "Diccionario", "fr": "Dictionnaire", "de": "Wörterbuch", "pt": "Dicionário", "ru": "Словарь"}, "knowledge": {"zh-Hans": "知识与工具", "zh-Hant": "知識與工具", "en": "Knowledge & tools", "ja": "ナレッジとツール", "ko": "지식과 도구", "es": "Conocimiento y herramientas", "fr": "Connaissances et outils", "de": "Wissen & Tools", "pt": "Conhecimento e ferramentas", "ru": "Знания и инструменты"}, "models": {"zh-Hans": "模型与服务", "zh-Hant": "模型與服務", "en": "Models & services", "ja": "モデルとサービス", "ko": "모델과 서비스", "es": "Modelos y servicios", "fr": "Modèles et services", "de": "Modelle & Dienste", "pt": "Modelos e serviços", "ru": "Модели и сервисы"}, "privacy": {"zh-Hans": "隐私", "zh-Hant": "隱私", "en": "Privacy", "ja": "プライバシー", "ko": "개인정보", "es": "Privacidad", "fr": "Confidentialité", "de": "Datenschutz", "pt": "Privacidade", "ru": "Конфиденциальность"}, "general": {"zh-Hans": "通用", "zh-Hant": "一般", "en": "General", "ja": "一般", "ko": "일반", "es": "General", "fr": "Général", "de": "Allgemein", "pt": "Geral", "ru": "Общие"}, "gEveryday": {"zh-Hans": "日常", "zh-Hant": "日常", "en": "Everyday", "ja": "毎日", "ko": "일상", "es": "Diario", "fr": "Au quotidien", "de": "Alltag", "pt": "Dia a dia", "ru": "Каждый день"}, "gMine": {"zh-Hans": "按我的习惯", "zh-Hant": "按我的習慣", "en": "Make it mine", "ja": "自分好みに", "ko": "내 방식대로", "es": "A mi manera", "fr": "À ma façon", "de": "Persönlich", "pt": "Do meu jeito", "ru": "Под себя"}, "gSystem": {"zh-Hans": "系统", "zh-Hant": "系統", "en": "System", "ja": "システム", "ko": "시스템", "es": "Sistema", "fr": "Système", "de": "System", "pt": "Sistema", "ru": "Система"}, "welcome": {"zh-Hans": "欢迎使用 OpenVoice", "zh-Hant": "歡迎使用 OpenVoice", "en": "Welcome to OpenVoice", "ja": "OpenVoice へようこそ", "ko": "OpenVoice에 오신 것을 환영합니다", "es": "Te damos la bienvenida a OpenVoice", "fr": "Bienvenue dans OpenVoice", "de": "Willkommen bei OpenVoice", "pt": "Boas-vindas ao OpenVoice", "ru": "Добро пожаловать в OpenVoice"}, "cheat": {"zh-Hans": "按键速查", "zh-Hant": "按鍵速查", "en": "Keys", "ja": "キー早見表", "ko": "키 요약", "es": "Teclas", "fr": "Raccourcis", "de": "Tasten", "pt": "Teclas", "ru": "Клавиши"}, "anywhere": {"zh-Hans": "随时随地", "zh-Hant": "隨時隨地", "en": "Anywhere", "ja": "どこでも", "ko": "어디서나", "es": "En cualquier app", "fr": "Partout", "de": "Überall", "pt": "Em qualquer app", "ru": "Везде"}, "langCard": {"zh-Hans": "外观与语言", "zh-Hant": "外觀與語言", "en": "Appearance & language", "ja": "外観と言語", "ko": "모양과 언어", "es": "Apariencia e idioma", "fr": "Apparence et langue", "de": "Aussehen & Sprache", "pt": "Aparência e idioma", "ru": "Оформление и язык"}, "appear": {"zh-Hans": "外观", "zh-Hant": "外觀", "en": "Appearance", "ja": "外観", "ko": "모양", "es": "Apariencia", "fr": "Apparence", "de": "Erscheinungsbild", "pt": "Aparência", "ru": "Оформление"}, "appearHelp": {"zh-Hans": "跟随系统时，Mac 切到深色，这里也跟着变。", "zh-Hant": "跟隨系統時，Mac 切到深色，這裡也跟著變。", "en": "With System, it turns dark when your Mac does.", "ja": "「システム」なら、Mac がダークになるとこちらも変わります。", "ko": "시스템을 따르면 Mac이 다크로 바뀔 때 함께 바뀝니다.", "es": "Con «Sistema», cambia cuando tu Mac pasa a oscuro.", "fr": "Avec « Système », suit le mode sombre du Mac.", "de": "Mit „System“ wird es dunkel, wenn dein Mac dunkel wird.", "pt": "Com «Sistema», muda quando o Mac fica escuro.", "ru": "«Как в системе»: темнеет вместе с Mac."}, "aSys": {"zh-Hans": "跟随系统", "zh-Hant": "跟隨系統", "en": "System", "ja": "システム", "ko": "시스템", "es": "Sistema", "fr": "Système", "de": "System", "pt": "Sistema", "ru": "Как в системе"}, "aLight": {"zh-Hans": "浅色", "zh-Hant": "淺色", "en": "Light", "ja": "ライト", "ko": "라이트", "es": "Claro", "fr": "Clair", "de": "Hell", "pt": "Claro", "ru": "Светлое"}, "aDark": {"zh-Hans": "深色", "zh-Hant": "深色", "en": "Dark", "ja": "ダーク", "ko": "다크", "es": "Oscuro", "fr": "Sombre", "de": "Dunkel", "pt": "Escuro", "ru": "Тёмное"}, "uiLang": {"zh-Hans": "界面语言", "zh-Hant": "介面語言", "en": "Interface language", "ja": "表示言語", "ko": "표시 언어", "es": "Idioma de la interfaz", "fr": "Langue de l’interface", "de": "Sprache der Oberfläche", "pt": "Idioma da interface", "ru": "Язык интерфейса"}, "uiLangHelp": {"zh-Hans": "菜单、按钮和提示用的语言。立即生效，菜单栏和浮动条一起换。", "zh-Hant": "選單、按鈕和提示用的語言。立即生效，選單列和浮動條一起換。", "en": "Menus, buttons and messages. Changes now, menu bar and floating bar included.", "ja": "メニュー、ボタン、メッセージの言語。すぐに反映され、メニューバーとフローティングバーも変わります。", "ko": "메뉴, 버튼, 안내 문구의 언어. 바로 적용되며 메뉴 막대와 플로팅 바도 바뀝니다.", "es": "Menús, botones y mensajes. Cambia al momento, también la barra de menús y la barra flotante.", "fr": "Menus, boutons et messages. S’applique tout de suite, barre des menus et barre flottante comprises.", "de": "Menüs, Tasten und Hinweise. Gilt sofort, auch für Menüleiste und schwebende Leiste.", "pt": "Menus, botões e mensagens. Muda na hora, inclusive a barra de menus e a barra flutuante.", "ru": "Меню, кнопки и сообщения. Меняется сразу, вместе со строкой меню и плавающей панелью."}, "spoken": {"zh-Hans": "你说的语言", "zh-Hant": "你說的語言", "en": "Language you speak", "ja": "話す言語", "ko": "말하는 언어", "es": "Idioma en que hablas", "fr": "Langue parlée", "de": "Gesprochene Sprache", "pt": "Idioma falado", "ru": "Язык речи"}, "spokenHelp": {"zh-Hans": "默认自动听出来。总说同一种时固定下来，会更准一点。", "zh-Hant": "預設自動聽出來。總說同一種時固定下來，會更準一點。", "en": "Detected automatically. If you always speak one language, pick it for a little more accuracy.", "ja": "自動で聞き分けます。いつも同じ言語なら固定すると少し正確になります。", "ko": "자동으로 알아듣습니다. 늘 한 언어만 쓰면 고정하면 조금 더 정확합니다.", "es": "Se detecta solo. Si siempre hablas uno, fíjalo para más precisión.", "fr": "Détectée automatiquement. Si vous parlez toujours la même, fixez-la pour plus de précision.", "de": "Wird automatisch erkannt. Sprichst du immer eine Sprache, leg sie fest – das ist etwas genauer.", "pt": "Detectado sozinho. Se você fala sempre um, fixe-o para mais precisão.", "ru": "Определяется автоматически. Если вы всегда говорите на одном языке, выберите его – будет точнее."}, "sAuto": {"zh-Hans": "自动", "zh-Hant": "自動", "en": "Auto", "ja": "自動", "ko": "자동", "es": "Automático", "fr": "Auto", "de": "Automatisch", "pt": "Automático", "ru": "Авто"}, "target": {"zh-Hans": "翻译成", "zh-Hant": "翻譯成", "en": "Translate to", "ja": "翻訳先", "ko": "번역 대상", "es": "Traducir a", "fr": "Traduire en", "de": "Übersetzen in", "pt": "Traduzir para", "ru": "Переводить на"}, "targetHelp": {"zh-Hans": "翻译键（⌘）粘贴出来的语言。", "zh-Hant": "翻譯鍵（⌘）貼上的語言。", "en": "What the Translate key (⌘) pastes.", "ja": "翻訳キー（⌘）で貼り付ける言語。", "ko": "번역 키(⌘)로 붙여 넣는 언어.", "es": "Lo que pega la tecla Traducir (⌘).", "fr": "Ce que colle la touche Traduire (⌘).", "de": "Was die Übersetzen-Taste (⌘) einfügt.", "pt": "O que a tecla Traduzir (⌘) cola.", "ru": "Что вставляет клавиша перевода (⌘)."}, "change": {"zh-Hans": "更改", "zh-Hant": "更改", "en": "Change", "ja": "変更", "ko": "변경", "es": "Cambiar", "fr": "Modifier", "de": "Ändern", "pt": "Alterar", "ru": "Изменить"}, "proto": {"zh-Hans": "", "zh-Hant": "原型：只翻譯了導覽、頁面標題和這張卡片。", "en": "Prototype: only navigation, page titles and this card are translated.", "ja": "プロトタイプ：ナビゲーション、ページ見出し、このカードのみ翻訳済み。", "ko": "프로토타입: 탐색, 페이지 제목, 이 카드만 번역되었습니다.", "es": "Prototipo: solo están traducidos la navegación, los títulos y esta tarjeta.", "fr": "Prototype : seuls la navigation, les titres et cette carte sont traduits.", "de": "Prototyp: Nur Navigation, Seitentitel und diese Karte sind übersetzt.", "pt": "Protótipo: só a navegação, os títulos e este cartão estão traduzidos.", "ru": "Прототип: переведены только навигация, заголовки и эта карточка."}};
+    const NAMES = ["简体中文", "繁體中文", "English", "日本語", "한국어", "Español", "Français", "Deutsch", "Português", "Русский"], CODES = ["zh-Hans", "zh-Hant", "en", "ja", "ko", "es", "fr", "de", "pt", "ru"];
+    const sysCode = CODES[NAMES.indexOf(this.props.systemLanguage ?? '简体中文')] || 'zh-Hans';
+    const code = s.lang === 'sys' ? sysCode : s.lang;
+    const t = { code }; Object.keys(I18N).forEach((k) => { t[k] = I18N[k][code] || I18N[k]['zh-Hans']; });
+    const navDefs = [['home', t.home], ['modes', t.modes], ['history', t.history], ['dict', t.dict], ['knowledge', t.knowledge], ['models', t.models], ['privacy', t.privacy], ['general', t.general]];
+    const nav = navDefs.map(([id, label]) => {
+      const badge = id === 'home' && setupMode ? String(3 - doneCount) : (id === 'models' && problem ? '1' : '');
+      return { id, label, d: P[id], cls: s.section === id ? 'nav on' : 'nav', pick: go(id), hasBadge: badge !== '' && badge !== '0', badge, badgeBg: id === 'home' ? 'var(--c-2f5bea)' : 'var(--warn-bg)' };
+    });
+    const pill = setupMode ? (doneCount === 3 ? { text: '都好了 · 进入首页', color: 'var(--c-1f8a4c)' } : { text: '设置中 · ' + doneCount + '/3', color: 'var(--c-2f5bea)' }) : problem ? { text: '1 个问题', color: 'var(--c-b45309)' } : { text: Object.keys(s.remote).length ? '就绪 · ' + Object.keys(s.remote).length + ' 项不在本机' : '就绪 · 全部在本机', color: 'var(--c-1f8a4c)' };
+    const step = (ok, n) => ({ bg: ok ? 'var(--ok-bg)' : 'var(--c-e8edfd)', fg: ok ? '#FFF' : 'var(--accent-text)', mark: ok ? '✓' : n });
+    const s1 = step(permsAll, '1'), s2 = step(modelsDone, '2'), s3 = step(s.tried, '3');
+    const setup = { pct: Math.round(doneCount / 3 * 100) + '%', done: doneCount, dlIdle: s.dl === 0, dlActive: s.dl > 0,
+      dlPct: s.dl + '%', dlText: modelsDone ? '已下载，模型已加载' : '正在下载 ' + (s.dl * dlGB / 100).toFixed(1) + ' / ' + dlGB.toFixed(1) + ' GB',
+      s1bg: s1.bg, s1fg: s1.fg, s1mark: s1.mark, s2bg: s2.bg, s2fg: s2.fg, s2mark: s2.mark, s3bg: s3.bg, s3fg: s3.fg, s3mark: s3.mark, allDone: doneCount === 3 };
+    const canTry = permsAll && modelsDone;
+    this.canTry = canTry;
+    const trySentence = '明天上午十点和设计团队过一下新版控制面板。';
+    const tryWords = ['明天上午十点', '和设计团队', '过一下', '新版', '控制面板', '。'];
+    const tryit = { needModels: !canTry && s.dl > 0 && !modelsDone, disabled: !canTry,
+      opacity: canTry ? '1' : '0.5', btnBg: s.listening ? 'var(--c-2f5bea)' : 'var(--c-ffffff)', btnFg: s.listening ? '#FFF' : 'var(--c-1c1c1e)',
+      btnLabel: s.listening ? (s.handsFree ? '再点一下停止' : '松开就粘贴') : '或者用鼠标按住这里', btnSub: s.listening ? '' : '键盘没反应时用',
+      keyBg: s.listening ? 'var(--c-2f5bea)' : 'var(--c-e8edfd)', keyFg: s.listening ? '#FFF' : 'var(--accent-text)',
+      showLevel: s.listening, levels: [0, 1, 2, 3, 4, 5, 6, 7].map((i) => (4 + Math.abs(Math.sin((s.tick + i * 1.3) * 1.1)) * 12).toFixed(0) + 'px'),
+      hint: s.handsFree ? '这是“轻点”：免手持，说完再按一下 ⌥ 停止' : '听得到你 · 松开 ⌥ 结束',
+      border: s.listening ? 'var(--c-2f5bea)' : 'var(--c-d6d5d0)', color: s.tried || s.listening ? 'var(--c-1c1c1e)' : 'var(--c-6b6b72)',
+      text: s.listening ? (s.tryN ? tryWords.slice(0, s.tryN).join('') : '在听…说点什么') : (s.tried ? trySentence + '  ✓ 就是这样' : (canTry ? '光标已经在这里了，按住左下角的 ⌥ 说一句话' : '完成前两步后就能在这里试')) };
+    const permDefs = [
+      { id: 'mic', name: '麦克风', why: '听见你说的话。', deny: '不允许的话：什么都听不到。' },
+      { id: 'ax', name: '辅助功能', why: '把文字放到光标所在的位置。', deny: '不允许的话：文字只放进剪贴板，要你自己按 ⌘V。' },
+      { id: 'im', name: '输入监控', why: '在任何 App 里知道你按住了 ⌥。只看这几个键，不记录你打的字。', deny: '这一项打开后要重新打开 OpenVoice 一次：下载不会中断，回来还停在这一步。' } ];
+    const firstTodo = permDefs.find((p) => s.pm[p.id] !== 'ok');
+    const setPm = (id, v) => this.setState({ pm: { ...this.state.pm, [id]: v } });
+    const perms = permDefs.map((p) => {
+      const st = s.pm[p.id]; const ok = st === 'ok' || !setupMode; const cur = setupMode && !!firstTodo && firstTodo.id === p.id;
+      const label = ok ? '已允许' : st === 'denied' ? '你点了“不允许”。没关系，在系统设置里打开就行' : st === 'relaunch' ? (s.relaunching ? '正在重新打开…' : '已允许，重新打开 OpenVoice 后生效') : cur ? '' : '等一下，先完成上面那项';
+      let btn = '', act = null;
+      if (!ok && cur) {
+        if (st === 'denied') { btn = '打开系统设置'; act = () => setPm(p.id, 'settings'); }
+        else if (st === 'relaunch') { btn = s.relaunching ? '' : '重新打开 OpenVoice'; act = () => { this.setState({ relaunching: true }); setTimeout(() => this.setState({ relaunching: false, pm: { ...this.state.pm, im: 'ok' } }), 1200); }; }
+        else if (p.id === 'mic' && st !== 'settings') { btn = st === 'ask' ? '' : '允许麦克风'; act = () => setPm('mic', 'ask'); }
+        else if (st !== 'settings') { btn = '打开系统设置'; act = () => setPm(p.id, 'settings'); }
+      }
+      return { ...p, label, labelColor: ok ? 'var(--c-1f6b3d)' : st === 'denied' ? 'var(--c-9b1c1c)' : 'var(--c-6b6b72)', dot: ok ? 'var(--c-1f8a4c)' : cur ? 'var(--c-2f5bea)' : 'var(--c-c9c8c3)',
+        bg: cur && !ok ? 'var(--c-f4f6fe)' : 'var(--c-f6f6f4)', edge: cur && !ok ? 'var(--c-d9e0fb)' : 'transparent', showDeny: !ok && cur, canAct: !!btn, btn, act, btnCls: 'btn pri',
+        sysAsk: cur && st === 'ask', sysSettings: cur && st === 'settings',
+        allow1: () => setPm(p.id, p.id === 'im' ? 'relaunch' : 'ok'), deny1: () => setPm(p.id, 'denied') };
+    });
+    const MD = { dictate: 'M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3', translate: 'M4 5h8M8 3v2M6 5c0 4 3 7 6 8M10 5c0 3-3 7-6 8M13 21l4-10 4 10M14.5 17h5', ask: 'M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4zM18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9z', summary: 'M4 6h16M4 10h16M4 14h10M4 18h7' };
+    const LANGS = [['English', '英文'], ['日本語', '日文'], ['한국어', '韩文'], ['Français', '法文'], ['Deutsch', '德文']];
+    const LN = (LANGS.find((x) => x[0] === s.tgtLang) || LANGS[0])[1];
+    const modeDefs = [
+      { id: 'dictate', short: '说话变文字', keyNote: '只有单独按 ⌥ 才算。⌥ 加别的键、⌥ 点击或拖动（比如复制文件）都不受影响。', name: '听写', key: '⌥', keyName: '左 Option', desc: '把你说的话写到光标处，去掉“嗯”“那个”和口误。', opt: 'cleanup', optName: '清理口语', optHelp: '去掉语气词、重复和改口；关掉则逐字输出。' },
+      { id: 'translate', short: '说中文，粘贴' + LN, keyNote: '只有单独按 ⌘ 才算。⌘C、⌘V 这些组合键照常用。', name: '翻译', key: '⌘', keyName: '左 Command', desc: '说中文（或别的语言），粘贴' + LN + '。原文和译文都在历史里可对照。', optName: '翻译成', optHelp: '说什么语言都行，粘贴成这里选的语言。', optValue: s.tgtLang },
+      { id: 'ask', short: '问问题，或改写选中的文字', keyNote: '只有单独按 ⌃ 才算。', name: '提问', key: '⌃', keyName: '左 Control', desc: '回答显示在提问窗口，不粘贴。选中文字时，说“改短点”就改写它。', opt: 'editSel', optName: '改写选中的文字', optHelp: '选中的文字只发给本机服务。' },
+      { id: 'summary', short: '说一大段，粘贴要点', keyNote: '键盘右边的 ⌥，和听写的左 ⌥ 是两个键。', name: '摘要', key: '右⌥', keyName: '右 Option', desc: '一直听到你再按一次右 ⌥，然后粘贴一段总结。中间停下来想不会结束。原话也存进历史，摘要不满意可以从原话重来。', optName: '输出形式', optHelp: '贴成一段话，还是要点列表。', optValue: s.sumForm, isSeg: true } ];
+    const llmModes = { translate: 1, ask: 1, summary: 1 };
+    const noLlm = lean && day1 && s.llmAdded < 100;
+    const addLlm = () => { if (this.llmTimer) return; this.setState({ llmAdded: 5 }); this.llmTimer = setInterval(() => { const n = Math.min(100, this.state.llmAdded + 8); this.setState({ llmAdded: n }); if (n >= 100) { clearInterval(this.llmTimer); this.llmTimer = null; } }, 120); };
+    const modesBrief = modeDefs.map((m) => {
+      const off = (problem || noLlm) && llmModes[m.id];
+      return { ...m, d: MD[m.id], opacity: off ? '0.55' : '1', state: off ? (noLlm ? '需要文本模型' : '等文本模型恢复') : (m.id === 'dictate' && (problem || noLlm) ? '可用 · 暂不去口头禅' : '可用'), stateColor: off ? (noLlm ? 'var(--c-6b6b72)' : 'var(--c-b45309)') : 'var(--c-1f8a4c)' };
+    });
+    const modeCards = modeDefs.map((m) => ({ ...m, d: MD[m.id],
+      recording: s.recording === m.id, notRecording: s.recording !== m.id, recordLabel: s.recording === m.id ? '取消' : '更改…',
+      record: () => this.setState({ recording: s.recording === m.id ? null : m.id }),
+      trig: ['按住说', '点一下开关', '两种都行'].map((label) => ({ label, cls: s.trig[m.id] === label ? 'on' : '', pick: () => this.setState({ trig: { ...s.trig, [m.id]: label } }) })),
+      trigHelp: { '按住说': '按住键说话，松开就粘贴。', '点一下开关': '点一下开始，说完再点一下停止。适合说一大段。', '两种都行': '按住 = 对讲机；点一下 = 免手持。推荐。' }[s.trig[m.id]],
+      optIsToggle: !!m.opt, optIsValue: !m.opt && !m.isSeg, optIsSeg: !!m.isSeg, opt: m.opt ? tgl(m.opt) : tgl('cleanup'),
+      optSeg: ['一段话', '要点列表'].map((label) => ({ label, cls: s.sumForm === label ? 'on' : '', pick: () => this.setState({ sumForm: label }) })),
+      openMenu: () => this.setState({ langOpen: !this.state.langOpen }), menuOpen: m.id === 'translate' && s.langOpen,
+      menu: LANGS.map(([v, zh]) => ({ label: v + ' · ' + zh, cls: s.tgtLang === v ? 'btn pri' : 'btn', pick: () => this.setState({ tgtLang: v, langOpen: false }) })) }));
+    const allHist = [
+      { mode: '翻译', text: '交付改到周五，预算仍然是五十万。', out: 'Delivery moves to Friday; the budget is still 500,000.', app: 'Slack', time: '10:42' },
+      { mode: '听写', text: '明天上午十点和设计团队过一下新版控制面板。', app: '飞书', time: '10:31' },
+      { mode: '提问', text: '把这段改得更正式一点', out: '已改写选中的 3 句，并替换原文。', app: 'Mail', time: '09:58' },
+      { mode: '听写', text: '（这句没识别出来，音频还在内存里）', app: 'Notion', time: '09:40', failed: true },
+      { mode: '摘要', text: '关于 Q1 路线图的 2 分钟口述', out: '• 先做控制面板 • 再做按住说话 • 最后适配各类输入框', app: 'Notion', time: '昨天' },
+      { mode: '翻译', text: '这个需求下个迭代再排。', out: "Let's schedule this for the next sprint.", app: 'Lark', time: '昨天' } ];
+    const histSrc = day1 ? (s.tried ? [{ mode: '听写', text: trySentence, app: 'OpenVoice · 试一试', time: '刚刚' }] : []) : allHist;
+    const histOn = (s.toggles.history ?? defaults.history);
+    const histLive = (histOn && !s.histCleared && !s.wiped) ? histSrc.filter((h) => !s.histGone.includes(h.text)) : [];
+    const qq = (s.q || '').trim().toLowerCase();
+    const histRows = histLive.filter((h) => s.hist === '全部' || h.mode === s.hist).filter((h) => !qq || (h.text + ' ' + (h.out || '') + ' ' + h.app).toLowerCase().includes(qq)).map((h) => ({ ...h, hasOut: !!h.out, failed: !!h.failed, bg: h.failed ? 'var(--c-fffaf2)' : 'var(--c-ffffff)',
+      copyLabel: s.copied === h.text ? '已复制 ✓' : '复制', copy: () => { this.setState({ copied: h.text }); setTimeout(() => { if (this.state.copied === h.text) this.setState({ copied: '' }); }, 1600); },
+      del: () => this.setState({ histGone: [...this.state.histGone, h.text], histToast: { text: h.text } }) }));
+    const recent = histLive.slice(0, 3).map((h) => ({ ...h, hasOut: !!h.out, copyLabel: s.copied === h.text ? '已复制 ✓' : '复制', copy: () => this.setState({ copied: h.text }) }));
+    const notesOn = s.toggles.notes ?? defaults.notes, ttsWant = s.toggles.tts ?? defaults.tts, ttsOn = ttsWant && s.ttsConn === 'ok';
+    this.blocked = blocked;
+    const freshMode = day1;
+    const asrHave = !freshMode || s.dl >= 100, llmHave = !freshMode || (s.dl >= 100 && !lean) || s.llmAdded >= 100;
+    const dlSt = (have, inPlan) => have ? null : (!inPlan ? (s.llmAdded > 0 ? ['下载中 ' + s.llmAdded + '%', 'var(--c-2f5bea)'] : ['未下载', 'var(--c-6b6b72)']) : s.dl > 0 ? ['下载中 ' + s.dl + '%', 'var(--c-2f5bea)'] : ['未下载', 'var(--c-6b6b72)']);
+    const fastGone = !!s.removed.asrFast && s.fast < 100;
+    const fastSt = fastGone ? (s.fast > 0 ? ['生成中 ' + s.fast + '%', 'var(--c-2f5bea)'] : ['未生成', 'var(--c-6b6b72)']) : !freshMode ? null : !asrHave ? ['等语音模型', 'var(--c-6b6b72)'] : s.fast === 0 ? ['未生成', 'var(--c-6b6b72)'] : s.fast < 100 ? ['生成中 ' + s.fast + '%', 'var(--c-2f5bea)'] : null;
+
+    const RUN = ['运行中', 'var(--c-1f8a4c)'], OFF = ['已停止', 'var(--c-6b6b72)'];
+    const mlx = 'vLLM + vllm-metal（MLX）';
+    const svcDefs = [
+      { id: 'host', group: '核心 · Listen', name: '本地服务（Host）', model: 'OpenVoice host', port: 8765, runtime: 'OpenVoice（Python）· 随安装包自带', mem: '—', disk: '随 App 一起', st: RUN, role: '接收音频流（/v1/listen），切句，调度下面的模型，运行 MCP 工具。所有 App 只和它说话。', used: ['全部模式'], warm: '—', caps: ['VAD · silero', '说话人标注 · nemotron-3-diarization-q8_0', 'MCP 工具 · 5 个', '笔记 · 212 个文件已索引', '35 种输出语言'] },
+      { id: 'asr', group: '核心 · Listen', name: '语音识别 · 准确', model: 'Qwen/Qwen3-ASR-1.7B', port: 8100, runtime: mlx, mem: '4.7 GB', gb: asrHave ? 4.7 : 0, disk: '4.7 GB（下载）', st: dlSt(asrHave, true) || RUN, role: '把你说的话变成文字。听写必需。', used: ['听写', '翻译', '提问', '摘要'], warm: '12 秒前' },
+      { id: 'asrFast', group: '核心 · Listen', name: '语音识别 · 快速', model: 'Qwen3-ASR-1.7B · 4-bit 解码器', port: 8103, runtime: mlx, mem: '2.4 GB', gb: fastSt ? 0 : 2.4, disk: '2.1 GB（本机生成，不下载）', st: fastSt || RUN, role: '同一个模型，只把解码器量化到 4-bit：出字早约 100 ms。装好语音模型后在本机生成，约 1 分钟，不用再下载。', used: ['识别速度选“快速”时'], warm: '12 秒前' },
+      { id: 'llm', group: '核心 · Listen', name: '文本模型', model: 'mlx-community/Qwen3-4B-Instruct-2507-4bit', port: 8101, runtime: mlx, mem: '3.7 GB', gb: llmHave && !problem ? 3.7 : 0, disk: '2.3 GB（下载）', st: problem ? ['没有响应', 'var(--c-b45309)'] : (dlSt(llmHave, !lean) || RUN), role: '清理口语、翻译、回答问题、写摘要；“提问”调用工具时也是它。', used: ['清理', '翻译', '提问', '摘要'], warm: problem ? '最近一次失败于 2 分钟前' : '40 秒前' },
+      { id: 'embed', group: '可选', name: '笔记向量', model: 'Qwen/Qwen3-Embedding-0.6B', port: 8106, runtime: mlx + ' · pooling', mem: '1.2 GB 权重', gb: notesOn ? 1.2 : 0, disk: '1.2 GB（下载）', st: notesOn ? RUN : (freshMode || s.removed.embed ? ['未下载', 'var(--c-6b6b72)'] : OFF), role: '给笔记文件夹建索引，让“提问”从你的笔记里找答案。只在“用我的笔记回答”打开时运行。', used: ['提问 · 用我的笔记回答', '听写 · 名字纠正'], warm: notesOn ? '3 分钟前' : '—' },
+      { id: 'mt', group: '可选', name: '专用翻译模型', model: 'mlx-community/Hy-MT2-7B-4bit（示例）', port: 8102, runtime: mlx, mem: '5.4 GB', disk: '约 4 GB（下载）', st: ['未安装', 'var(--c-6b6b72)'], role: '可选：比通用文本模型翻得更好，但要多占 5.4 GB 内存。不装时翻译由文本模型完成。', used: ['翻译'], warm: '—' },
+      { id: 'tts', group: 'Labs · 实验', name: '语音合成（TTS）', model: 'Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice', port: 8104, runtime: 'vLLM-Omni（GPU 服务器）', mem: '每个阶段 0.3 × GPU 显存', disk: '在语音服务器上', st: ttsOn ? ['已连接', 'var(--c-1f8a4c)'] : ['未开启', 'var(--c-6b6b72)'], role: '把“提问”的回答读出来（POST /v1/speak），返回 24 kHz 单声道 WAV。整段成功才播放，不播半句。', used: ['提问 · 朗读回答'], warm: ttsOn ? '1 分钟前' : '—' } ];
+    svcDefs.forEach((v) => { if (v.st[1] !== 'var(--c-1f8a4c)' && v.id !== 'llm') v.warm = '—'; });
+    const sel = svcDefs.find((v) => v.id === s.svc) || svcDefs[1];
+    const groups = [];
+    svcDefs.forEach((v) => { let g = groups.find((x) => x.title === v.group); if (!g) { g = { title: v.group, border: groups.length ? '1px solid var(--c-efeeea)' : '0', items: [] }; groups.push(g); }
+      const on = v.id === sel.id;
+      g.items.push({ ...v, status: v.st[0], dot: v.st[1], sel: on, bg: on ? 'var(--c-f4f6fe)' : 'var(--c-ffffff)', edge: on ? 'var(--c-2f5bea)' : 'transparent', pick: () => this.setState({ svc: v.id }) }); });
+    const memColors = { asr: 'var(--c-2f5bea)', asrFast: 'var(--c-8ea6f5)', llm: 'var(--c-d97706)', embed: 'var(--c-1f8a4c)' };
+    const memSvcs = svcDefs.filter((v) => v.gb);
+    const memTotal = memSvcs.reduce((t, v) => t + v.gb, 0);
+    const memBar = memSvcs.map((v) => ({ label: v.name.replace('语音识别 · ', '语音 · '), gb: v.gb + ' GB', w: (v.gb / memTotal * 100).toFixed(1) + '%', c: memColors[v.id] }));
+    const running = svcDefs.filter((v) => v.st[1] === 'var(--c-1f8a4c)').length;
+    const chipOf = (st) => st[1] === 'var(--c-1f8a4c)' ? ['var(--c-d9efe1)', 'var(--c-1f6b3d)'] : st[1] === 'var(--c-b45309)' ? ['var(--c-fdf3e7)', 'var(--c-8a3f06)'] : ['var(--c-efeeea)', 'var(--c-4a4a50)'];
+    const cc = chipOf(sel.st);
+    const mono = 'ui-monospace, Menlo, monospace';
+    const stName = sel.st[0];
+    const dl = (label) => [{ label, cls: 'btn pri', act: () => this.startDl(), dis: blocked, op: blocked ? '0.45' : '1' }];
+    let hint = '';
+    let actions = null;
+    if (freshMode && (sel.id === 'asr' || sel.id === 'llm') && stName === '未下载') {
+      if (sel.id === 'llm' && lean) { actions = [{ label: '下载文本模型（2.3 GB）', cls: 'btn', act: () => {} }]; hint = '这台 Mac 只有 8 GB 内存，精简方案先不装它。'; }
+      else actions = dl(plan.btn);
+    } else if (freshMode && stName.indexOf('下载中') === 0) { actions = [{ label: '暂停下载', cls: 'btn', act: () => {} }]; hint = '可以关掉窗口，进度会显示在菜单栏图标上。'; }
+    else if (sel.id === 'asrFast' && stName === '等语音模型') { actions = [{ label: '生成快速模型', cls: 'btn', act: () => {}, dis: true, op: '0.45' }]; hint = '先下载语音模型，快速模型是用它在本机生成的。'; }
+    else if (sel.id === 'asrFast' && stName === '未生成') { actions = [{ label: '生成快速模型（约 1 分钟 · 2.1 GB）', cls: 'btn pri', act: () => this.startFast() }]; }
+    else if (sel.id === 'asrFast' && stName.indexOf('生成中') === 0) { actions = []; hint = '正在把解码器量化到 4-bit，完成后自动启动。'; }
+    else if (sel.id === 'embed' && freshMode && !notesOn) { actions = [{ label: '去打开“用我的笔记回答”', cls: 'btn pri', act: go('knowledge') }]; hint = '打开后才会下载（1.2 GB）。'; }
+    if (!actions) actions = sel.id === 'mt' ? [{ label: '安装…（5.4 GB）', cls: 'btn pri', act: () => {} }]
+      : sel.id === 'embed' && !notesOn ? [{ label: '去打开“用我的笔记回答”', cls: 'btn pri', act: go('knowledge') }]
+      : sel.id === 'tts' && !ttsOn ? []
+      : sel.id === 'llm' && problem ? [{ label: '查看日志', cls: 'btn', act: () => {} }, { label: '重新启动', cls: 'btn pri', act: () => this.setState({ fixed: true }) }]
+      : sel.id === 'tts' ? [{ label: '更改服务器地址…', cls: 'btn', act: () => {} }, { label: '查看日志', cls: 'btn', act: () => {} }]
+      : [{ label: '查看日志', cls: 'btn', act: () => {} }, { label: '重新启动', cls: 'btn', act: () => {} }].concat(sel.id === 'host' ? [] : [{ label: '在 Finder 中显示', cls: 'btn', act: () => {} }]);
+    actions = actions.map((a) => ({ dis: false, op: '1', ...a }));
+    const detail = { hasHint: hint !== '', hint, name: sel.name, role: sel.role, status: sel.st[0], chipBg: cc[0], chipFg: cc[1], used: sel.used, actions,
+      hasCaps: !!sel.caps, caps: sel.caps || [], ttsOff: sel.id === 'tts' && !ttsOn, ttsOn: sel.id === 'tts' && ttsOn,
+      fields: [{ k: '模型', v: sel.model, font: mono }, { k: '运行时', v: sel.runtime, font: 'inherit' }, { k: '端点', v: 'http://127.0.0.1:' + sel.port + (sel.id === 'host' ? '' : '/v1'), font: mono }, { k: '内存', v: sel.mem, font: 'inherit' }, { k: '磁盘', v: sel.disk || '—', font: 'inherit' },
+        { k: '启动', v: sel.id === 'tts' ? '由你在服务器上启动；Host 用 OPENVOICE_TTS_URL 连接' : (sel.id === 'mt' ? '安装后由 OpenVoice 启动' : 'OpenVoice 自动启动，停了会再拉起'), font: 'inherit' }, { k: '最近预热', v: sel.warm, font: 'inherit' }] };
+    const playing = s.ttsPlay > 0;
+    const tts = { active: playing, pct: s.ttsPlay + '%', btn: playing && s.ttsPlay < 100 ? '播放中' : '试听',
+      text: s.ttsPlay < 35 ? '正在合成…' : (s.ttsPlay < 100 ? '正在播放 · 24 kHz 单声道 · ' + s.voice : '播放完毕 · 用时 2.1 秒') };
+    const byId = (id) => svcDefs.find((v) => v.id === id);
+    const plainSt = (st) => st[1] === 'var(--c-1f8a4c)' ? '正常' : st[0];
+    const diskGB = { asr: asrHave ? 4.7 : 0, llm: llmHave ? 2.3 : 0, asrFast: fastSt ? 0 : 2.1, embed: (freshMode && !notesOn) || s.removed.embed ? 0 : 1.2 };
+    const diskTotal = Object.values(diskGB).reduce((t, x) => t + x, 0);
+    const delWhat = { asrFast: '出字会慢一点（约 0.1 秒），识别速度改回“准确”。其他不受影响。以后可以在本机重新生成，不用下载。', embed: '“提问”不再翻你的笔记，笔记文件夹的设置会保留。以后要用再下载（1.2 GB）。' };
+    const ab = (id, title, desc, extra) => { const v = byId(id); const canDel = !!delWhat[id] && diskGB[id] > 0 && !(day1 && !s.done);
+      return { id, title, desc, status: plainSt(v.st), dot: v.st[1], mem: v.st[1] === 'var(--c-1f8a4c)' && v.gb ? '内存 ' + v.gb + ' GB' : '', disk: diskGB[id] ? '磁盘 ' + diskGB[id] + ' GB' : '', hasAct: false, cls: 'btn', label: '', act: null,
+        canDel, ask: s.delAsk === id, askText: '删除后可腾出 ' + diskGB[id] + ' GB。' + (delWhat[id] || ''),
+        askDel: () => this.setState({ delAsk: id }), cancelDel: () => this.setState({ delAsk: '' }),
+        doDel: () => this.setState({ delAsk: '', removed: { ...this.state.removed, [id]: true }, ...(id === 'asrFast' ? { fast: 0, speed: '准确' } : {}), ...(id === 'embed' ? { toggles: { ...this.state.toggles, notes: false } } : {}) }),
+        ...(extra || {}) }; };
+    const asrV = byId('asr'), llmV = byId('llm'), fastV = byId('asrFast');
+    const abilities = [
+      ab('asr', '听懂你说话', '把声音变成文字。所有模式都要用。', asrV.st[0] === '未下载' ? { hasAct: true, cls: 'btn pri', label: plan.btn, act: () => this.startDl() } : null),
+      ab('llm', '整理和翻译文字', '去掉“嗯”“那个”、翻译、回答问题、写摘要。', problem ? { hasAct: true, cls: 'btn pri', label: '重新启动', act: () => this.setState({ fixed: true }) } : (llmV.st[0] === '未下载' && lean ? { hasAct: true, label: '下载（2.3 GB）', act: addLlm, desc: '8 GB 内存的 Mac 先不装：听写照样能用，只是不去口头禅。' } : null)),
+      ab('asrFast', '出字更快（可选）', '在本机做一个更轻的语音模型，字出得早一点。', fastV.st[0] === '未生成' ? { hasAct: true, label: '生成（约 1 分钟）', act: () => this.startFast() } : null),
+      ab('embed', '从你的笔记里找答案（可选）', '提问时先翻你指定的笔记文件夹。', notesOn ? null : { status: '关闭', dot: 'var(--c-6b6b72)', hasAct: true, label: '去打开', act: go('knowledge') }),
+      ab('tts', '把回答读出来（实验）', '还在测试，要连一台带显卡的服务器。', ttsOn ? null : { status: '关闭', dot: 'var(--c-6b6b72)' }) ];
+    abilities.forEach((a) => { if (a.status === '未下载' || a.status === '等语音模型' || a.status === '未生成') a.dot = 'var(--c-6b6b72)'; });
+    const okCount = abilities.filter((a) => a.status === '正常').length;
+    const simple = { title: problem ? '有一项出了问题，听写还能用' : (okCount ? '这台 Mac 上有 ' + okCount + ' 项能力在运行' : '还没有可用的模型'), mem: memTotal ? '内存约 ' + memTotal.toFixed(1) + ' GB（共 ' + MAC.ram + ' GB）· 磁盘 ' + diskTotal.toFixed(1) + ' GB' : '' };
+    const homeSvcs = abilities.filter((a) => a.status === '正常' || problem && a.id === 'llm').map((a) => ({ name: a.title.replace('（可选）', '').replace('（实验）', ''), dot: a.dot, pick: () => this.setState({ section: 'models' }) }));
+    const tools = [
+      { name: '网络查询（天气、Wikipedia）', help: '你的问题会发到 wttr.in 或 Wikipedia。改写选中文字或用笔记回答时从不使用。', badge: '会离开本机', badgeBg: 'var(--c-fdf3e7)', badgeFg: 'var(--c-8a3f06)', tg: tgl('web') },
+      { name: 'Mac 操作', help: '时间、快捷指令、打开网页、添加提醒事项。改动前会先问，比如：“要添加提醒‘周五交周报’吗？”你点“添加”才会做。', badge: '改动前先问你', badgeBg: 'var(--c-e8edfd)', badgeFg: 'var(--c-24366e)', tg: tgl('mac') } ];
+    const histTgRaw = tgl('history');
+    const histTg = { ...histTgRaw, flip: () => { if (histTgRaw.on) this.setState({ confirmHist: true }); else this.setState({ toggles: { ...this.state.toggles, history: true }, histCleared: false, confirmHist: false }); } };
+    const histCount = histLive.length;
+    const privacyRows = [
+      { name: '保存历史', help: '仅本机，不进 Time Machine；关闭时会先问你，再删除已保存的。', tg: histTg, border: 'transparent' },
+      { name: '从我的修改里学新词', help: '粘贴后 10 秒内读一次那个输入框，看你改了哪些字，在“词典”里提议。只在本机；密码框从不读。', tg: tgl('learn'), border: 'var(--c-efeeea)' },
+      { name: '粘贴后恢复剪贴板', help: '把你原来复制的文字、图片、文件放回去。', tg: tgl('restoreClip'), border: 'var(--c-efeeea)' },
+      { name: '本机使用统计', help: '首页的字数和节省时间，只在本机计算，从不上传。', tg: tgl('counters'), border: 'var(--c-efeeea)' } ];
+    const W0 = [{ word: 'WorkSwarm', alias: ['work swarm', '沃克斯沃姆'] }, { word: 'Qwen', alias: ['圈', 'queen'] }, { word: 'vLLM', alias: ['v l l m'] }, { word: '林一舟', alias: ['林亦舟'] }];
+    const wordsSrc = s.wiped || day1 ? (s.words || []) : (s.words || W0);
+    const toast = (t) => { this.setState({ dictToast: t }); clearTimeout(this.dictT); this.dictT = setTimeout(() => this.setState({ dictToast: '' }), 3200); };
+    const addWord = (w, alias) => { const v = (w || '').trim(); if (!v) return; if (wordsSrc.some((x) => x.word.toLowerCase() === v.toLowerCase())) { toast('“' + v + '”已经在词典里了。'); return; }
+      this.setState({ words: [{ word: v, alias: alias || [], isNew: true }, ...wordsSrc], dictIn: '' }); toast('已添加“' + v + '”。下次说到它，会优先这样写。'); };
+    const words = wordsSrc.map((w) => ({ ...w, alias: w.alias, hasAlias: w.alias.length > 0, noAlias: w.alias.length === 0, isNew: !!w.isNew,
+      del: () => { this.setState({ words: wordsSrc.filter((x) => x.word !== w.word) }); toast('已删除“' + w.word + '”。'); } }));
+    const P0 = [{ say: 'btw', write: 'by the way' }, { say: '签名', write: 'Best regards, 小周' }, { say: '会议链接', write: 'https://meet.example.com/zhou' }];
+    const phrSrc = s.wiped || day1 ? (s.phrases || []) : (s.phrases || P0);
+    const phrases = phrSrc.map((p) => ({ ...p, del: () => this.setState({ phrases: phrSrc.filter((x) => x.say !== p.say) }) }));
+    const learnOn = s.toggles.learn ?? defaults.learn;
+    const dict = { input: s.dictIn, onIn: (e) => this.setState({ dictIn: e.target.value }), onKey: (e) => { if (e.key === 'Enter') addWord(this.state.dictIn); }, add: () => addWord(this.state.dictIn),
+      toast: s.dictToast, hasToast: !!s.dictToast, empty: words.length === 0,
+      sugg: learnOn && s.sugg === 'show' && !day1, firstDay: day1 && learnOn, addSugg: () => { this.setState({ sugg: 'added' }); addWord('王小蒙', ['王晓萌']); }, ignoreSugg: () => this.setState({ sugg: 'ignored' }),
+      why: s.whyLearn, whyFlip: () => this.setState({ whyLearn: !s.whyLearn }), goPrivacy: go('privacy'), learnOff: !learnOn,
+      say: s.phSay, write: s.phWrite, onSay: (e) => this.setState({ phSay: e.target.value }), onWrite: (e) => this.setState({ phWrite: e.target.value }),
+      addPhrase: () => { const a = (this.state.phSay || '').trim(), b = (this.state.phWrite || '').trim(); if (!a || !b) return; this.setState({ phrases: [{ say: a, write: b }, ...phrSrc.filter((x) => x.say !== a)], phSay: '', phWrite: '' }); } };
+    const hx = { q: s.q, onQ: (e) => this.setState({ q: e.target.value }), hasQ: !!qq, clearQ: () => this.setState({ q: '' }),
+      toast: !!s.histToast, undo: () => this.setState({ histGone: this.state.histGone.filter((t) => !this.state.histToast || t !== this.state.histToast.text), histToast: null }), closeToast: () => this.setState({ histToast: null }),
+      off: !histOn || s.histCleared, ask: s.confirmHist, askText: '关闭后，已保存的 ' + histCount + ' 条历史会被删除，无法撤销；以后说的话也不再保存。',
+      keep: () => this.setState({ confirmHist: false }), confirm: () => this.setState({ confirmHist: false, histCleared: true, toggles: { ...this.state.toggles, history: false } }), tg: histTg };
+    const webOn = s.toggles.web ?? defaults.web;
+    const priv = { receipt: { big: '0 次', title: (day1 ? '装好到现在' : '过去 7 天') + '，你的声音和文字没有离开过这台 Mac', lines: [
+        { k: '语音、文字、笔记、剪贴板', v: '只在本机处理', c: 'var(--c-1f6b3d)' },
+        { k: '云端模型', v: Object.keys(s.remote).length ? Object.keys(s.remote).join('、') + ' 改用' + Object.values(s.remote)[0] + ' · 刚改，从现在起每次都记在这里' : '没有使用（每一步都在本机）', c: Object.keys(s.remote).length ? 'var(--c-8a3f06)' : 'var(--c-1f6b3d)' },
+        { k: '网络查询', v: webOn ? (day1 ? '已打开 · 还没用过' : '已打开 · 过去 7 天 2 次（问天气，发给 wttr.in）') : '关闭', c: webOn ? 'var(--c-8a3f06)' : 'var(--c-1f6b3d)' } ],
+        copy: s.receiptCopied ? '已复制 ✓' : '复制这份说明', doCopy: () => this.setState({ receiptCopied: true }) },
+      leaveText: '“网络查询”打开时，你问的天气或百科问题（发给 wttr.in、Wikipedia）。' + (Object.keys(s.remote).length ? '改到云端的“' + Object.keys(s.remote).join('、') + '”那一步的文字。' : '云端模型：没有使用。'),
+      wipe: s.wipeAsk, wiped: s.wiped, askWipe: () => this.setState({ wipeAsk: true }), cancelWipe: () => this.setState({ wipeAsk: false }),
+      wipeText: '会删除：历史 ' + histCount + ' 条、词典 ' + words.length + ' 个词、快捷短语 ' + phrases.length + ' 条、笔记索引、所有设置。不会删除：模型文件（' + diskTotal.toFixed(1) + ' GB）和你的笔记原文件。无法撤销。',
+      doWipe: () => this.setState({ wipeAsk: false, wiped: true, words: [], phrases: [], histCleared: true }), histAsk: s.confirmHist && s.section === 'privacy' };
+    const kn = { notesOff: !notesOn, notesOffText: s.removed.embed ? '打开后会先重新下载笔记模型（1.2 GB），再给你选的文件夹建索引。' : '打开后会给你选的文件夹建索引，几分钟就好，期间照常用。',
+      tryKey: '⌃', tryText: '按住左 ⌃ 问：“上周的 PRD 里定的发布日期是哪天？”回答下面会列出它翻了哪几份笔记。', indexNote: '正在建索引的文件夹，已经建好的部分现在就能问。' };
+    const gen = { report: s.reported ? '已复制 ✓' : '复制问题报告', copyReport: () => this.setState({ reported: true }),
+      uninstall: s.uninstallAsk, uninstalled: s.uninstalled, askUninstall: () => this.setState({ uninstallAsk: true }), cancelUninstall: () => this.setState({ uninstallAsk: false }), doUninstall: () => this.setState({ uninstallAsk: false, uninstalled: true }),
+      uninstallText: '会删除：模型文件 ' + diskTotal.toFixed(1) + ' GB、历史、词典、笔记索引和设置，然后退出并把 OpenVoice 移到废纸篓。不会动：你的笔记原文件。',
+      uninstallSub: '只把 App 拖进废纸篓的话，' + diskTotal.toFixed(1) + ' GB 的模型文件会留在这台 Mac 上。用这个按钮会一起删掉。' };
+    const STG = ['语音识别', '文本模型', '翻译'];
+    const stageHelp = { '语音识别': '你的声音', '文本模型': '你说的话转成的文字（清理、摘要、提问）', '翻译': '要翻译的文字' };
+    const stages = STG.map((name) => { const r = s.remote[name]; const editing = s.stageEdit === name; const pickV = s.stagePick || (r || '本机');
+      return { name: name === '文本模型' ? '文本模型（清理、摘要、提问）' : name, where: r ? r + ' · 会离开本机' : '本机', bg: r ? 'var(--c-fdf3e7)' : 'var(--c-d9efe1)', fg: r ? 'var(--c-8a3f06)' : 'var(--c-1f6b3d)', canEdit: !editing, editing,
+        edit: () => this.setState({ stageEdit: name, stagePick: '' }), cancel: () => this.setState({ stageEdit: '', stagePick: '' }),
+        opts: ['本机', '我自己的服务器', '云端模型'].map((label) => ({ label: label === '本机' ? '本机（推荐）' : label, cls: pickV === label ? 'on' : '', pick: () => this.setState({ stagePick: label }) })),
+        remoteChosen: editing && pickV !== '本机', localChosen: editing && pickV === '本机',
+        warn: '改用' + pickV + '后，' + stageHelp[name] + '会发到你填的地址，离开这台 Mac。只有这一步会这样，其余仍在本机；隐私页会记下每一次。随时可以改回本机。',
+        applyLabel: '改用' + pickV,
+        apply: () => { const rm = { ...this.state.remote }; if (pickV === '本机') delete rm[name]; else rm[name] = pickV; this.setState({ remote: rm, stageEdit: '', stagePick: '' }); } }; })
+      .concat([{ name: '语音合成（Labs）', where: ttsOn ? '你的服务器' : '未开启', bg: ttsOn ? 'var(--c-fdf3e7)' : 'var(--c-efeeea)', fg: ttsOn ? 'var(--c-8a3f06)' : 'var(--c-4a4a50)', canEdit: false, editing: false }]);
+    const UPD = { avail: { title: 'OpenVoice 0.1.212 · 有新版本 0.1.230', sub: '这次修好了在飞书里偶尔贴不进的问题（示例）。38 MB；模型不用重新下载，词典、历史、设置都保留。你正在说话时不会重启。', hasBtn: true, btn: '更新并重新打开' },
+      busy: { title: '正在更新到 0.1.230', sub: '下载好后会重新打开 OpenVoice，大约 10 秒。', busy: true, busyText: s.updPct + '%' },
+      done: { title: 'OpenVoice 0.1.230 · 已是最新', sub: '刚更新好。设置和模型都没变。', idle: true },
+      none: { title: 'OpenVoice 0.1.230 · 已是最新', sub: '每天自动检查一次。', idle: true } };
+    const updKey = day1 && s.upd === 'avail' ? 'none' : (problem && s.upd === 'avail' ? 'none' : s.upd);
+    const upd = { hasBtn: false, busy: false, idle: false, btn: '', busyText: '', ...UPD[updKey], homeRow: updKey === 'avail' && !setupMode, homeText: '有新版本 0.1.230 · 38 MB · 模型不用重新下载', goGeneral: go('general'),
+      act: () => { if (this.updTimer) return; this.setState({ upd: 'busy', updPct: 4 }); this.updTimer = setInterval(() => { const n = Math.min(100, this.state.updPct + 12); this.setState({ updPct: n }); if (n >= 100) { clearInterval(this.updTimer); this.updTimer = null; this.setState({ upd: 'done' }); } }, 160); },
+      check: () => {} };
+    const foot = day1 ? { title: t.anywhere, keys: [{ key: '⌥', text: '按住说话，松开粘贴' }, { key: '⌥', text: '轻点一下，免手持' }] }
+      : { title: t.cheat, keys: [{ key: '⌥', text: '听写' }, { key: '⌘', text: '翻译成' + LN }, { key: '⌃', text: '提问 · 改写选中' }, { key: '右⌥', text: '摘要' }] };
+    const labs = { sub: '把“提问”的回答读出来。还在测试，默认关闭。', setup: ttsWant && s.ttsConn !== 'ok', addr: s.ttsAddr, onAddr: (e) => this.setState({ ttsAddr: e.target.value }),
+      test: () => this.setState({ ttsConn: (this.state.ttsAddr || '').trim() ? 'ok' : 'err' }), cancel: () => this.setState({ toggles: { ...this.state.toggles, tts: false }, ttsConn: '' }),
+      hasMsg: s.ttsConn === 'err', msg: '连不上：先填地址，并确认那台电脑开着、语音服务在运行。', msgColor: 'var(--c-b42318)',
+      hasStatus: ttsWant, status: ttsOn ? '已连接 · 回答面板会出现“朗读”' : '还没连上', statusColor: ttsOn ? 'var(--c-1f6b3d)' : 'var(--c-b45309)' };
+    t.hasProto = code !== 'zh-Hans';
+    const sysDark = (this.props.systemAppearance ?? '浅色') === '深色';
+    const dark = s.appear === '深色' || (s.appear === '跟随系统' && sysDark);
+    const appearSeg = [['跟随系统', t.aSys], ['浅色', t.aLight], ['深色', t.aDark]].map(([id, label]) => ({ label, cls: s.appear === id ? 'on' : '', pick: () => this.setState({ appear: id }) }));
+    const langBtns = [{ code: 'sys', label: t.aSys + ' · ' + NAMES[CODES.indexOf(sysCode)] }].concat(CODES.map((c, i) => ({ code: c, label: NAMES[i] })))
+      .map((l) => ({ ...l, on: s.lang === l.code, cls: s.lang === l.code ? 'btn pri' : 'btn', pick: () => this.setState({ lang: l.code }) }));
+    const spokenSeg = [['auto', t.sAuto], ['zh', '中文'], ['en', 'English'], ['yue', '粵語']].map(([id, label]) => ({ label, cls: s.spoken === id ? 'on' : '', pick: () => this.setState({ spoken: id }) }));
+    return {
+      t, themeCls: dark ? 'dark' : '', appearSeg, langBtns, spokenSeg, tgtName: s.tgtLang,
+      foot, upd, labs,
+      show: { homeSetup: s.section === 'home' && setupMode, homeReady: s.section === 'home' && !setupMode, modes: s.section === 'modes', history: s.section === 'history', dict: s.section === 'dict', knowledge: s.section === 'knowledge', models: s.section === 'models', privacy: s.section === 'privacy', general: s.section === 'general' },
+      navGroups: [[t.gEveryday, ['home', 'history']], [t.gMine, ['modes', 'dict', 'knowledge']], [t.gSystem, ['models', 'privacy', 'general']]].map(([title, ids]) => ({ title, items: ids.map((id) => nav.find((n) => n.id === id)) })), pill, setup, tryit, perms, modesBrief, modeCards, histRows, recent, tools, privacyRows, svcGroups: groups, detail, macChecks, plan, fresh: { show: freshMode && !(s.dl >= 100), hide: !freshMode }, memBar, tts, homeSvcs,
+      svcSum: { title: running + ' / ' + svcDefs.length + ' 个服务运行中', mem: memTotal.toFixed(1) + ' GB' },
+      voices: seg('voice', ['vivian', 'ryan', 'serena']), ttsLang: seg('ttsLang', ['自动', '中文', 'English']),
+      playTts: () => { if (this.ttsTimer) return; this.setState({ ttsPlay: 5 }); this.ttsTimer = setInterval(() => { const n = Math.min(100, this.state.ttsPlay + 5); this.setState({ ttsPlay: n }); if (n >= 100) { clearInterval(this.ttsTimer); this.ttsTimer = null; } }, 100); },
+      goModels: go('models'),
+      histEmpty: histRows.length === 0, histEmptyText: (!histOn || s.histCleared || s.wiped) ? '历史已关闭或已删除。打开“保存历史”后，新说的话才会出现在这里。' : qq ? '没有找到“' + s.q + '”。试试换个词，或者选“全部”。' : day1 && s.hist === '全部' ? '还没有记录。你说过的话会按时间出现在这里，只存在这台 Mac 上。' : '这个模式还没有记录。',
+      freshTitle: s.dl >= 100 ? '模型已下载，正在这台 Mac 上运行' : s.dl > 0 ? '正在下载模型 · ' + s.dl + '%' : '这台 Mac 还没有模型', dlItems,
+      health: { ok: !problem, bad: problem, title: noLlm ? '听写可以用了，按住左 ⌥ 说话' : '一切就绪，按住 ⌥ 就能说话',
+        sub: noLlm ? (s.llmAdded > 0 ? '正在下载文本模型 ' + s.llmAdded + '%，好了翻译、提问、摘要就能用。' : '这台 Mac 先只装了语音模型：说什么写什么，不去口头禅。翻译、提问、摘要要装文本模型（2.3 GB，用起来会慢一点）。') : (Object.keys(s.remote).length ? Object.keys(s.remote).join('、') + '改用了' + Object.values(s.remote)[0] + '：这一步的文字会离开本机，隐私页会记下每一次。其余都在这台 Mac 上。' : '听懂你、整理文字的模型都在这台 Mac 上运行 · 没有内容离开本机'),
+        hasBtn: noLlm && !s.llmAdded, btn: '装文本模型（2.3 GB）', act: addLlm },
+      prob: s.restarting ? { title: '正在重新启动文本模型…', sub: '大约 20 秒。听写不受影响。', report: '复制问题报告', btn: '重新启动中…', busy: true, op: '0.5' }
+        : s.retried ? { title: '重启后还是没有响应', sub: '可能是模型文件坏了。重新下载文本模型（2.3 GB）通常能解决；听写不受影响。', report: s.reported ? '已复制 ✓' : '复制问题报告', btn: '重新下载文本模型', busy: false, op: '1' }
+        : { title: '文本模型没有响应', sub: '听写照常可用（暂不去口头禅）；翻译、提问、摘要要等它恢复。通常重启一次就好。', report: s.reported ? '已复制 ✓' : '复制问题报告', btn: '重新启动文本模型', busy: false, op: '1' },
+      copyReport: () => this.setState({ reported: true }),
+      stats: day1 ? [{ label: '今天说了', value: (s.tried ? 21 : 0) + ' 字', sub: '说得越多，省下的打字时间越多' }, { label: '这周节省', value: '—', sub: '用满一天后开始估算' }, { label: '翻译', value: '0 句', sub: noLlm ? '装好文本模型后可用' : '按住左 ⌘ 说中文试试' }]
+        : [{ label: '今天说了', value: '1,240 字', sub: '约等于打字 21 分钟' }, { label: '这周节省', value: '1.8 小时', sub: '按你的打字速度估算' }, { label: '翻译', value: '37 句', sub: '中文 → ' + s.tgtLang }],
+      homeSub: day1 ? '第一天：先把左 ⌥ 用熟就够了。' : '按住 ⌥ 说话，松开就粘贴。',
+      day1: { on: day1, next: [
+        { key: '⌥', title: '回一条消息', how: '在微信、飞书或 Slack 的输入框里，按住左 ⌥ 说一句，松开。', state: s.tried ? '已在这里试过 ✓' : '还没试', doneColor: s.tried ? 'var(--c-1f8a4c)' : 'var(--c-6b6b72)' },
+      ].concat(noLlm ? [{ key: '＋', title: '需要时再装文本模型', how: '翻译、提问、摘要要用它。2.3 GB；8 GB 内存的 Mac 上会慢一点。', state: s.llmAdded ? '下载中 ' + s.llmAdded + '%' : '还没装', doneColor: 'var(--c-6b6b72)' }]
+        : [{ key: '⌘', title: '说中文，发' + LN, how: '按住左 ⌘ 说中文，松开后贴进去的是' + LN + '。', state: '还没试', doneColor: 'var(--c-6b6b72)' },
+        { key: '⌃', title: '改写一段文字', how: '先选中一段字，按住左 ⌃ 说“改正式一点”。', state: '还没试', doneColor: 'var(--c-6b6b72)' }]) },
+      modesLater: modesBrief.slice(1),
+      tech: { on: s.tech, off: !s.tech, cls: s.tech ? 'sw on' : 'sw', flip: () => this.setState({ tech: !s.tech }), sub: s.tech ? '每个模型都是本机端口上的 OpenAI 兼容接口，从 Hugging Face 下载一次后离线运行。' : '让 OpenVoice 听懂你、整理文字的 AI 模型。都在这台 Mac 上运行，断网也能用。' },
+      simple, abilities,
+      words, phrases, dict, hx, priv, kn, gen,
+      folders: [{ path: '~/Documents/Notes', status: '已索引 412 个', color: 'var(--c-1f8a4c)' }, { path: '~/Work/PRDs', status: '正在索引 38%', color: 'var(--c-b45309)' }],
+      stages,
+      histFilter: seg('hist', ['全部', '听写', '翻译', '提问', '摘要']), speed: seg('speed', ['准确', '快速']), pause: seg('pause', ['短', '正常', '长']),
+      tg: { hotkeys: tgl('hotkeys'), history: tgl('history'), notes: tgl('notes'), login: tgl('login'), tts: { ...tgl('tts'), flip: () => { const on = this.state.toggles.tts ?? defaults.tts; this.setState({ toggles: { ...this.state.toggles, tts: !on }, ttsConn: '', ...(!on && this.state.section === 'models' ? { section: 'general' } : {}) }); } } },
+      goModes: go('modes'), goHistory: go('history'),
+      recheck: () => this.setState({ rechecked: true }),
+      startDownload: () => this.startDl(),
+      holdStart: () => this.tryDown(),
+      holdEnd: () => this.tryUp(),
+      finishSetup: () => this.setState({ done: true }),
+      fixProblem: () => { if (this.state.retried) { this.setState({ fixed: true }); return; } this.setState({ restarting: true }); setTimeout(() => this.setState({ restarting: false, retried: true }), 1400); },
+      openLog: () => {}
+    };
+  }
+}
+</script>
+</body>
+</html>

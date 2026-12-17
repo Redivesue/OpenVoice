@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>OpenVoice 菜单栏</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,"PingFang SC","Hiragino Sans GB",system-ui,sans-serif;color:#1c1c1e}
+button{font:inherit;color:inherit;cursor:pointer}
+.mrow{display:flex;align-items:center;gap:10px;width:100%;min-height:32px;padding:0 10px;border:0;border-radius:6px;background:transparent;text-align:left;font-size:13px}
+.mrow:hover{background:#2f5bea;color:#fff}.mrow:hover .kbd{color:#1c1c1e}
+.kbd{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:20px;padding:0 5px;border-radius:5px;border:1px solid #cfcec9;border-bottom-width:2px;background:#fafaf9;font-size:11px;font-weight:600;box-sizing:border-box}
+.seg{display:inline-flex;padding:2px;border-radius:8px;background:#ecebe8;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;min-height:28px;padding:0 10px;border-radius:6px;font-size:12px;color:#4a4a50}
+.seg button.on{background:#fff;color:#1c1c1e;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.btn{min-height:28px;padding:0 12px;border-radius:7px;border:1px solid #d6d5d0;background:#fff;font-size:12px;font-weight:500}
+.btn.pri{background:#2f5bea;border-color:#2f5bea;color:#fff}
+.note{width:100%;border-radius:14px;background:rgba(246,246,244,.96);border:1px solid #dddcd7;box-shadow:0 8px 24px rgba(0,0,0,.12);padding:12px 14px;display:flex;gap:10px;box-sizing:border-box}
+</style>
+</helmet>
+<div style="width: 760px; height: 800px; position: relative; overflow: hidden; background: linear-gradient(170deg, #cfd6e4, #e9e3d8)">
+  <!-- Menu bar strip -->
+  <div style="height: 30px; display: flex; align-items: center; gap: 16px; padding: 0 14px; background: rgba(246,246,244,.85); border-bottom: 1px solid rgba(0,0,0,.08); font-size: 13px">
+    <span style="font-weight: 700">●</span><span style="font-weight: 600">备忘录</span><span>文件</span><span>编辑</span>
+    <span style="flex: 1"></span>
+    <span style="width: 28px; height: 22px; border-radius: 5px; background: rgba(0,0,0,.1); display: inline-flex; align-items: center; justify-content: center; position: relative">
+      <svg width="18" height="18" viewBox="0 0 20 20" aria-label="OpenVoice" role="img"><circle cx="10" cy="10" r="8" fill="{{icon.fill}}" stroke="#1c1c1e" stroke-width="1.6"></circle><path d="M6.5 8.5v3M9 7v6M11.5 8.5v3M14 9.3v1.4" stroke="{{icon.wave}}" stroke-width="1.6" stroke-linecap="round"></path><circle cx="10" cy="10" r="8" fill="none" stroke="#2f5bea" stroke-width="2.2" stroke-dasharray="{{icon.dash}}" transform="rotate(-90 10 10)"></circle></svg>
+      <sc-if value="{{icon.dot}}" hint-placeholder-val="{{false}}"><span style="position: absolute; right: 2px; top: 2px; width: 7px; height: 7px; border-radius: 50%; background: #e08a1e; border: 1px solid #fff"></span></sc-if>
+    </span>
+    <span>周三 10:42</span>
+  </div>
+
+  <!-- Left: controls, icon states, notifications -->
+  <div style="position: absolute; left: 24px; top: 54px; width: 340px; display: flex; flex-direction: column; gap: 16px">
+    <div style="display: flex; flex-direction: column; gap: 4px"><h1 style="margin: 0; font-size: 20px; font-weight: 700">菜单栏 + 通知</h1><span style="font-size: 13px; color: #33333a; line-height: 1.5">瞄一眼就知道：它好吗、下一步做什么。出问题时修复按钮就在这里。</span></div>
+    <div style="padding: 12px; border-radius: 12px; background: rgba(255,255,255,.75); display: flex; flex-direction: column; gap: 8px">
+      <span style="font-size: 12px; font-weight: 600; color: #4a4a50">切换状态看看</span>
+      <div class="seg" role="group" aria-label="状态" style="flex-wrap: wrap"><sc-for list="{{stateSeg}}" as="m" hint-placeholder-count="4"><button class="{{m.cls}}" onClick="{{m.pick}}">{{m.label}}</button></sc-for></div>
+    </div>
+    <div style="padding: 12px; border-radius: 12px; background: rgba(255,255,255,.75); display: flex; flex-direction: column; gap: 10px">
+      <span style="font-size: 12px; font-weight: 600; color: #4a4a50">图标的六种样子</span>
+      <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; text-align: center">
+        <sc-for list="{{iconGallery}}" as="g" hint-placeholder-count="4">
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; position: relative">
+            <span style="position: relative; display: inline-flex"><svg width="26" height="26" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="{{g.fill}}" stroke="#1c1c1e" stroke-width="1.6"></circle><path d="M6.5 8.5v3M9 7v6M11.5 8.5v3M14 9.3v1.4" stroke="{{g.wave}}" stroke-width="1.6" stroke-linecap="round"></path><circle cx="10" cy="10" r="8" fill="none" stroke="#2f5bea" stroke-width="2.2" stroke-dasharray="{{g.dash}}" transform="rotate(-90 10 10)"></circle></svg><sc-if value="{{g.dot}}" hint-placeholder-val="{{false}}"><span style="position: absolute; right: -1px; top: -1px; width: 8px; height: 8px; border-radius: 50%; background: #e08a1e; border: 1px solid #fff"></span></sc-if></span>
+            <span style="font-size: 11px; color: #33333a">{{g.label}}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+    <div style="padding: 10px 12px; border-radius: 10px; background: rgba(255,255,255,.75); font-size: 12px; color: #33333a; line-height: 1.5"><b>找不到图标？</b>刘海屏上图标多了会被挡住。在启动台或 Spotlight 里再打开一次 OpenVoice，控制面板就会出来。</div>
+    <span style="font-size: 12px; font-weight: 600; color: #33333a">通知（只用于你没在看时完成的事）</span>
+    <div class="note">
+      <svg width="30" height="30" viewBox="0 0 28 28" aria-hidden="true" style="flex: none"><rect width="28" height="28" rx="7" fill="#2f5bea"></rect><path d="M9 11v6M12 9v10M15 11v6M18 12.5v3" stroke="#fff" stroke-width="2" stroke-linecap="round"></path></svg>
+      <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; font-weight: 600">OpenVoice 已就绪</span><span style="font-size: 12px; color: #4a4a50; line-height: 1.45">模型下载好了。在任何输入框里按住 ⌥ 说话试试。</span></div>
+    </div>
+    <div class="note">
+      <svg width="30" height="30" viewBox="0 0 28 28" aria-hidden="true" style="flex: none"><rect width="28" height="28" rx="7" fill="#2f5bea"></rect><path d="M9 11v6M12 9v10M15 11v6M18 12.5v3" stroke="#fff" stroke-width="2" stroke-linecap="round"></path></svg>
+      <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; font-weight: 600">文本模型刚才停了，已自动重启</span><span style="font-size: 12px; color: #4a4a50; line-height: 1.45">期间的 1 句没有清理，已放进历史。</span></div>
+    </div>
+  </div>
+
+  <!-- Popover -->
+  <div style="position: absolute; right: 70px; top: 36px; width: 320px; border-radius: 12px; background: rgba(250,250,249,.98); border: 1px solid #d6d5d0; box-shadow: 0 16px 40px rgba(0,0,0,.2); padding: 6px; display: flex; flex-direction: column; gap: 2px; box-sizing: border-box">
+    <div style="padding: 10px 10px 8px; display: flex; flex-direction: column; gap: 6px">
+      <span style="display: flex; align-items: center; gap: 8px"><span style="width: 9px; height: 9px; border-radius: 50%; background: {{head.dot}}"></span><span style="font-size: 14px; font-weight: 700">{{head.title}}</span></span>
+      <span style="font-size: 12px; color: #4a4a50; line-height: 1.45">{{head.sub}}</span>
+      <sc-if value="{{head.progress}}" hint-placeholder-val="{{false}}"><div style="height: 5px; border-radius: 3px; background: #e3e2de; overflow: hidden"><div style="height: 100%; width: 62%; background: #2f5bea"></div></div></sc-if>
+    </div>
+    <sc-if value="{{head.attention}}" hint-placeholder-val="{{false}}">
+      <div style="margin: 0 4px 6px; padding: 10px; border-radius: 8px; background: #fdf3e7; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 12px; color: #8a3f06; line-height: 1.45">翻译、提问、摘要暂时用不了；听写照常（暂不清理口语）。</span><span style="display: flex; gap: 6px"><button class="btn pri" onClick="{{fix}}">重新启动文本模型</button><button class="btn">复制问题报告</button></span></div>
+    </sc-if>
+    <sc-if value="{{head.listening}}" hint-placeholder-val="{{false}}"><div style="padding: 0 10px 8px"><button class="btn" onClick="{{fix}}">停止（Esc）</button></div></sc-if>
+    <sc-if value="{{head.paused}}" hint-placeholder-val="{{false}}"><div style="padding: 0 10px 8px"><button class="btn pri" onClick="{{fix}}">现在恢复热键</button></div></sc-if>
+    <div style="height: 1px; background: #e3e2de; margin: 2px 6px"></div>
+    <span style="padding: 6px 10px 2px; font-size: 11px; font-weight: 600; color: #5f5f66">开始一个模式</span>
+    <sc-for list="{{modes}}" as="m" hint-placeholder-count="4">
+      <button class="mrow" style="opacity: {{m.op}}" disabled="{{m.dis}}"><span style="width: 18px; text-align: center">{{m.glyph}}</span><span style="flex: 1">{{m.name}}<span style="font-size: 11px; opacity: .7">{{m.note}}</span></span><span class="kbd">{{m.key}}</span></button>
+    </sc-for>
+    <sc-if value="{{head.ready}}" hint-placeholder-val="{{true}}">
+      <div style="height: 1px; background: #e3e2de; margin: 2px 6px"></div>
+      <span style="padding: 6px 10px 2px; font-size: 11px; font-weight: 600; color: #5f5f66">最近 · 点一下复制</span>
+      <sc-for list="{{recent}}" as="r" hint-placeholder-count="2"><button class="mrow" style="font-size: 12px" onClick="{{r.copy}}"><span style="flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{r.text}}</span><span style="font-size: 11px; color: #1f6b3d; white-space: nowrap">{{r.done}}</span></button></sc-for>
+    </sc-if>
+    <div style="height: 1px; background: #e3e2de; margin: 2px 6px"></div>
+    <button class="mrow"><span style="flex: 1">打开 OpenVoice…</span><span style="font-size: 12px; opacity: .6">⌘,</span></button>
+    <button class="mrow" onClick="{{pause.act}}"><span style="flex: 1">{{pause.label}}</span></button>
+    <button class="mrow"><span style="flex: 1">退出 OpenVoice</span><span style="font-size: 12px; opacity: .6">⌘Q</span></button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":760,"height":800}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { st: '就绪', copied: -1 }; }
+  renderVals() {
+    const st = this.state.st;
+    const C = 2 * Math.PI * 8;
+    const ICON = {
+      '就绪': { fill: '#1c1c1e', wave: '#fff', dash: '0 ' + C, dot: false },
+      '下载中': { fill: 'none', wave: '#1c1c1e', dash: (C * 0.62).toFixed(1) + ' ' + C, dot: false },
+      '需要处理': { fill: '#1c1c1e', wave: '#fff', dash: '0 ' + C, dot: true },
+      '在听': { fill: '#2f5bea', wave: '#fff', dash: '0 ' + C, dot: false },
+      '热键被挡住': { fill: 'none', wave: '#1c1c1e', dash: '0 ' + C, dot: true },
+      '已暂停': { fill: 'none', wave: '#9a9aa0', dash: '0 ' + C, dot: false } };
+    const HEAD = {
+      '就绪': { dot: '#1f8a4c', title: '就绪', sub: '按住 ⌥ 说话，松开粘贴；轻点 ⌥ 免手持。全部在这台 Mac 上运行。', ready: true },
+      '下载中': { dot: '#2f5bea', title: '正在下载模型 · 62%', sub: '4.3 / 7.0 GB · 约 3 分钟。好了会通知你，可以先去做别的。', progress: true },
+      '需要处理': { dot: '#b45309', title: '文本模型没有响应', sub: '通常重启一次就好。', attention: true },
+      '在听': { dot: '#2f5bea', title: '正在听 · 听写 · 0:06', sub: '免手持：轻点 ⌥ 或按 Esc 停止。', listening: true },
+      '热键被挡住': { dot: '#b45309', title: '热键暂时没反应', sub: '“终端”打开了“安全键盘输入”，macOS 不让任何 App 看到按键。切到别的 App，或在终端菜单里关掉它，热键就回来了。现在可以点下面的模式开始。', blocked: true },
+      '已暂停': { dot: '#6b6b72', title: '热键已暂停 · 还剩 52 分钟', sub: '开会、打游戏、录屏时用。这期间按 ⌥ ⌘ ⌃ 都不会开始听；时间到自动恢复。下面的模式点一下照样能用。', paused: true } }[st];
+    const loading = st === '下载中';
+    const keysOff = st === '热键被挡住' || st === '已暂停';
+    const llmDown = st === '需要处理';
+    const modes = [
+      { glyph: '◉', name: '听写', key: '⌥', llm: false }, { glyph: '文', name: '翻译', key: '⌘', llm: true },
+      { glyph: '✦', name: '提问', key: '⌃', llm: true }, { glyph: '≡', name: '摘要', key: '右⌥', llm: true } ].map((m) => {
+        const dis = loading || (llmDown && m.llm);
+        return { ...m, dis, op: dis ? '0.45' : '1', key: keysOff ? '点击' : m.key, note: loading ? '  · 等模型' : (llmDown && m.llm ? '  · 等文本模型' : '') }; });
+    return {
+      icon: ICON[st], head: { ready: false, progress: false, attention: false, listening: false, blocked: false, paused: false, ...HEAD }, modes,
+      recent: ['Delivery moves to Friday; the budget is still 500,000.', '明天上午十点和设计团队过一下新版控制面板。'].map((text, i) => ({ text, done: this.state.copied === i ? '已复制 ✓' : '', copy: () => this.setState({ copied: i }) })),
+      pause: st === '已暂停' ? { label: '恢复热键', act: () => this.setState({ st: '就绪' }) } : { label: '暂停热键 1 小时', act: () => this.setState({ st: '已暂停' }) },
+      iconGallery: ['就绪', '下载中', '需要处理', '在听', '热键被挡住', '已暂停'].map((k) => ({ label: k, ...ICON[k] })),
+      stateSeg: ['就绪', '下载中', '需要处理', '在听', '热键被挡住', '已暂停'].map((label) => ({ label, cls: st === label ? 'on' : '', pick: () => this.setState({ st: label, copied: -1 }) })),
+      fix: () => this.setState({ st: '就绪' })
+    };
+  }
+}
+</script>
+</body>
+</html>

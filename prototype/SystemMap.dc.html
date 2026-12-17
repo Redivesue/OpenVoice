@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>OpenVoice 体验地图</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f6f6f4;font-family:Inter,"PingFang SC","Hiragino Sans GB",system-ui,sans-serif;color:#1c1c1e}
+a{color:#2f5bea}a:hover{color:#1e40af}
+.col{background:#fff;border:1px solid #e3e2de;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.cap{font-size:12px;line-height:1.45;padding:6px 8px;border-radius:6px;background:#f4f6fe;color:#24366e}
+.lbl{font-size:11px;font-weight:600;color:#5f5f66;letter-spacing:.04em}
+.st{font-size:12px;padding:8px 10px;border-top:1px solid #efeeea;line-height:1.4}
+</style>
+</helmet>
+<div style="box-sizing: border-box; padding: 40px 44px 44px; display: flex; flex-direction: column; gap: 24px; max-width: 1280px; margin: 0 auto">
+  <div style="display: flex; flex-direction: column; gap: 6px">
+    <h1 style="margin: 0; font-size: 30px; font-weight: 700">体验地图：每个能力放在注意力已经在的地方</h1>
+    <p style="margin: 0; font-size: 15px; color: #4a4a50; line-height: 1.55">OpenVoice 是在别的 App 里用的。窗口是用户最少去的地方，所以按“多常用、在哪用”来摆放能力，而不是按代码模块。<b>正在说话归浮动条；在做决定归控制面板；中间“它还好吗？”归菜单栏。</b></p>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px">
+    <section class="col" style="border-color: #2f5bea; box-shadow: 0 0 0 1px #2f5bea inset">
+      <div style="display: flex; align-items: center; justify-content: space-between"><span style="font-size: 16px; font-weight: 700">浮动条</span><span style="font-size: 11px; font-weight: 700; color: #fff; background: #2f5bea; padding: 3px 8px; border-radius: 10px">每天几百次</span></div>
+      <span style="font-size: 13px; color: #4a4a50; line-height: 1.5">余光里看：在听吗、听到什么、贴好了没。</span>
+      <span class="lbl">能力</span>
+      <span class="cap">按住 ⌥ 说话 · 轻点免手持</span><span class="cap">实时字幕 + 音量</span><span class="cap">翻译：原文在上、译文在下</span><span class="cap">贴不进去时改为复制，并说明</span><span class="cap">右键：模式、目标语言、麦克风</span>
+      <span style="font-size: 12px; color: #9b1c1c; line-height: 1.45">绝不：抢焦点、挡住光标、要点一下才能完成</span>
+      <a href="FloatingBar.dc.html" style="font-size: 13px; margin-top: auto">看浮动条原型 →</a>
+    </section>
+    <section class="col">
+      <div style="display: flex; align-items: center; justify-content: space-between"><span style="font-size: 16px; font-weight: 700">菜单栏</span><span style="font-size: 11px; font-weight: 700; color: #24366e; background: #e8edfd; padding: 3px 8px; border-radius: 10px">每天几十次</span></div>
+      <span style="font-size: 13px; color: #4a4a50; line-height: 1.5">瞄一眼：它好吗？下一步做什么？</span>
+      <span class="lbl">能力</span>
+      <span class="cap">图标 4 种状态：就绪 / 加载 % / 在听 / 需处理</span><span class="cap">一句话状态 + 下一步</span><span class="cap">四个模式和按键，点就开始</span><span class="cap">出问题时直接给修复按钮</span><span class="cap">最近 3 条，点即复制</span>
+      <span style="font-size: 12px; color: #9b1c1c; line-height: 1.45">绝不：把问题藏在“设置…”后面</span>
+      <a href="MenuBar.dc.html" style="font-size: 13px; margin-top: auto">看菜单栏原型 →</a>
+    </section>
+    <section class="col">
+      <div style="display: flex; align-items: center; justify-content: space-between"><span style="font-size: 16px; font-weight: 700">回答面板</span><span style="font-size: 11px; font-weight: 700; color: #24366e; background: #e8edfd; padding: 3px 8px; border-radius: 10px">每天几次</span></div>
+      <span style="font-size: 13px; color: #4a4a50; line-height: 1.5">要读的东西：回答、改写、待批准的操作。</span>
+      <span class="lbl">能力</span>
+      <span class="cap">流式回答，标出用了哪些笔记</span><span class="cap">改写选中文字：对比后再替换</span><span class="cap">操作卡：确切动作 + 允许 / 拒绝</span><span class="cap">复制 / 插入 / 朗读（Labs）</span>
+      <span style="font-size: 12px; color: #9b1c1c; line-height: 1.45">绝不：没有你明确同意就粘贴或执行</span>
+      <a href="AnswerPanel.dc.html" style="font-size: 13px; margin-top: auto">看回答面板原型 →</a>
+    </section>
+    <section class="col">
+      <div style="display: flex; align-items: center; justify-content: space-between"><span style="font-size: 16px; font-weight: 700">系统通知</span><span style="font-size: 11px; font-weight: 700; color: #4a4a50; background: #efeeea; padding: 3px 8px; border-radius: 10px">很少</span></div>
+      <span style="font-size: 13px; color: #4a4a50; line-height: 1.5">你在看别处时完成的事。</span>
+      <span class="lbl">能力</span>
+      <span class="cap">模型下载好了：按住 ⌥ 试试</span><span class="cap">下载失败：原因 + 重试</span><span class="cap">模型崩了已自动重启</span>
+      <span style="font-size: 12px; color: #9b1c1c; line-height: 1.45">绝不：用来说浮动条或图标就能说的事</span>
+      <a href="MenuBar.dc.html" style="font-size: 13px; margin-top: auto">看通知样式 →</a>
+    </section>
+    <section class="col">
+      <div style="display: flex; align-items: center; justify-content: space-between"><span style="font-size: 16px; font-weight: 700">控制面板</span><span style="font-size: 11px; font-weight: 700; color: #4a4a50; background: #efeeea; padding: 3px 8px; border-radius: 10px">每周</span></div>
+      <span style="font-size: 13px; color: #4a4a50; line-height: 1.5">专心做决定：设置、理解、个性化、管理。</span>
+      <span class="lbl">三组 · 八个分区</span>
+      <span class="cap"><b>日常</b>：首页 · 历史</span><span class="cap"><b>按我的习惯</b>：模式与按键 · 词典 · 知识与工具</span><span class="cap"><b>系统</b>：模型与服务 · 隐私 · 通用</span>
+      <span style="font-size: 12px; color: #9b1c1c; line-height: 1.45">绝不：成为日常使用的必经之路</span>
+      <a href="Main.dc.html" style="font-size: 13px; margin-top: auto">看控制面板原型 →</a>
+    </section>
+  </div>
+  <section style="background: #fff; border: 1px solid #e3e2de; border-radius: 14px; overflow: hidden">
+    <div style="padding: 16px 18px 10px; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap"><span style="font-size: 16px; font-weight: 700">同一套状态，处处说法一致</span><span style="font-size: 13px; color: #5f5f66">今天分散在 HostSupervisor、Permissions、DictationController 里，统一成一个状态源。</span></div>
+    <div style="overflow-x: auto">
+      <div style="display: grid; grid-template-columns: 150px repeat(3, minmax(200px, 1fr)); min-width: 760px">
+        <div class="st" style="font-weight: 600; color: #5f5f66; background: #fafaf9">状态</div><div class="st" style="font-weight: 600; color: #5f5f66; background: #fafaf9">菜单栏图标</div><div class="st" style="font-weight: 600; color: #5f5f66; background: #fafaf9">浮动条</div><div class="st" style="font-weight: 600; color: #5f5f66; background: #fafaf9">首页</div>
+        <div class="st" style="font-weight: 600">正在设置</div><div class="st">空心图标 + 小圆点</div><div class="st">按键时说明为什么没反应</div><div class="st">清单：这台 Mac → 权限 → 模型 → 试一试</div>
+        <div class="st" style="font-weight: 600">加载 / 下载中</div><div class="st">环形进度 %</div><div class="st">“语音模型加载中 · 42%”</div><div class="st">清单或横幅里的进度</div>
+        <div class="st" style="font-weight: 600; color: #1f6b3d">就绪</div><div class="st">实心图标</div><div class="st">隐藏，或 4px 小药丸（可选）</div><div class="st">绿色状态句 + 今天的价值</div>
+        <div class="st" style="font-weight: 600">在听 / 处理中</div><div class="st">实心 + 脉动 / 转圈</div><div class="st">音量 + 实时字幕 / “整理中…”</div><div class="st">—</div>
+        <div class="st" style="font-weight: 600; color: #8a3f06">需要处理</div><div class="st">图标 + 琥珀色圆点</div><div class="st">说清还有什么能用</div><div class="st">一句话 + 一个修复按钮</div>
+      </div>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":820}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

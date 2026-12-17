@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>OpenVoice 浮动条</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,"PingFang SC","Hiragino Sans GB",system-ui,sans-serif;color:#1c1c1e}
+button{font:inherit;color:inherit;cursor:pointer}
+.bar{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:22px;background:rgba(28,28,30,.94);color:#fff;border:1px solid rgba(255,255,255,.12);box-shadow:0 10px 30px rgba(0,0,0,.28);box-sizing:border-box}
+.mini{display:flex;align-items:center;gap:8px;padding:7px 11px;border-radius:16px;background:#1c1c1e;color:#fff;font-size:12px;box-sizing:border-box}
+.btn{min-height:34px;padding:0 14px;border-radius:8px;border:1px solid #d6d5d0;background:#fff;font-size:13px;font-weight:500}
+.btn:hover{background:#f3f3f1}.btn.pri{background:#2f5bea;border-color:#2f5bea;color:#fff}
+.seg{display:inline-flex;padding:2px;border-radius:8px;background:#ecebe8;gap:2px}
+.seg button{border:0;background:transparent;min-height:28px;padding:0 10px;border-radius:6px;font-size:13px;color:#4a4a50}
+.seg button.on{background:#fff;color:#1c1c1e;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.kbd{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 6px;border-radius:6px;border:1px solid #cfcec9;border-bottom-width:2px;background:#fafaf9;font-size:12px;font-weight:600;color:#1c1c1e;box-sizing:border-box}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;animation:spin .8s linear infinite;flex:none}
+</style>
+</helmet>
+<div style="width: 1280px; height: 800px; display: flex; background: #f6f6f4; overflow: hidden">
+  <!-- Stage: a desktop with a generic chat app -->
+  <div style="flex: 1; position: relative; background: linear-gradient(160deg, #c9d3e6, #e6dfd3); overflow: hidden">
+    <div style="position: absolute; left: 48px; top: 44px; right: 48px; height: 560px; background: #fff; border-radius: 12px; box-shadow: 0 18px 50px rgba(0,0,0,.18); display: flex; flex-direction: column; overflow: hidden">
+      <div style="height: 40px; flex: none; display: flex; align-items: center; gap: 8px; padding: 0 14px; background: #f3f3f1; border-bottom: 1px solid #e3e2de">
+        <span style="width: 11px; height: 11px; border-radius: 50%; background: #ff5f57"></span><span style="width: 11px; height: 11px; border-radius: 50%; background: #febc2e"></span><span style="width: 11px; height: 11px; border-radius: 50%; background: #28c840"></span>
+        <span style="flex: 1; text-align: center; font-size: 13px; font-weight: 600; color: #4a4a50; margin-right: 50px"># 设计评审</span>
+      </div>
+      <div style="flex: 1; padding: 20px 24px; display: flex; flex-direction: column; gap: 16px; overflow: hidden">
+        <div style="display: flex; gap: 10px"><span style="width: 32px; height: 32px; border-radius: 8px; background: #d9e0fb; flex: none"></span><div style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 13px; font-weight: 600">Alex <span style="font-weight: 400; color: #5f5f66">10:24</span></span><span style="font-size: 14px; line-height: 1.5">When can we review the new control panel? Budget still OK?</span></div></div>
+        <div style="display: flex; gap: 10px"><span style="width: 32px; height: 32px; border-radius: 8px; background: #f3dcc6; flex: none"></span><div style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 13px; font-weight: 600">小林 <span style="font-weight: 400; color: #5f5f66">10:26</span></span><span style="font-size: 14px; line-height: 1.5">我看一下日程。</span></div></div>
+        <sc-for list="{{sent}}" as="m" hint-placeholder-count="0">
+          <div style="display: flex; gap: 10px"><span style="width: 32px; height: 32px; border-radius: 8px; background: #f3dcc6; flex: none"></span><div style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 13px; font-weight: 600">小林 <span style="font-weight: 400; color: #5f5f66">现在</span></span><span style="font-size: 14px; line-height: 1.5">{{m}}</span></div></div>
+        </sc-for>
+      </div>
+      <div style="padding: 0 20px 18px; flex: none">
+        <div style="min-height: 48px; border: 1.5px solid {{box.border}}; border-radius: 10px; padding: 12px 14px; box-sizing: border-box; font-size: 14px; line-height: 1.5; color: {{box.color}}; display: flex; align-items: center; gap: 2px">
+          <span>{{box.text}}</span><span style="width: 1.5px; height: 18px; background: #2f5bea; opacity: {{box.caret}}"></span>
+          <span style="flex: 1"></span><sc-if value="{{box.canSend}}" hint-placeholder-val="{{false}}"><button class="btn pri" onClick="{{send}}" style="min-height: 28px; padding: 0 12px">发送</button></sc-if>
+        </div>
+        <sc-if value="{{box.hasCaption}}" hint-placeholder-val="{{false}}"><span style="font-size: 12px; color: #5f5f66; margin-top: 6px; display: block">{{box.caption}}</span></sc-if>
+      </div>
+    </div>
+
+    <!-- The floating bar -->
+    <div style="position: absolute; left: 0; right: 0; bottom: 52px; display: flex; justify-content: center; pointer-events: none">
+      <sc-if value="{{ph.rest}}" hint-placeholder-val="{{true}}"><div style="width: 44px; height: 6px; border-radius: 3px; background: rgba(28,28,30,.35); opacity: {{restOpacity}}"></div></sc-if>
+      <sc-if value="{{ph.listen}}" hint-placeholder-val="{{false}}">
+        <div class="bar" style="width: 480px; pointer-events: auto">
+          <span style="width: 30px; height: 30px; border-radius: 50%; background: #2f5bea; display: inline-flex; align-items: center; justify-content: center; flex: none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="{{modeIcon}}"></path></svg></span>
+          <span style="display: flex; align-items: center; gap: 2px; height: 22px; flex: none"><sc-for list="{{levels}}" as="h" hint-placeholder-count="5"><span style="width: 3px; border-radius: 2px; background: #8ea6f5; height: {{h}}"></span></sc-for></span>
+          <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px">
+            <span style="font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{live}}</span>
+            <span style="font-size: 11px; color: #b9bdd0">{{hint}}</span>
+          </span>
+          <span style="flex: none; font-size: 11px; padding: 3px 8px; border-radius: 10px; background: {{target.bg}}; color: {{target.fg}}; white-space: nowrap">{{target.text}}</span>
+          <sc-if value="{{handsFree}}" hint-placeholder-val="{{false}}"><button onClick="{{tap}}" aria-label="停止" style="width: 28px; height: 28px; border-radius: 50%; border: 0; background: rgba(255,255,255,.16); display: inline-flex; align-items: center; justify-content: center; flex: none"><span style="width: 10px; height: 10px; border-radius: 2px; background: #fff"></span></button></sc-if>
+        </div>
+      </sc-if>
+      <sc-if value="{{firstTime}}" hint-placeholder-val="{{false}}">
+        <div style="position: absolute; bottom: -40px; left: 0; right: 0; display: flex; justify-content: center"><span style="font-size: 12px; padding: 6px 12px; border-radius: 8px; background: #fff; color: #1c1c1e; box-shadow: 0 4px 14px rgba(0,0,0,.12)">第一次见？这是 OpenVoice 的浮动条，表示正在听。按 Esc 可以取消。</span></div>
+      </sc-if>
+      <sc-if value="{{ph.process}}" hint-placeholder-val="{{false}}">
+        <div class="bar" style="width: 480px"><span class="spin"></span><span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px">{{procText}}</span><sc-if value="{{isTr}}" hint-placeholder-val="{{false}}"><span style="font-size: 12px; color: #b9bdd0">{{srcText}}</span></sc-if></span></div>
+      </sc-if>
+      <sc-if value="{{ph.done}}" hint-placeholder-val="{{false}}">
+        <div class="bar" style="width: 480px">
+          <span style="width: 24px; height: 24px; border-radius: 50%; background: #1f8a4c; display: inline-flex; align-items: center; justify-content: center; flex: none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+          <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+            <sc-if value="{{isTr}}" hint-placeholder-val="{{false}}"><span style="font-size: 12px; color: #b9bdd0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{srcText}}</span></sc-if>
+            <span style="font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{outText}}</span>
+          </span>
+          <span style="flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 2px"><span style="font-size: 12px; color: #9fe0b8">已粘贴到 Slack</span><span style="font-size: 11px; color: #b9bdd0">说错了？⌘Z 撤销</span></span>
+        </div>
+      </sc-if>
+      <sc-if value="{{ph.blocked}}" hint-placeholder-val="{{false}}">
+        <div class="bar" style="width: 480px"><span style="width: 24px; height: 24px; border-radius: 50%; background: #b45309; display: inline-flex; align-items: center; justify-content: center; flex: none; font-weight: 700; font-size: 14px">!</span><span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px">语音模型还在加载 · 42%</span><span style="font-size: 12px; color: #b9bdd0">大约 20 秒。好了会通知你，不用一直按。</span></span></div>
+      </sc-if>
+      <sc-if value="{{ph.secure}}" hint-placeholder-val="{{false}}">
+        <div class="bar" style="width: 480px; pointer-events: auto"><span style="width: 24px; height: 24px; border-radius: 50%; background: #b45309; display: inline-flex; align-items: center; justify-content: center; flex: none"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></span><span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px">这是密码框，不会粘贴进去</span><span style="font-size: 12px; color: #b9bdd0">{{outText}}</span></span><button onClick="{{dismiss}}" style="height: 28px; padding: 0 10px; border-radius: 7px; border: 0; background: rgba(255,255,255,.16); color: #fff; font-size: 12px">复制</button></div>
+      </sc-if>
+      <sc-if value="{{ph.note}}" hint-placeholder-val="{{false}}">
+        <div class="bar" style="width: 480px; pointer-events: auto"><span style="width: 24px; height: 24px; border-radius: 50%; background: {{note.color}}; display: inline-flex; align-items: center; justify-content: center; flex: none; font-weight: 700; font-size: 13px">{{note.glyph}}</span><span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px">{{note.title}}</span><span style="font-size: 12px; color: #b9bdd0">{{note.sub}}</span></span><sc-if value="{{note.hasBtn}}" hint-placeholder-val="{{false}}"><button onClick="{{dismiss}}" style="height: 28px; padding: 0 10px; border-radius: 7px; border: 0; background: rgba(255,255,255,.16); color: #fff; font-size: 12px">好</button></sc-if></div>
+      </sc-if>
+    </div>
+  </div>
+
+  <!-- Controls + state gallery -->
+  <aside style="width: 400px; flex: none; border-left: 1px solid #e3e2de; background: #fff; padding: 20px 24px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; overflow: hidden">
+    <div style="display: flex; flex-direction: column; gap: 4px"><h1 style="margin: 0; font-size: 20px; font-weight: 700">浮动条</h1><span style="font-size: 13px; color: #5f5f66; line-height: 1.5">在别的 App 里说话时唯一出现的东西。从不抢焦点。</span></div>
+    <div style="display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 12px; background: #f6f6f4">
+      <span style="font-size: 12px; font-weight: 600; color: #5f5f66">试一试（同一个键 ⌥）</span>
+      <div style="display: flex; gap: 8px">
+        <button class="btn pri" onPointerDown="{{holdDown}}" onPointerUp="{{holdUp}}" onPointerLeave="{{holdUp}}" style="flex: 1; min-height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px"><span style="font-weight: 700">按住 ⌥</span><span style="font-size: 11px; opacity: .85">说完松开，自动粘贴</span></button>
+        <button class="btn" onClick="{{tap}}" style="flex: 1; min-height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px"><span style="font-weight: 700">{{tapLabel}}</span><span style="font-size: 11px; color: #5f5f66">免手持，按句粘贴</span></button>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px"><span style="width: 36px; font-size: 12px; color: #5f5f66">模式</span><div class="seg" role="group" aria-label="模式"><sc-for list="{{modeSeg}}" as="m" hint-placeholder-count="2"><button class="{{m.cls}}" onClick="{{m.pick}}">{{m.label}}</button></sc-for></div></div>
+      <div style="display: flex; align-items: flex-start; gap: 10px"><span style="width: 36px; flex: none; font-size: 12px; color: #5f5f66; padding-top: 6px">场景</span><div class="seg" role="group" aria-label="场景" style="flex-wrap: wrap"><sc-for list="{{scenSeg}}" as="m" hint-placeholder-count="6"><button class="{{m.cls}}" onClick="{{m.pick}}">{{m.label}}</button></sc-for></div></div>
+      <span style="font-size: 11px; color: #5f5f66; line-height: 1.5">⌥ 和点击、拖动或别的键一起按不算，⌥ 拖动文件照常用。说话时按 Esc 取消，什么都不粘贴。</span>
+    </div>
+    <span style="font-size: 12px; font-weight: 600; color: #5f5f66">所有状态</span>
+    <div style="display: flex; flex-direction: column; gap: 5px">
+      <div style="display: flex; align-items: center; gap: 10px"><span style="width: 64px; font-size: 12px; color: #5f5f66; flex: none">按住说话</span><span class="mini" style="flex: 1"><span style="width: 8px; height: 8px; border-radius: 50%; background: #8ea6f5"></span>明天上午十点和设计…<span style="margin-left: auto; color: #b9bdd0">松开粘贴</span></span></div>
+      <div style="display: flex; align-items: center; gap: 10px"><span style="width: 64px; font-size: 12px; color: #5f5f66; flex: none">免手持</span><span class="mini" style="flex: 1"><span style="width: 8px; height: 8px; border-radius: 50%; background: #8ea6f5"></span>在听 · 0:12<span style="margin-left: auto; color: #b9bdd0">轻点 ⌥ 停止</span></span></div>
+      <div style="display: flex; align-items: center; gap: 10px"><span style="width: 64px; font-size: 12px; color: #5f5f66; flex: none">已粘贴</span><span class="mini" style="flex: 1"><span style="color: #9fe0b8">✓</span>已粘贴 · ⌘Z 撤销</span></div>
+      <div style="display: flex; align-items: center; gap: 10px"><span style="width: 64px; font-size: 12px; color: #5f5f66; flex: none">没输入框</span><span class="mini" style="flex: 1"><span style="color: #8ea6f5">⧉</span>已复制 · 去输入框按 ⌘V</span></div>
+      <div style="display: flex; align-items: center; gap: 10px"><span style="width: 64px; font-size: 12px; color: #5f5f66; flex: none">没声音</span><span class="mini" style="flex: 1"><span style="color: #f5b971">!</span>没听到 · 麦克风：AirPods</span></div>
+      <div style="display: flex; align-items: center; gap: 10px"><span style="width: 64px; font-size: 12px; color: #5f5f66; flex: none">没准备好</span><span class="mini" style="flex: 1"><span style="color: #f5b971">!</span>语音模型加载中 · 42%</span></div>
+      <div style="display: flex; align-items: center; gap: 10px"><span style="width: 64px; font-size: 12px; color: #5f5f66; flex: none">贴不进</span><span class="mini" style="flex: 1"><span style="color: #f5b971">!</span>密码框不粘贴 · 可复制</span></div>
+    </div>
+    <div style="margin-top: auto; display: flex; gap: 12px; align-items: flex-start; padding-top: 14px; border-top: 1px solid #efeeea">
+      <div style="width: 150px; flex: none; border-radius: 8px; background: #fff; border: 1px solid #d6d5d0; box-shadow: 0 6px 18px rgba(0,0,0,.12); padding: 4px; font-size: 12px; display: flex; flex-direction: column">
+        <span style="padding: 5px 8px; border-radius: 5px; background: #2f5bea; color: #fff">✓ 听写</span><span style="padding: 5px 8px">翻译成 English ›</span><span style="padding: 5px 8px">麦克风：内建 ›</span><span style="height: 1px; background: #efeeea; margin: 3px 0"></span><span style="padding: 5px 8px">隐藏浮动条</span>
+      </div>
+      <span style="font-size: 12px; color: #5f5f66; line-height: 1.5">右键浮动条：切模式、目标语言、麦克风。可以拖到别处，位置会记住。</span>
+    </div>
+  </aside>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"showResting":{"editor":"boolean","default":false},"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { seen: false, phase: 'rest', hf: false, n: 0, tick: 0, pasted: false, mode: 'dictate', scen: '正常', box: '', sent: [], note: null };
+  }
+  componentDidMount() { this.onEsc = (e) => { if (e.key === 'Escape' && this.state.phase === 'listen') this.cancel(); }; window.addEventListener('keydown', this.onEsc); }
+  componentWillUnmount() { this.clear(); if (this.onEsc) window.removeEventListener('keydown', this.onEsc); }
+  cancel() { this.clear(); this.flash({ glyph: '✕', color: '#6b6b72', title: '已取消，什么都没粘贴', sub: '刚才说的也没有存进历史。' }, 1600); }
+  flash(note, ms) { this.clear(); this.setState({ phase: 'note', note }); if (ms) this.to = setTimeout(() => this.setState({ phase: 'rest', note: null }), ms); }
+  clear() { if (this.iv) { clearInterval(this.iv); this.iv = null; } if (this.to) { clearTimeout(this.to); this.to = null; } }
+  script() {
+    return this.state.mode === 'translate'
+      ? { raw: ['交付', '改到周五', '嗯', '预算', '仍然是', '五十万'], src: '交付改到周五，预算仍然是五十万。', out: 'Delivery moves to Friday; the budget is still 500,000.' }
+      : { raw: ['嗯', '明天上午十点', '那个', '和设计团队', '过一下', '新版控制面板'], src: '', out: '明天上午十点和设计团队过一下新版控制面板。' };
+  }
+  start(hf) {
+    this.clear();
+    if (this.state.scen === '模型加载中') { this.setState({ phase: 'blocked' }); this.to = setTimeout(() => this.setState({ phase: 'rest' }), 2600); return; }
+    this.setState({ phase: 'listen', hf, n: 0, tick: 0, pasted: false });
+    const len = this.script().raw.length;
+    this.iv = setInterval(() => {
+      const st = this.state;
+      if (this.state.scen === '没声音') { this.setState({ tick: st.tick + 1 }); return; }
+      if (st.n < len && !st.pasted) this.setState({ n: st.n + 1, tick: st.tick + 1 });
+      else if (st.hf && !st.pasted) { this.paste(); this.setState({ pasted: true, n: 0, tick: st.tick + 1 }); }
+      else this.setState({ tick: st.tick + 1 });
+    }, 220);
+  }
+  paste() {
+    const out = this.script().out;
+    if (['密码框', '没有输入框', '说话时切走了'].includes(this.state.scen)) return;
+    this.setState({ box: (this.state.box ? this.state.box + ' ' : '') + out });
+  }
+  finish() {
+    this.clear();
+    this.setState({ phase: 'process' });
+    this.to = setTimeout(() => {
+      const sc = this.state.scen;
+      if (sc === '密码框') { this.setState({ phase: 'secure' }); this.to = setTimeout(() => this.setState({ phase: 'rest' }), 3200); return; }
+      if (sc === '没声音') { this.flash({ glyph: '!', color: '#b45309', title: '没听到声音，什么都没粘贴', sub: '现在用的麦克风是“AirPods Pro”。右键浮动条可以换成“内建麦克风”。' }, 0); this.setState({ seen: true }); return; }
+      if (sc === '没有输入框') { this.flash({ glyph: '⧉', color: '#2f5bea', title: '这里没有输入框，已复制到剪贴板', sub: '点进任何输入框按 ⌘V 粘贴。历史里也有这一句。' }, 0); this.setState({ seen: true }); return; }
+      if (sc === '说话时切走了') { this.flash({ glyph: '⧉', color: '#2f5bea', title: '你切到了“访达”，所以没有粘贴', sub: '已复制。回到 Slack 按 ⌘V 就行，免得贴错地方。' }, 0); this.setState({ seen: true }); return; }
+      if (!this.state.pasted) this.paste();
+      this.setState({ seen: true });
+      this.setState({ phase: 'done' });
+      this.to = setTimeout(() => this.setState({ phase: 'rest' }), 2600);
+    }, this.state.mode === 'translate' ? 900 : 600);
+  }
+  renderVals() {
+    const s = this.state;
+    const sc = this.script();
+    const isTr = s.mode === 'translate';
+    const raw = sc.raw.slice(0, s.n).join(' ');
+    const mute = s.scen === '没声音';
+    const lv = [0, 1, 2, 3, 4].map((i) => mute ? '3px' : (6 + Math.abs(Math.sin((s.tick + i * 1.7) * 1.3)) * 16).toFixed(0) + 'px');
+    const secs = Math.floor(s.tick * 0.22);
+    const hint = s.hf
+      ? (s.pasted ? (['没有输入框', '说话时切走了', '密码框'].includes(s.scen) ? '这里贴不进，已复制 1 句' : '已粘贴 1 句') + ' · 继续说，或轻点 ⌥ 停止 · 0:' + String(secs).padStart(2, '0') : '免手持 · 轻点 ⌥ 停止 · 0:' + String(secs).padStart(2, '0'))
+      : mute && s.tick > 8 ? '没听到声音 · 麦克风：AirPods Pro · 右键浮动条可换'
+      : (isTr ? '说中文 · 松开 ⌥ 翻译并粘贴英文' : '松开 ⌥ 粘贴 · 按 Esc 取消');
+    const listening = s.phase === 'listen';
+    return {
+      ph: { rest: s.phase === 'rest', listen: listening, process: s.phase === 'process', done: s.phase === 'done', blocked: s.phase === 'blocked', secure: s.phase === 'secure', note: s.phase === 'note' },
+      note: { glyph: '', color: '#6b6b72', title: '', sub: '', ...(s.note || {}), hasBtn: !!s.note && !String(s.note.title).startsWith('已取消') },
+      target: s.scen === '没有输入框' ? { text: '→ 剪贴板', bg: 'rgba(255,255,255,.12)', fg: '#b9bdd0' } : s.scen === '密码框' ? { text: '密码框', bg: 'rgba(245,185,113,.2)', fg: '#f5b971' } : { text: '→ Slack', bg: 'rgba(142,166,245,.2)', fg: '#c9d5fb' },
+      restOpacity: (this.props.showResting ?? false) ? '1' : '0',
+      firstTime: listening && !s.seen, handsFree: s.hf, isTr, levels: lv, hint,
+      live: raw.length > 20 ? '…' + raw.slice(-20) : (raw || (s.pasted ? '…' : '在听…')),
+      modeIcon: isTr ? 'M4 5h8M8 3v2M6 5c0 4 3 7 6 8M10 5c0 3-3 7-6 8M13 21l4-10 4 10M14.5 17h5' : 'M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3',
+      procText: isTr ? '翻译中…' : '整理中… 去掉“嗯”“那个”',
+      srcText: sc.src, outText: sc.out,
+      tapLabel: listening && s.hf ? '再轻点 ⌥ 停止' : '轻点 ⌥',
+      box: { text: s.box || (s.scen === '密码框' ? '••••••' : '输入消息…'), color: s.box ? '#1c1c1e' : '#8a8a90', border: listening && s.scen !== '没有输入框' ? '#2f5bea' : '#d6d5d0', caret: s.scen === '没有输入框' ? '0' : listening ? '1' : '0.6', canSend: !!s.box, hasCaption: s.scen !== '正常', caption: { '密码框': '（场景：光标在一个密码框里）', '没有输入框': '（场景：你刚点了桌面，光标不在任何输入框里）', '说话时切走了': '（场景：说到一半，你点开了访达）', '没声音': '（场景：蓝牙耳机连着，但麦克风没声音）', '模型加载中': '（场景：刚开机，模型还没加载好）' }[s.scen] || '' },
+      sent: s.sent,
+      modeSeg: [['dictate', '听写'], ['translate', '翻译']].map(([id, label]) => ({ label, cls: s.mode === id ? 'on' : '', pick: () => { this.clear(); this.setState({ mode: id, phase: 'rest' }); } })),
+      scenSeg: ['正常', '没有输入框', '说话时切走了', '没声音', '密码框', '模型加载中'].map((label) => ({ label, cls: s.scen === label ? 'on' : '', pick: () => { this.clear(); this.setState({ scen: label, phase: 'rest', box: '' }); } })),
+      holdDown: () => { if (['rest', 'done', 'note'].includes(this.state.phase)) this.start(false); },
+      holdUp: () => { if (this.state.phase === 'listen' && !this.state.hf) this.finish(); },
+      tap: () => { const st = this.state; if (st.phase === 'listen' && st.hf) { if (st.n > 0 || st.pasted || st.scen === '没声音') this.finish(); else { this.clear(); this.setState({ phase: 'rest' }); } } else if (st.phase !== 'listen') this.start(true); },
+      send: () => this.setState({ sent: s.sent.concat([s.box]), box: '' }),
+      dismiss: () => { this.clear(); this.setState({ phase: 'rest', note: null }); }
+    };
+  }
+}
+</script>
+</body>
+</html>
